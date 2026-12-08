@@ -215,8 +215,8 @@ importers:
         specifier: ^4.0.1
         version: 4.0.1
       remark-ins:
-        specifier: ^1.2.6
-        version: 1.2.6(unified@11.0.5)
+        specifier: ^1.2.7
+        version: 1.2.7(unified@11.0.5)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -3384,8 +3384,8 @@ packages:
   remark-gfm@4.0.1:
     resolution: {integrity: sha512-1quofZ2RQ9EWdeN34S79+KExV1764+wCUGop5CPL1WGdD0ocPpu91lzPGbwWMECpEpd42kJGQwzRfyov9j4yNg==}
 
-  remark-ins@1.2.6:
-    resolution: {integrity: sha512-EI7iNGBbfMeJmYchtz7bsbZ1hm6QCo5ICXMW3A0TiWay3WuWfRIkRDw/qXHu6s4WYde4y/ZUIF2Yf/WrpfOuXA==}
+  remark-ins@1.2.7:
+    resolution: {integrity: sha512-HMeZVLzAXRVLwo0VGQvvHZ9QG/dZHKdrijHyYZFRuZpBRrKRBJde+rJXc4xQQ7bddDZcxcsfLsr8OV21cKemZA==}
     peerDependencies:
       unified: ^11
 
@@ -3699,8 +3699,8 @@ packages:
   unist-util-find-all-before@5.0.0:
     resolution: {integrity: sha512-zir6a7GsXfdn4YAWR4F3hLNKZjTjLBJurdyquysvmX38xbftS1+qwvEhutxxHLq0Pp1tW5V1TDiuj+qluuOnKw==}
 
-  unist-util-find-between@1.2.3:
-    resolution: {integrity: sha512-hYC0ZwhbhILhk0LybBY5HUAtSimHPVW4SbizSnJ2yd7yFP3oSyLQG9Rx+xjuN25kurERTQATozxsam21qYRi0w==}
+  unist-util-find-between@1.2.5:
+    resolution: {integrity: sha512-VRQPHD2Ge9+Jcre4nQ6S9AmzIav1TAb25E5OsxF9b8pJvT617Vv+lhEvWuBX+snmJ9tuuTx8L4mGcOHWp008aQ==}
 
   unist-util-is@6.0.1:
     resolution: {integrity: sha512-LsiILbtBETkDz8I9p1dQ0uyRUWuaQzd/cuEeS1hoRSyW5E5XGmTzlwY1OrNzzakGowI9Dr/I8HVaw4hTtnxy8g==}
@@ -7816,7 +7816,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  remark-ins@1.2.6(unified@11.0.5):
+  remark-ins@1.2.7(unified@11.0.5):
     dependencies:
       '@types/mdast': 4.0.4
       unified: 11.0.5
@@ -7824,7 +7824,7 @@ snapshots:
       unist-util-find-after: 5.0.0
       unist-util-find-all-after: 5.0.0
       unist-util-find-all-before: 5.0.0
-      unist-util-find-between: 1.2.3
+      unist-util-find-between: 1.2.5
       unist-util-visit: 5.2.0
 
   remark-parse@11.0.0:
@@ -8256,7 +8256,7 @@ snapshots:
       '@types/unist': 3.0.3
       unist-util-is: 6.0.1
 
-  unist-util-find-between@1.2.3:
+  unist-util-find-between@1.2.5:
     dependencies:
       '@types/unist': 3.0.3
       unist-util-is: 6.0.1

@@ -1,52 +1,74 @@
-import { ODSLogo } from "@telekom-ods/react-ui-kit";
-import { useAuth } from "react-oidc-context";
+import { chain } from "lodash";
+import { useMemo } from "react";
+import {
+  ScaleTelekomHeader,
+  ScaleTelekomNavItem,
+  ScaleTelekomNavList,
+} from "~/Components/Scale/Telekom";
+import { EventStatus } from "~/Components/Event/Enums";
 import { Dic } from "~/Helpers/Entities";
+import { useStatus } from "~/Services/Status";
+import { Authorized, CanApprove, CanCreate, useCurrentUserId } from "../Auth/With";
 import { MobileMenu } from "./MobileMenu";
 import { NavItem } from "./NavItem";
 import { ProfileMenu } from "./ProfileMenu";
-import { useNavLinks } from "./useNavLinks";
 
 /**
- * The application shell header, matched to the Scale dashboard: a 96px bar with
- * a full-height magenta brand block, the application name in small magenta type
- * above the main navigation, and the page surface running underneath.
- *
  * @author Aloento
  * @since 1.0.0
- * @version 0.6.0
+ * @version 0.3.0
  */
 export function TopNavBar() {
-  const links = useNavLinks();
-  const auth = useAuth();
+  const { DB } = useStatus();
+  const currentUserId = useCurrentUserId();
+
+  const pendingCount = useMemo(() => chain(DB.Events)
+    .filter(e => e.Status === EventStatus.PendingReview)
+    .value().length, [DB]);
+
+  const ownPendingCount = useMemo(() => chain(DB.Events)
+    .filter(e => e.Status === EventStatus.PendingReview && e.Creator === currentUserId)
+    .value().length, [DB, currentUserId]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-black/5 bg-zinc-50">
-      <div className="flex h-24 items-stretch">
-        <a
-          href="/"
-          aria-label={`${Dic.Name} home`}
-          className="flex w-24 shrink-0 items-center justify-center bg-ods-accent transition-colors hover:bg-[color-mix(in_srgb,var(--colours-basic-accent)_90%,black)]"
-        >
-          <ODSLogo type="secondary" size={44} aria-hidden />
-        </a>
+    <ScaleTelekomHeader
+      appName={Dic.Name}
+      appNameLink="/"
+      logoHref="/"
+      slot="header"
+      type="slim">
 
-        <div className="flex min-w-0 flex-col justify-between py-3 pl-6 sm:pl-[106px]">
-          {/* The brand magenta at 12px lands just under 4.5:1 on the page surface;
-              this darker shade keeps the hue and clears AA. */}
-          <a href="/" className="w-fit rounded-ods-sm text-xs font-bold text-[#C2005F]">
-            {Dic.Name}
+      <ScaleTelekomNavList aria-label="Main Navigation Links" slot="main-nav">
+        <NavItem Href="/History" Label="History" />
+
+        <NavItem Href="/Availability" Label="Availability" />
+
+        <ScaleTelekomNavItem aria-label="Docs">
+          <a href="https://docs.otc.t-systems.com/status-dashboard/index.html" target="_black">
+            Docs
           </a>
+        </ScaleTelekomNavItem>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-10 md:flex">
-            {links.map(link => <NavItem key={link.Href} {...link} />)}
-          </nav>
-        </div>
+        <Authorized rules={CanCreate}>
+          <NavItem Href="/NewEvent" Label="New Event" />
+        </Authorized>
 
-        <div className="ml-auto flex items-center gap-2 pr-4 md:pr-6">
-          {auth.isAuthenticated && <ProfileMenu />}
-          <MobileMenu links={links} />
-        </div>
-      </div>
-    </header>
+        <Authorized rules={(roles) => pendingCount > 0 && CanApprove(roles)}>
+          <NavItem Href="/Reviews" Label={`Reviews: ${pendingCount}`} />
+        </Authorized>
+
+        <Authorized rules={(roles) => ownPendingCount > 0 && CanCreate(roles) && !CanApprove(roles)}>
+          <NavItem Href="/Reviews" Label="Reviews" />
+        </Authorized>
+      </ScaleTelekomNavList>
+
+      <ScaleTelekomNavList alignment="right" aria-label="Functions Menu" slot="functions" variant="functions">
+        <Authorized>
+          <ProfileMenu />
+        </Authorized>
+        <MobileMenu />
+      </ScaleTelekomNavList>
+
+    </ScaleTelekomHeader>
   );
 }

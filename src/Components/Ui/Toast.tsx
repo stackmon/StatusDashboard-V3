@@ -1,27 +1,37 @@
-import {
-  ODSCheckmark,
-  ODSClose,
-  ODSError,
-  ODSInformation,
-  ODSWarning,
-} from "@telekom-ods/react-icons";
 import type { ReactNode } from "react";
 import { Toaster as SonnerToaster, toast } from "sonner";
+import { ScaleIcon, type ScaleIconName } from "~/Components/Scale";
 import { cn } from "./cn";
 
 export type ToastIntent = "success" | "info" | "warning" | "error";
 
 interface IntentStyle {
-  icon: typeof ODSCheckmark;
+  icon: ScaleIconName;
   tone: string;
   rule: string;
 }
 
 const Intents: Record<ToastIntent, IntentStyle> = {
-  success: { icon: ODSCheckmark, tone: "text-ods-success", rule: "bg-ods-success" },
-  info: { icon: ODSInformation, tone: "text-ods-info", rule: "bg-ods-info" },
-  warning: { icon: ODSWarning, tone: "text-ods-warning", rule: "bg-ods-warning" },
-  error: { icon: ODSError, tone: "text-ods-error", rule: "bg-ods-error" },
+  success: {
+    icon: "action-success",
+    tone: "text-[var(--scl-color-text-success)]",
+    rule: "bg-[var(--scl-color-text-success)]",
+  },
+  info: {
+    icon: "alert-information",
+    tone: "text-[var(--scl-color-text-info)]",
+    rule: "bg-[var(--scl-color-text-info)]",
+  },
+  warning: {
+    icon: "alert-warning",
+    tone: "text-[var(--telekom-color-functional-warning-standard)]",
+    rule: "bg-[var(--telekom-color-functional-warning-standard)]",
+  },
+  error: {
+    icon: "alert-error",
+    tone: "text-[var(--scl-color-text-error)]",
+    rule: "bg-[var(--scl-color-text-error)]",
+  },
 };
 
 interface IToastCard {
@@ -33,32 +43,32 @@ interface IToastCard {
 }
 
 /**
- * One ODS-styled notification card. sonner owns the queue, the stacking, the
+ * One notification card. sonner owns the queue, the stacking, the
  * hover-to-pause and the live region; this component owns only the look.
  *
  * @author Aloento
  * @since 1.8.0
- * @version 1.0.0
+ * @version 1.1.0
  */
 function ToastCard({ id, intent, title, body, action }: IToastCard) {
-  const { icon: Icon, tone, rule } = Intents[intent];
+  const { icon, tone, rule } = Intents[intent];
 
   return (
     <div
       className={cn(
         "pointer-events-auto flex w-[min(26rem,calc(100vw-2rem))] overflow-hidden",
-        "rounded-ods-md border border-ods-stroke bg-ods-surface",
-        "shadow-[0_12px_32px_-12px_rgba(15,23,42,0.28)]"
+        "rounded-lg border border-[var(--scl-color-background-light)] bg-[var(--scl-color-background-standard)]",
+        "shadow-lg"
       )}
     >
       <span className={cn("w-1 shrink-0", rule)} aria-hidden />
 
       <div className="flex flex-1 items-start gap-3 p-4">
-        <Icon className={cn("mt-0.5 size-5 shrink-0", tone)} aria-hidden />
+        <ScaleIcon name={icon} size={20} decorative className={cn("mt-0.5 shrink-0", tone)} />
 
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium leading-5 text-ods-text">{title}</p>
-          {body ? <p className="mt-1 text-sm leading-5 text-ods-text-recessive">{body}</p> : null}
+          <p className="text-sm font-medium leading-5 text-[var(--scl-color-text-standard)]">{title}</p>
+          {body ? <p className="mt-1 text-sm leading-5 text-[var(--scl-color-text-additional)]">{body}</p> : null}
           {action ? <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">{action}</div> : null}
         </div>
 
@@ -67,12 +77,12 @@ function ToastCard({ id, intent, title, body, action }: IToastCard) {
           onClick={() => toast.dismiss(id)}
           aria-label="Dismiss notification"
           className={cn(
-            "-m-1 shrink-0 rounded-ods-sm p-1 text-ods-text-recessive transition-colors",
-            "hover:bg-ods-surface-subtle hover:text-ods-text",
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
+            "-m-1 shrink-0 rounded p-1 text-[var(--scl-color-text-additional)] transition-colors",
+            "hover:bg-[var(--scl-color-background-light)] hover:text-[var(--scl-color-text-standard)]",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--scl-color-text-link)]"
           )}
         >
-          <ODSClose className="size-4" aria-hidden />
+          <ScaleIcon name="action-close" size={16} decorative color="currentColor" />
         </button>
       </div>
     </div>

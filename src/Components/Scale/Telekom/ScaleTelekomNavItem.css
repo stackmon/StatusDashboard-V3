@@ -1,0 +1,335 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * The anchor inside a navigation item belongs to the consumer: the blueprint
+ * passes <a href> as a child, exactly like the web component's slotted content.
+ * A slotted element cannot receive utilities from us, so the whole anchor
+ * skin — box, font, underline — lives in CSS keyed on the list's variant, the
+ * same structure the upstream stylesheet uses. The vertical spacing matrix
+ * (five breakpoints x scrolled x slim) is a custom-property block for the same
+ * reason: utilities cannot reach a child the consumer authored.
+ */
+.scale-telekom-nav-item {
+  --_spacing-top-slotted-top: var(--telekom-spacing-composition-space-07);
+  --_spacing-bottom-slotted-bottom: var(--telekom-spacing-composition-space-07);
+  --_font-size-main-nav: var(--telekom-typography-font-size-body);
+  --focus-outline: var(--telekom-line-weight-highlight) solid
+    var(--telekom-color-functional-focus-standard);
+  --color: var(--telekom-color-text-and-icon-standard);
+  color: var(--color);
+}
+
+@media screen and (min-width: 640px) {
+  .scale-telekom-nav-item {
+    --_spacing-bottom-slotted-bottom: var(
+      --telekom-spacing-composition-space-07
+    );
+  }
+}
+
+@media screen and (min-width: 1040px) {
+  .scale-telekom-nav-item {
+    --_spacing-top-slotted-top: var(--telekom-spacing-composition-space-05);
+    --_spacing-bottom-slotted-bottom: var(
+      --telekom-spacing-composition-space-06
+    );
+  }
+
+  [data-scrolled] .scale-telekom-nav-item {
+    --_spacing-bottom-slotted-bottom: var(
+      --telekom-spacing-composition-space-08
+    );
+  }
+
+  [data-type="slim"] .scale-telekom-nav-item,
+  [data-type="slim"][data-scrolled] .scale-telekom-nav-item {
+    --_spacing-bottom-slotted-bottom: var(
+      --telekom-spacing-composition-space-08
+    );
+  }
+}
+
+@media screen and (min-width: 1296px) {
+  .scale-telekom-nav-item {
+    --_spacing-top-slotted-top: var(--telekom-spacing-composition-space-05);
+    --_spacing-bottom-slotted-bottom: var(
+      --telekom-spacing-composition-space-08
+    );
+  }
+
+  [data-type="slim"] .scale-telekom-nav-item {
+    --_spacing-bottom-slotted-bottom: calc(
+      var(--telekom-spacing-composition-space-10) - 2px
+    );
+  }
+}
+
+@media screen and (min-width: 1680px) {
+  .scale-telekom-nav-item {
+    --_spacing-top-slotted-top: var(--telekom-spacing-composition-space-05);
+    --_spacing-bottom-slotted-bottom: var(
+      --telekom-spacing-composition-space-10
+    );
+    --_font-size-main-nav: var(--telekom-typography-font-size-callout);
+  }
+
+  [data-type="slim"] .scale-telekom-nav-item {
+    --_spacing-bottom-slotted-bottom: var(
+      --telekom-spacing-composition-space-11
+    );
+  }
+
+  [data-type="slim"][data-scrolled] .scale-telekom-nav-item {
+    --_spacing-bottom-slotted-bottom: var(
+      --telekom-spacing-composition-space-08
+    );
+  }
+}
+
+/* The anchor is the hit area of the whole bottom bar, so it owns its box. */
+.scale-telekom-nav-item > :where(a, button) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  position: relative;
+  font: inherit;
+  color: inherit;
+  background: none;
+  appearance: none;
+  padding: 0;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: padding-bottom var(--telekom-motion-duration-immediate)
+    var(--telekom-motion-easing-standard);
+}
+
+.scale-telekom-nav-item > :where(a, button):hover,
+.scale-telekom-nav-item > :where(button[aria-expanded="true"]) {
+  color: var(--telekom-color-text-and-icon-primary-hovered);
+}
+
+.scale-telekom-nav-item > :where(a, button):active {
+  color: var(--telekom-color-text-and-icon-primary-pressed);
+}
+
+.scale-telekom-nav-item > :where(a, button):focus {
+  border-radius: var(--telekom-radius-extra-small);
+  outline: var(--focus-outline);
+}
+
+/* Bottom bar entries (main navigation and functions). */
+.scale-telekom-nav-list[data-variant="main-nav"]
+  > .scale-telekom-nav-item
+  > :where(a, button),
+.scale-telekom-nav-list[data-variant="functions"]
+  > .scale-telekom-nav-item
+  > :where(a, button) {
+  font-size: var(--_font-size-main-nav);
+  line-height: var(--telekom-typography-line-spacing-loose);
+  font-weight: var(--telekom-typography-font-weight-extra-bold);
+  padding-bottom: var(--_spacing-bottom-slotted-bottom);
+}
+
+@media screen and (min-width: 1680px) {
+  .scale-telekom-nav-list[data-variant="main-nav"]
+    > .scale-telekom-nav-item
+    > :where(a, button),
+  .scale-telekom-nav-list[data-variant="functions"]
+    > .scale-telekom-nav-item
+    > :where(a, button) {
+    line-height: 1.2;
+  }
+}
+
+/*
+ * The bar itself: drawn only while the entry is hovered, opened, pressed or
+ * current. Pseudo elements are the reason this lives in CSS.
+ */
+.scale-telekom-nav-list[data-variant="main-nav"]
+  > .scale-telekom-nav-item
+  > :where(a, button):hover::after,
+.scale-telekom-nav-list[data-variant="main-nav"]
+  > .scale-telekom-nav-item
+  > :where(button[aria-expanded="true"])::after,
+/*
+ * The bar under a main entry is inset like the label: it starts one inline
+ * step in and spans the text width, not the padded hit area.
+ */
+.scale-telekom-nav-list[data-variant="main-nav"]
+  > .scale-telekom-nav-item
+  > :where(a, button)::after {
+  margin-inline-start: var(--telekom-spacing-composition-space-06);
+  width: calc(100% - var(--_nav-gap));
+}
+
+.scale-telekom-nav-list[data-variant="functions"]
+  > .scale-telekom-nav-item
+  > :where(a, button):hover::after,
+.scale-telekom-nav-list[data-variant="functions"]
+  > .scale-telekom-nav-item
+  > :where(button[aria-expanded="true"])::after {
+  content: "";
+  height: var(--telekom-spacing-composition-space-02);
+  background: var(--telekom-color-text-and-icon-primary-hovered);
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.scale-telekom-nav-list[data-variant="functions"]
+  > .scale-telekom-nav-item
+  > :where(a, button):hover::after,
+.scale-telekom-nav-list[data-variant="functions"]
+  > .scale-telekom-nav-item
+  > :where(button[aria-expanded="true"])::after {
+  width: 100%;
+}
+
+.scale-telekom-nav-list[data-variant="main-nav"]
+  > .scale-telekom-nav-item
+  > :where(a, button):active::after,
+.scale-telekom-nav-list[data-variant="main-nav"]
+  > .scale-telekom-nav-item
+  > :where(button[aria-expanded="true"])::after,
+.scale-telekom-nav-list[data-variant="functions"]
+  > .scale-telekom-nav-item
+  > :where(a, button):active::after,
+.scale-telekom-nav-list[data-variant="functions"]
+  > .scale-telekom-nav-item
+  > :where(button[aria-expanded="true"])::after {
+  content: "";
+  height: var(--telekom-spacing-composition-space-02);
+  background: var(--telekom-color-text-and-icon-primary-pressed);
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.scale-telekom-nav-list[data-variant="main-nav"]
+  > .scale-telekom-nav-item[data-active="true"]
+  > :where(a, button)::after,
+.scale-telekom-nav-list[data-variant="functions"]
+  > .scale-telekom-nav-item[data-active="true"]
+  > :where(a, button)::after {
+  content: "";
+  height: var(--telekom-spacing-composition-space-03);
+  background: var(--telekom-color-text-and-icon-primary-standard);
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.scale-telekom-nav-list[data-variant="main-nav"]
+  > .scale-telekom-nav-item[data-active="true"]
+  > :where(a, button),
+.scale-telekom-nav-list[data-variant="functions"]
+  > .scale-telekom-nav-item[data-active="true"]
+  > :where(a, button) {
+  color: var(--telekom-color-text-and-icon-primary-standard);
+}
+
+/* Forced colours drop the brand fill, so the current page keeps a border. */
+@media screen and (forced-colors: active) {
+  .scale-telekom-nav-list[data-variant="main-nav"]
+    > .scale-telekom-nav-item[data-active="true"]
+    > :where(a, button),
+  .scale-telekom-nav-list[data-variant="functions"]
+    > .scale-telekom-nav-item[data-active="true"]
+    > :where(a, button) {
+    border-bottom: 2px solid CanvasText;
+  }
+}
+
+/* Top bar entries (meta navigation and the language switcher). */
+.scale-telekom-nav-list[data-variant="meta-nav-external"]
+  > .scale-telekom-nav-item
+  > :where(a, button),
+.scale-telekom-nav-list[data-variant="meta-nav"]
+  > .scale-telekom-nav-item
+  > :where(a, button),
+.scale-telekom-nav-list[data-variant="lang-switcher"]
+  > .scale-telekom-nav-item
+  > :where(a, button) {
+  font-size: var(--telekom-typography-font-size-small);
+  line-height: var(--telekom-typography-line-spacing-tight);
+  font-weight: var(--telekom-typography-font-weight-regular);
+  padding-top: var(--_spacing-top-slotted-top);
+}
+
+.scale-telekom-nav-list[data-variant="meta-nav-external"]
+  > .scale-telekom-nav-item
+  > :where(a, button) {
+  display: flex;
+  align-items: center;
+}
+
+.scale-telekom-nav-list[data-variant="meta-nav-external"]
+  > .scale-telekom-nav-item
+  > :where(a, button)
+  > * {
+  margin-inline-start: 0.5ch;
+}
+
+.scale-telekom-nav-list[data-variant="lang-switcher"]
+  > .scale-telekom-nav-item
+  > a,
+.scale-telekom-nav-list[data-variant="meta-nav-external"]
+  > .scale-telekom-nav-item
+  > a {
+  font-size: var(--telekom-typography-font-size-body);
+}
+
+@media screen and (min-width: 1040px) {
+  .scale-telekom-nav-list[data-variant="lang-switcher"]
+    > .scale-telekom-nav-item
+    > a,
+  .scale-telekom-nav-list[data-variant="meta-nav-external"]
+    > .scale-telekom-nav-item
+    > a {
+    font-size: var(--telekom-typography-font-size-small);
+  }
+}
+
+.scale-telekom-nav-list[data-variant="lang-switcher"]
+  > .scale-telekom-nav-item
+  > :where(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+}
+
+.scale-telekom-nav-list[data-variant="lang-switcher"]
+  > .scale-telekom-nav-item
+  > :where(a, button)[aria-current="true"] {
+  font-weight: var(--telekom-typography-font-weight-extra-bold);
+}
+
+/* Icons in the functions area are 20px, 24px from the 2xl breakpoint up. */
+.scale-telekom-nav-list[data-variant="functions"] .scale-icon {
+  height: 20px;
+  width: 20px;
+}
+
+@media screen and (min-width: 1680px) {
+  .scale-telekom-nav-list[data-variant="functions"] .scale-icon {
+    height: 24px;
+    width: 24px;
+  }
+}

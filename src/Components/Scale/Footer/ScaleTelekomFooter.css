@@ -1,0 +1,152 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * Reason for CSS instead of utilities: the link and list styling targets
+ * markup authored by the consumer (`<ul slot="navigation">`, `<a>`, `<span>`),
+ * which carries no classes of ours. These rules scope the styling to the slots
+ * the footer content actually renders, so the logo link — which the reference
+ * kept out of reach inside a shadow root — stays untouched.
+ */
+.scale-telekom-footer {
+  --font-size: var(--telekom-typography-font-size-caption);
+  --font-color: var(--telekom-color-text-and-icon-white-standard);
+  --font-large: var(--telekom-text-style-ui);
+  --background-footer: var(--telekom-color-ui-black);
+  --background-footer-minimal: var(--telekom-color-background-canvas);
+  --_nav-items-bottom-margin: var(--telekom-spacing-composition-space-08);
+  --_nav-items-spacing: var(--telekom-spacing-composition-space-05);
+}
+
+/* Region selectors: the same three areas the content component exposes. */
+.scale-telekom-footer
+  :is([data-part="notice"], [data-part="navigation"], [data-part="extended-navigation"])
+  :is(a, span),
+.scale-telekom-footer > :is(a, span) {
+  display: flex;
+  justify-content: center;
+  font-size: var(--font-size);
+  color: var(--font-color);
+  line-height: var(--telekom-typography-line-spacing-standard);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--telekom-radius-extra-small);
+}
+
+.scale-telekom-footer
+  :is([data-part="notice"], [data-part="navigation"], [data-part="extended-navigation"])
+  ul,
+.scale-telekom-footer > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--_nav-items-spacing);
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  color: var(--font-color);
+  list-style: none;
+}
+
+/* Minimal swaps the dark surface for the page canvas and drops the mark. */
+.scale-telekom-footer[data-type="minimal"] .scale-telekom-footer-content {
+  --background-footer: var(--background-footer-minimal);
+  --_font-color: var(--telekom-color-text-and-icon-additional);
+  --_display-logo: none;
+  --_navigation-container-padding: var(--telekom-spacing-composition-space-06)
+    0 var(--telekom-spacing-composition-space-06) 0;
+  --_nav-items-bottom-margin: 0;
+}
+
+/*
+ * Upstream quirk, reproduced on purpose: the base rule for the minimal
+ * footer outranked the large-breakpoint `font` shorthand, so the shipped
+ * minimal footer keeps caption size and 140% leading while the shorthand
+ * still leaks its 500 weight. Restating both declarations here keeps that
+ * computed style (14px/500/19.6px at 1440px) without a magic shorthand.
+ */
+.scale-telekom-footer[data-type="minimal"]
+  :is([data-part="notice"], [data-part="navigation"], [data-part="extended-navigation"])
+  :is(a, span) {
+  color: var(--telekom-color-text-and-icon-standard);
+  font-size: var(--font-size);
+  line-height: var(--telekom-typography-line-spacing-standard);
+}
+
+.scale-telekom-footer[data-type="minimal"] a:hover {
+  color: var(--telekom-color-text-and-icon-primary-hovered);
+}
+
+.scale-telekom-footer[data-type="minimal"] a:active {
+  color: var(--telekom-color-text-and-icon-primary-pressed);
+}
+
+/* On the dark surface the standard footer marks links with a bottom rule. */
+.scale-telekom-footer:not([data-type="minimal"]) a:hover {
+  border-radius: 0;
+  border-bottom: 1px solid var(--font-color);
+}
+
+.scale-telekom-footer:not([data-type="minimal"]) a:active {
+  color: var(--telekom-color-text-and-icon-white-additional);
+  border-bottom: 1px solid var(--telekom-color-text-and-icon-white-additional);
+}
+
+.scale-telekom-footer[data-type="minimal"] a:focus-visible {
+  outline: var(--telekom-line-weight-highlight) solid
+    var(--telekom-color-functional-focus-standard);
+  outline-offset: 1px;
+}
+
+.scale-telekom-footer:not([data-type="minimal"]) a:focus-visible {
+  outline: var(--telekom-line-weight-highlight) solid
+    var(--telekom-color-functional-focus-on-dark-background);
+  outline-offset: 1px;
+}
+
+@media screen and (min-width: 640px) {
+  .scale-telekom-footer
+    :is([data-part="notice"], [data-part="navigation"], [data-part="extended-navigation"])
+    ul,
+  .scale-telekom-footer > ul {
+    flex-direction: row;
+    align-items: center;
+    column-gap: var(--_nav-items-spacing);
+    row-gap: var(--telekom-spacing-composition-space-03);
+  }
+}
+
+@media screen and (min-width: 1040px) {
+  .scale-telekom-footer
+    :is([data-part="notice"], [data-part="navigation"], [data-part="extended-navigation"])
+    ul,
+  .scale-telekom-footer > ul {
+    --_nav-items-spacing: var(--telekom-spacing-composition-space-08);
+    row-gap: var(--telekom-spacing-composition-space-04);
+  }
+
+  .scale-telekom-footer
+    :is([data-part="notice"], [data-part="navigation"], [data-part="extended-navigation"])
+    :is(a, span),
+  .scale-telekom-footer > :is(a, span) {
+    font: var(--font-large);
+  }
+}
+
+@media screen and (min-width: 1296px) {
+  .scale-telekom-footer
+    :is([data-part="notice"], [data-part="navigation"], [data-part="extended-navigation"])
+    ul,
+  .scale-telekom-footer > ul {
+    --_nav-items-spacing: var(--telekom-spacing-composition-space-14);
+  }
+}

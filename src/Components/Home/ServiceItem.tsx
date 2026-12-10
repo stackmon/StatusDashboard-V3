@@ -94,7 +94,7 @@ export function ServiceItem({ RegionService }: IServiceItem) {
   }, [DB, RegionService, auth.isAuthenticated]);
 
   return (
-    <li className="flex items-center py-2">
+    <li className="flex items-center py-1.5">
       {future ? (
         <a className="flex h-6 items-center" href={`/Event/${nonInfoId}`}>
           <span className="relative inline-flex">
@@ -112,10 +112,12 @@ export function ServiceItem({ RegionService }: IServiceItem) {
           <Indicator Type={type} />
         )}
 
-      <label className="ml-2.5 text-xl font-medium text-slate-700 flex items-center justify-between w-full">
+      <div className="ml-3 flex w-full items-center justify-between gap-3 text-lg font-medium text-ods-text">
         <a
           href={getServiceUrl(RegionService.Service.Name)}
           target="_blank"
+          rel="noreferrer"
+          className="rounded-ods-sm underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
         >
           {RegionService.Service.Name}
         </a>
@@ -125,7 +127,7 @@ export function ServiceItem({ RegionService }: IServiceItem) {
             <Indicator Type={EventType.Information} />
           </a>
         )}
-      </label>
+      </div>
     </li>
   );
 }

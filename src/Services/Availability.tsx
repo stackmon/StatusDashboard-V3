@@ -1,9 +1,7 @@
-import { ScaleLoadingSpinner } from "@telekom/scale-components-react";
-import { useCreation, useRequest } from "ahooks";
-import { createContext, JSX, Suspense, useContext, useEffect, useState } from "react";
-import { BehaviorSubject } from "rxjs";
+import { ODSLoadingSpinner } from "@telekom-ods/react-ui-kit";
+import { useRequest } from "ahooks";
+import { createContext, JSX, Suspense, useContext, useState } from "react";
 import { ApiError } from "~/Helpers/ApiError";
-import { Station } from "~/Helpers/Entities";
 import { fetchPlus } from "~/Helpers/fetchPlus";
 import { Logger } from "~/Helpers/Logger";
 import { DB } from "./DB";
@@ -70,22 +68,10 @@ export function useAvailability() {
  * @since 1.0.0
  * @version 0.1.0
  */
-export function AvailaContext({ children }: { children: JSX.Element }) {
+export function AvailaContext({ children, Region }: { children: JSX.Element; Region: Models.IRegion }) {
   const { DB } = useStatus();
-  const [region, setRegion] = useState(DB.Regions[0]);
   const [ins, setDB] = useState(db.Ins);
   const [error, setError] = useState<ApiError>();
-
-  const regionSub = useCreation(
-    () => Station.get(key, () => {
-      const first = DB.Regions[0];
-      return new BehaviorSubject(first);
-    }), []);
-
-  useEffect(() => {
-    const sub = regionSub.subscribe(setRegion);
-    return () => sub.unsubscribe();
-  }, []);
 
   const url = process.env.SD_BACKEND_URL;
 
@@ -135,8 +121,8 @@ export function AvailaContext({ children }: { children: JSX.Element }) {
   });
 
   return (
-    <CTX.Provider value={{ Availa: ins, Region: region, Error: error }}>
-      <Suspense fallback={<ScaleLoadingSpinner size="large" text={`Loading ${key}...`} />}>
+    <CTX.Provider value={{ Availa: ins, Region, Error: error }}>
+      <Suspense fallback={<ODSLoadingSpinner size="large" labelText={`Loading ${key}...`} />}>
         {children}
       </Suspense>
     </CTX.Provider>

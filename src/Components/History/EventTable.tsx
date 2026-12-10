@@ -67,7 +67,11 @@ export function EventTable({
 }: IEventTable) {
   const [sort, setSort] = useState<ISort>();
   const [page, setPage] = useState(0);
-  const [pageSize, setPageSize] = useState(() => readPageSize(storageKey, defaultPageSize));
+  const [pageSize, setPageSize] = useState(() => {
+    const stored = readPageSize(storageKey, defaultPageSize);
+
+    return pageSizeOptions.includes(stored) ? stored : defaultPageSize;
+  });
 
   const sorted = useMemo(() => {
     if (!sort) return events;
@@ -91,10 +95,15 @@ export function EventTable({
     });
   }, [events, columns, sort]);
 
+  // Filtering can shrink the list under the current page; clamp instead of
+  // rendering an empty table with a pagination footer that still says page 3.
+  const lastPage = Math.max(0, Math.ceil(sorted.length / pageSize) - 1);
+  const currentPage = Math.min(page, lastPage);
+
   const visible = useMemo(() => {
-    const start = page * pageSize;
+    const start = currentPage * pageSize;
     return sorted.slice(start, start + pageSize);
-  }, [sorted, page, pageSize]);
+  }, [sorted, currentPage, pageSize]);
 
   function changePageSize(next: number) {
     setPageSize(next);
@@ -123,13 +132,15 @@ export function EventTable({
         <ODSTable
           pagination={sorted.length > pageSizeOptions[0]}
           paginationTableProps={{
-            page,
+            page: currentPage,
             pageSize,
             pageTotal: sorted.length,
             pageSizeOptions,
             onChange: (options) => {
-              setPage(options.page);
-              setPageSize(options.pageSize);
+              const nextLastPage = Math.max(0, Math.ceil(sorted.length / options.pageSize) - 1);
+
+              setPage(Math.min(options.page, nextLastPage));
+              changePageSize(options.pageSize);
             },
           }}
         >

@@ -1,89 +1,96 @@
 import dayjs from "dayjs";
 import { chain } from "lodash";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet";
+import {
+  ScaleDataGrid,
+  ScaleIconActionCheckmark,
+  ScaleIconActionMenu,
+  ScaleMenuFlyoutItem,
+  ScaleMenuFlyoutList,
+  type ScaleDataGridHandle,
+} from "~/Components/Scale";
 import { Authorized, CanApprove, CanCreate, useCurrentUserId, useRoles } from "~/Components/Auth/With";
 import { EventStatus } from "~/Components/Event/Enums";
-import { EventTable, type IEventColumn } from "~/Components/History/EventTable";
 import { Dic } from "~/Helpers/Entities";
 import { useStatus } from "~/Services/Status";
-import { Models } from "~/Services/Status.Models";
 
-function servicesOf(event: Models.IEvent) {
-  return chain(Array.from(event.RegionServices))
-    .map(rs => rs.Service.Name)
-    .uniq()
-    .value();
-}
-
-function regionsOf(event: Models.IEvent) {
-  return chain(Array.from(event.RegionServices))
-    .map(rs => rs.Region.Name)
-    .uniq()
-    .value();
-}
-
-const Columns: IEventColumn[] = [
-  {
-    key: "id",
-    label: "ID",
-    headClassName: "whitespace-nowrap",
-    cellClassName: "whitespace-nowrap",
-    render: (event) => event.Id,
-    sortValue: (event) => event.Id,
-  },
-  {
-    key: "start",
-    label: "Plan Start CET",
-    headClassName: "whitespace-nowrap",
-    cellClassName: "whitespace-nowrap",
-    render: (event) => dayjs(event.Start).tz(Dic.TZ).format(Dic.Time),
-    sortValue: (event) => event.Start.getTime(),
-  },
-  {
-    key: "end",
-    label: "Plan End CET",
-    headClassName: "whitespace-nowrap",
-    cellClassName: "whitespace-nowrap",
-    render: (event) => event.End ? dayjs(event.End).tz(Dic.TZ).format(Dic.Time) : "-",
-    sortValue: (event) => event.End?.getTime() ?? 0,
-  },
-  {
-    key: "region",
-    label: "Region",
-    headClassName: "whitespace-nowrap",
-    cellClassName: "whitespace-nowrap",
-    render: (event) => regionsOf(event).join(", "),
-    sortValue: (event) => regionsOf(event).join(", "),
-  },
-  {
-    key: "service",
-    label: "Service",
-    render: (event) => {
-      const services = servicesOf(event);
-
-      return services.length > 2
-        ? `${services.slice(0, 2).join(", ")} +${services.length - 2}`
-        : services.join(", ");
-    },
-    sortValue: (event) => servicesOf(event).join(", "),
-  },
-];
+const PAGE_SIZE_KEY = "reviewsPageSize";
+const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
 /**
  * @author Aloento
  * @since 1.3.0
- * @version 0.4.0
+ * @version 0.3.0
  */
 export function Reviews() {
   const { DB } = useStatus();
+  const gridRef = useRef<ScaleDataGridHandle>(null);
   const roles = useRoles();
   const currentUserId = useCurrentUserId();
   const canApprove = CanApprove(roles);
+
+  const [pageSize, setPageSize] = useState<number>(() => {
+    const stored = localStorage.getItem(PAGE_SIZE_KEY);
+    return stored ? parseInt(stored, 10) : 10;
+  });
 
   const pendingEvents = DB.Events.filter((x) =>
     x.Status === EventStatus.PendingReview &&
     (canApprove || x.Creator === currentUserId)
   );
+
+  useLayoutEffect(() => {
+    if (!gridRef.current) {
+      return;
+    }
+
+    const grid = gridRef.current;
+
+    grid.fields = [
+      { type: "number", label: "ID", sortable: true },
+      { type: "text", label: "Plan Start CET", sortable: true },
+      { type: "text", label: "Plan End CET", sortable: true },
+      { type: "text", label: "Region", sortable: true },
+      { type: "text", label: "Service", sortable: true, stretchWeight: 0.8 },
+      { type: "actions", label: "Detail" },
+    ];
+
+    const events = chain(pendingEvents)
+      .map((x) => {
+        const rs = Array.from(x.RegionServices);
+
+        const services = chain(rs)
+          .map(s => s.Service.Name)
+          .uniq()
+          .value();
+
+        const regions = chain(rs)
+          .map(r => r.Region.Name)
+          .uniq()
+          .value();
+
+        return [
+          x.Id,
+          dayjs(x.Start).tz(Dic.TZ).format(Dic.Time),
+          x.End ? dayjs(x.End).tz(Dic.TZ).format(Dic.Time) : "-",
+          regions.join(", "),
+          services.length > 2
+            ? `${services.slice(0, 2).join(", ")} +${services.length - 2}`
+            : services.join(", "),
+          [
+            {
+              label: "↗",
+              variant: "secondary",
+              href: `/Event/${x.Id}`
+            }
+          ]
+        ];
+      })
+      .value();
+
+    grid.rows = events;
+  }, [gridRef.current, pendingEvents]);
 
   return (
     <Authorized rules={CanCreate}>
@@ -91,16 +98,40 @@ export function Reviews() {
         <title>Reviews - {Dic.App} {Dic.Prod}</title>
       </Helmet>
 
-      <h1 className="sr-only">Pending reviews</h1>
-
-      <EventTable
+      <ScaleDataGrid
+        className="h-full rounded-lg bg-white shadow-md"
+        pageSize={pageSize}
         heading="Pending Review Maintenances"
-        events={pendingEvents}
-        columns={Columns}
-        storageKey="reviewsPageSize"
-        defaultPageSize={10}
-        emptyText="Nothing is waiting for your review."
-      />
+        hideBorder
+        ref={gridRef}
+      >
+        <ScaleMenuFlyoutItem slot="menu" className="scale-menu-trigger">
+          Page Size
+          <ScaleIconActionMenu slot="prefix" className="mr-2" />
+
+          <ScaleMenuFlyoutList slot="sublist">
+            {PAGE_SIZE_OPTIONS.map((size) => (
+              <ScaleMenuFlyoutItem
+                key={size}
+                onScaleSelect={() => {
+                  setPageSize(size);
+                  localStorage.setItem(PAGE_SIZE_KEY, size.toString());
+                }}
+              >
+                {size}
+                <ScaleIconActionCheckmark
+                  slot="prefix"
+                  size={16}
+                  className="mr-2"
+                  style={{
+                    visibility: pageSize === size ? "visible" : "hidden"
+                  }}
+                />
+              </ScaleMenuFlyoutItem>
+            ))}
+          </ScaleMenuFlyoutList>
+        </ScaleMenuFlyoutItem>
+      </ScaleDataGrid>
     </Authorized>
   );
 }

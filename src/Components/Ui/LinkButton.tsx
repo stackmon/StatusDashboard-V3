@@ -1,20 +1,20 @@
 import { cn } from "./cn";
 
 /**
- * A button that reads as an ODS link. Used for inline actions such as
+ * A button that reads as a link. Used for inline actions such as
  * "Login Again" inside a toast, where navigation is triggered in code.
  *
  * @author Aloento
  * @since 1.8.0
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function LinkButton({ className, type = "button", ...rest }: React.ComponentPropsWithoutRef<"button">) {
   return (
     <button
       type={type}
       className={cn(
-        "cursor-pointer rounded-ods-sm bg-transparent p-0 text-left font-medium text-ods-link underline-offset-2",
-        "hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent",
+        "cursor-pointer bg-transparent p-0 text-left font-medium text-[var(--scl-color-text-link)] underline-offset-2",
+        "hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--scl-color-text-link)]",
         className
       )}
       {...rest}

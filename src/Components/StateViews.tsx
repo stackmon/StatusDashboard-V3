@@ -1,5 +1,5 @@
-import { ODSLoadingSpinner } from "@telekom-ods/react-ui-kit";
 import { type ReactNode } from "react";
+import { ScaleLoadingSpinner } from "~/Components/Scale";
 import type { ApiError } from "~/Helpers/ApiError";
 import { getUserFriendlyMessage } from "~/Helpers/ApiError";
 
@@ -11,7 +11,7 @@ import { getUserFriendlyMessage } from "~/Helpers/ApiError";
 export function LoadingView({ text = "Loading..." }: { text?: string }) {
   return (
     <div className="flex min-h-[40vh] items-center justify-center">
-      <ODSLoadingSpinner size="large" labelText={text} />
+      <ScaleLoadingSpinner size="large" text={text} />
     </div>
   );
 }

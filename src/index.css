@@ -2,234 +2,35 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  color-scheme: light;
+  color-scheme: light !important;
 }
 
-/*
- * The ODS token names are long and carry no intent, so they are mapped onto the
- * Tailwind scale once, here. Markup uses bg-ods-surface / text-ods-text and
- * friends; raw var(--colours-*) references stay out of the components.
- *
- * TeleNeo itself comes from @telekom-ods/design-tokens/typography.css, which is
- * imported in src/index.tsx so Vite bundles the woff2 files with a content hash.
- */
-@theme {
-  --font-sans: "TeleNeo Var", ui-sans-serif, system-ui, sans-serif;
-
-  --color-ods-background: var(--colours-basic-background);
-  --color-ods-background-subtle: var(--colours-basic-background-subtle);
-  --color-ods-surface: var(--colours-basic-background-card);
-  --color-ods-surface-subtle: var(--colours-basic-background-card-subtle);
-  --color-ods-text: var(--colours-basic-text);
-  --color-ods-text-dominant: var(--colours-basic-text-dominant);
-  --color-ods-text-recessive: var(--colours-basic-text-recessive);
-  --color-ods-accent: var(--colours-basic-accent);
-  --color-ods-accent-secondary: var(--colours-basic-accent-secondary);
-  --color-ods-on-accent: var(--colours-basic-text-on-accent);
-  --color-ods-stroke: var(--colours-basic-stroke);
-  --color-ods-stroke-subtle: var(--colours-basic-stroke-subtle);
-  --color-ods-border: var(--colours-shades-neutral-shades-200);
-  --color-ods-link: var(--colours-basic-text-link);
-  --color-ods-success: var(--colours-functional-success-standard);
-  --color-ods-success-subtle: var(--colours-functional-success-subtle);
-  --color-ods-warning: var(--colours-functional-warning-standard);
-  --color-ods-warning-subtle: var(--colours-functional-warning-subtle);
-  --color-ods-error: var(--colours-functional-destructive-standard);
-  --color-ods-error-subtle: var(--colours-functional-destructive-subtle);
-  --color-ods-info: var(--colours-functional-informational-standard);
-  --color-ods-info-subtle: var(--colours-functional-informational-subtle);
-  --color-ods-overlay: var(--colours-basic-modal-overlay);
-
-  --animate-ods-fade-in: ods-fade-in 150ms ease-out;
-  --animate-ods-fade-out: ods-fade-out 120ms ease-in;
-  --animate-ods-pop-in: ods-pop-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-ods-pop-out: ods-pop-out 120ms ease-in;
-  --animate-ods-slide-in: ods-slide-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-ods-slide-out: ods-slide-out 160ms ease-in;
-
-  --radius-ods-sm: var(--radius-small);
-  --radius-ods-md: var(--radius-medium);
-  --radius-ods-lg: var(--radius-large);
-  --radius-ods-full: var(--radius-full);
-}
-
-@keyframes ods-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes ods-fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
-@keyframes ods-pop-in {
-  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes ods-pop-out {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to { opacity: 0; transform: translateY(-4px) scale(0.97); }
-}
-
-@keyframes ods-slide-in {
-  from { opacity: 0.5; transform: translateX(100%); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes ods-slide-out {
-  from { opacity: 1; transform: translateX(0); }
-  to { opacity: 0.5; transform: translateX(100%); }
-}
-
-/*
- * Deliberately outside @layer base: the ODS typography and token sheets are
- * unlayered, so the page defaults have to be unlayered as well or Tailwind's
- * preflight would win over them.
- */
 html,
 body {
-  /* Tailwind zinc-50, which is the surface the reference dashboard sits on. */
-  background-color: var(--color-zinc-50);
-  color: var(--colours-basic-text);
-  font-family: var(--body-m-regular-font-family);
-  font-size: var(--body-m-regular-font-size);
-  font-weight: var(--body-m-regular-font-weight);
-  line-height: var(--body-m-regular-line-height);
-  letter-spacing: var(--body-m-regular-letter-spacing);
   -moz-osx-font-smoothing: grayscale;
-  -webkit-font-smoothing: antialiased;
-}
-
-@layer base {
-
-  /*
-   * One focus ring for the whole app. ODS components draw their own on top of
-   * this; anything we build by hand inherits it instead of opting out.
-   */
-  :focus-visible {
-    outline: 2px solid var(--colours-basic-accent);
-    outline-offset: 2px;
-  }
-
-  body {
-    margin: 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
+  -webkit-font-smoothing: subpixel-antialiased;
 }
 
 img {
   image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
 }
+
+.blue-dot {
+  position: absolute !important;
+  top: -10%;
+  right: -10%;
+}
+
+.with-dot {
+  position: relative;
+}
+
 /*
- * ---------------------------------------------------------------------------
- * ODS component refinements, pixel-matched to the Scale dashboard
- * ---------------------------------------------------------------------------
- * ODS ships its component CSS unlayered, so the only way to adjust it is an
- * unlayered block of our own. Every override stays in this one place.
- *
- * The reference site (status.otc-service.com) draws its event table as a plain
- * white surface: a 54px row, zebra striping on the neutral 100 token, a 16px
- * bold header in 65% body ink and no cell rules at all. Stock ODSTable does the
- * opposite, so the numbers below come from measuring that page, and every colour
- * is an ODS token rather than a literal.
+ * Scale hides the DataGrid scroll part's horizontal overflow because the
+ * measured column widths reserve scrollbar space and trigger a phantom
+ * scrollbar. The port keeps the same rule on its own scroll container.
  */
-.ODSTable-Wrapper {
-  border: 0 !important;
-  border-radius: 0 !important;
-}
-
-.ODSTable-Wrapper table {
-  border-collapse: collapse;
-  width: 100%;
-}
-
-.ODSTable-Wrapper thead th {
-  background: transparent !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--colours-shades-neutral-shades-100) !important;
-  color: color-mix(in srgb, var(--colours-basic-text) 65%, var(--colours-basic-background)) !important;
-  font-size: 1rem !important;
-  font-weight: 700 !important;
-  padding: 0.5rem 1rem !important;
-}
-
-.ODSTable-Wrapper thead th:first-child {
-  padding-left: 1.5rem !important;
-}
-
-.ODSTable-Wrapper tbody td,
-.ODSTable-Wrapper tbody th {
-  border: 0 !important;
-  font-size: 1rem !important;
-  font-weight: 400 !important;
-  height: 54px;
-  padding: 0 1rem !important;
-}
-
-.ODSTable-Wrapper tbody td:first-child,
-.ODSTable-Wrapper tbody th:first-child {
-  padding-left: 1.5rem !important;
-}
-
-.ODSTable-Wrapper tbody tr:nth-child(even) > td,
-.ODSTable-Wrapper tbody tr:nth-child(even) > th {
-  background: var(--colours-shades-neutral-shades-100) !important;
-}
-
-.ODSTable-Wrapper tbody tr:hover > td,
-.ODSTable-Wrapper tbody tr:hover > th {
-  background: var(--colours-shades-neutral-shades-200) !important;
-}
-
-/* ODS sets every label cell to 700; the reference table is regular weight. */
-.ODSTableRowCell-Label,
-.ODSTableRowCell-LabelContainer {
-  font-weight: 400 !important;
-}
-
-.ODSTable-Pagination {
-  border-top: 1px solid var(--colours-shades-neutral-shades-100) !important;
-}
-
-/* ODS frames its inputs with the strong stroke token (black); the reference
-   controls use the quiet neutral. */
-.ODSTextField-InputField,
-.ODSDropdownSelect-InputField,
-.ODSDatePicker-InputField {
-  --colours-basic-stroke: var(--colours-shades-neutral-shades-300);
-}
-
-/* Below the desktop breakpoint the six columns would squeeze the service names
-   into five-line cells; a fixed min width keeps rows on one line and lets the
-   named scroll region do the horizontal work instead. */
-@media (max-width: 1023px) {
-  .ODSTable-Wrapper table {
-    min-width: 900px;
-  }
-}
-
-.ODSTable-Wrapper thead tr {
-  background: transparent !important;
-}
-
-/* ODS paints a grey chip behind every header label; the reference header is plain text. */
-.ODSTable-Wrapper thead th > div,
-.ODSTable-Wrapper thead th > div > div,
-.ODSTable-Wrapper thead th > div > div > div {
-  background: transparent !important;
-  padding: 0 !important;
-  min-height: 0 !important;
+.data-grid__scroll-container {
+  overflow-x: hidden !important;
 }

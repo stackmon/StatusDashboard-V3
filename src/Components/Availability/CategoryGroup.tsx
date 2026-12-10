@@ -1,64 +1,75 @@
+import { ODSTableRow, ODSTableRowCell } from "@telekom-ods/react-ui-kit";
 import { useMemo } from "react";
 import { useAvailability } from "~/Services/Availability";
 import { Models } from "~/Services/Status.Models";
 
 /**
+ * The ODS functional surface for a monthly availability figure. The previous
+ * version built `bg-${colour}-100` strings at runtime, which Tailwind's scanner
+ * never sees — the cells had no colour at all in a production build.
+ */
+function tone(value: number): string {
+  if (value >= 99.95) return "bg-ods-success-subtle!";
+  if (value >= 99) return "bg-ods-warning-subtle!";
+  return "bg-ods-error-subtle!";
+}
+
+function AvailabilityCells({ Percentages }: { Percentages: number[] }) {
+  return (
+    <>
+      {Percentages.map((percentage, i) => (
+        <ODSTableRowCell
+          key={i}
+          type="label"
+          label={percentage.toFixed(2)}
+          className={`text-center ${tone(percentage)}`}
+        />
+      ))}
+    </>
+  );
+}
+
+/**
  * @author Aloento
  * @since 1.0.0
- * @version 0.2.0
+ * @version 0.3.0
  */
 export function CategoryGroup({ Category }: { Category: Models.ICategory }) {
   const { Availa, Region } = useAvailability();
 
-  const avas = useMemo(() => {
-    const res = Availa
-      .filter(x => x.RS.Region.Id === Region.Id)
-      .filter(x => x.RS.Service.Category.Id === Category.Id);
-
-    return res;
-  }, [Availa, Region]);
-
-  function getColor(val: number): string {
-    const color = val >= 99.95
-      ? "emerald" : val >= 99
-        ? "amber" : "rose";
-
-    return `bg-${color}-100 hover:bg-${color}-200`;
-  }
+  const avas = useMemo(() => Availa
+    .filter(x => x.RS.Region.Id === Region.Id)
+    .filter(x => x.RS.Service.Category.Id === Category.Id),
+    [Availa, Region, Category]);
 
   if (!avas.length) {
     return null;
   }
 
-  return <>
-    <tr>
-      <td rowSpan={avas.length} className="text-lg">
-        {Category.Name}
-      </td>
+  const [first, ...rest] = avas;
 
-      <td className="text-lg">
-        {avas[0].RS.Service.Name}
-      </td>
+  return (
+    <>
+      <ODSTableRow>
+        <ODSTableRowCell
+          type="slot"
+          rowSpan={avas.length}
+          className="align-top"
+          contentSlot={<span className="font-medium text-ods-text">{Category.Name}</span>}
+        />
 
-      {avas[0].Percentages.map((perc, i) => (
-        <td key={i} className={`border-l text-center ${getColor(perc)}`}>
-          {perc.toFixed(2)}
-        </td>
+        <ODSTableRowCell type="label" label={first.RS.Service.Name} className="whitespace-nowrap" />
+
+        <AvailabilityCells Percentages={first.Percentages} />
+      </ODSTableRow>
+
+      {rest.map((ava, i) => (
+        <ODSTableRow key={i}>
+          <ODSTableRowCell type="label" label={ava.RS.Service.Name} className="whitespace-nowrap" />
+
+          <AvailabilityCells Percentages={ava.Percentages} />
+        </ODSTableRow>
       ))}
-    </tr>
-
-    {avas.slice(1).map((ava, i) => (
-      <tr key={i}>
-        <td className="text-lg">
-          {ava.RS.Service.Name}
-        </td>
-
-        {ava.Percentages.map((perc, j) => (
-          <td key={j} className={`border-l text-center ${getColor(perc)}`}>
-            {perc.toFixed(2)}
-          </td>
-        ))}
-      </tr>
-    ))}
-  </>;
+    </>
+  );
 }

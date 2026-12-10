@@ -1,0 +1,75 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * Why this file still exists (Tailwind is the default for this port):
+ *
+ * - The host declares the five validation colour variables and the
+ *   icon-size/font-size variables shared by the text and icon; Tailwind cannot
+ *   scope variables to a component host.
+ * - The 11px icon box and its 0.1666em optical top margin are magic-number
+ *   alignment rules from the source; keeping them together avoids repeating
+ *   arbitrary values at every call site.
+ * - The flex row-reverse order (icon visually before the text while remaining
+ *   after it in the DOM) is a layout contract of the component.
+ * - :where() zeroes host specificity so caller className utilities win.
+ */
+
+:where(.scale-helper-text) {
+  --color-informational: var(--telekom-color-text-and-icon-functional-informational);
+  --color-warning: var(--telekom-color-text-and-icon-functional-warning);
+  --color-danger: var(--scl-color-form-error-message, var(--telekom-color-text-and-icon-functional-danger));
+  --color-success: var(--telekom-color-text-and-icon-functional-success);
+  --color-neutral: var(--telekom-color-text-and-icon-additional);
+  --font-size: 0.75rem;
+  --font-weight: 700;
+  --line-height: 1.35;
+  --icon-size-helper-text: 11px;
+}
+
+/* Inner row: reverse order puts the trailing icon before the text. */
+.helper-text {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  font-size: var(--font-size);
+  font-weight: var(--font-weight);
+  line-height: var(--line-height);
+}
+
+[part="text"] {
+  text-align: left;
+}
+
+/* Icon host: the source applied these margins to the scale-icon element
+   itself; hostClassName puts them on the generated icon host instead of an
+   extra wrapper. */
+.helper-text__icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: var(--telekom-spacing-composition-space-03);
+  margin-top: 0.1666em;
+}
+
+/* The SVG is 24px by attribute; CSS shrinks it to the 11px source size. */
+.helper-text__icon .scale-icon {
+  height: var(--icon-size-helper-text);
+  width: var(--icon-size-helper-text);
+}
+
+/* Validation colours: one token pair per state. */
+.helper-text--informational { color: var(--color-informational); }
+.helper-text--warning { color: var(--color-warning); }
+.helper-text--danger { color: var(--color-danger); }
+.helper-text--success { color: var(--color-success); }
+.helper-text--neutral { color: var(--color-neutral); }

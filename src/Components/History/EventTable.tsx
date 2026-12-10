@@ -137,10 +137,15 @@ export function EventTable({
             pageTotal: sorted.length,
             pageSizeOptions,
             onChange: (options) => {
-              const nextLastPage = Math.max(0, Math.ceil(sorted.length / options.pageSize) - 1);
+              const sizeChanged = options.pageSize !== pageSize;
 
+              if (sizeChanged) {
+                changePageSize(options.pageSize);
+                return;
+              }
+
+              const nextLastPage = Math.max(0, Math.ceil(sorted.length / options.pageSize) - 1);
               setPage(Math.min(options.page, nextLastPage));
-              changePageSize(options.pageSize);
             },
           }}
         >
@@ -158,6 +163,14 @@ export function EventTable({
                     showSortIndicator={!!column.sortValue}
                     onSort={(direction) => {
                       if (!column.sortValue) return;
+
+                      // No direction means ODS reached its "unsorted" step, so
+                      // drop the sort and fall back to the default order.
+                      if (!direction && active) {
+                        setSort(undefined);
+                        setPage(0);
+                        return;
+                      }
 
                       setSort({
                         key: column.key,

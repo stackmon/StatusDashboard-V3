@@ -39,7 +39,18 @@ const Columns: IEventColumn[] = [
     headClassName: "whitespace-nowrap",
     cellClassName: "whitespace-nowrap",
     render: (event) => <EventTag Type={event.Type} />,
-    sortValue: (event) => Object.values(EventType).indexOf(event.Type),
+    // Declaration order of the enum is not severity order; sort the way the
+    // rest of the UI ranks events.
+    sortValue: (event) => {
+      switch (event.Type) {
+        case EventType.Information: return 0;
+        case EventType.Outage: return 1;
+        case EventType.Major: return 2;
+        case EventType.Minor: return 3;
+        case EventType.Maintenance: return 4;
+        default: return 5;
+      }
+    },
   },
   {
     key: "start",

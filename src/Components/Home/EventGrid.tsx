@@ -10,10 +10,28 @@ import { useStatus } from "~/Services/Status";
 import { EventStatus, EventType, IsIncident, IsOpenStatus } from "../Event/Enums";
 import { getEventTag } from "../History/EventTag";
 
+function eventRank(type: EventType) {
+  switch (type) {
+    case EventType.Information: return 0;
+    case EventType.Outage: return 1;
+    case EventType.Major: return 2;
+    case EventType.Minor: return 3;
+    case EventType.Maintenance: return 4;
+    default: return 5;
+  }
+}
+
+/**
+ * Milliseconds until the maintenance window opens, or 0 when it is running.
+ */
+function maintenanceDistance(start: Date, now: number) {
+  return Math.max(start.getTime() - now, 0);
+}
+
 /**
  * @author Aloento
  * @since 1.0.0
- * @version 0.4.0
+ * @version 0.4.1
  */
 export function EventGrid() {
   const { DB } = useStatus();
@@ -55,6 +73,8 @@ export function EventGrid() {
       { type: "actions", label: "Detail" },
     ];
 
+    const now = Date.now();
+
     const events = chain(DB.Events)
       .map((x) => {
         const rs = Array.from(x.RegionServices);
@@ -90,19 +110,17 @@ export function EventGrid() {
 
         return IsOpenStatus(x.Status);
       })
+      // Rank groups the list by type. Inside the maintenance bucket the window
+      // nearest to now wins, so maintenance planned far ahead cannot push the
+      // running one or the next upcoming one down; the other buckets keep the
+      // newest-start-first order, and the id breaks ties deterministically.
       .orderBy([
-        x => {
-          switch (x.Type) {
-            case EventType.Information: return 0;
-            case EventType.Outage: return 1;
-            case EventType.Major: return 2;
-            case EventType.Minor: return 3;
-            case EventType.Maintenance: return 4;
-            default: return 5;
-          }
-        },
-        x => x.Start
-      ], ["asc", "desc"])
+        x => eventRank(x.Type),
+        x => x.Type === EventType.Maintenance
+          ? maintenanceDistance(x.Start, now)
+          : -x.Start.getTime(),
+        x => x.Id
+      ], ["asc", "asc", "asc"])
       .map(x => {
         const tagArray = getEventTag(x.Type);
 

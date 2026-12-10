@@ -1,0 +1,235 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/* The upstream :host block, kept on the port's root so the inner surface can
+   read the same values through inheritance. */
+.scale-notification {
+  --notification-width: 100%;
+  --notification-width-toast: 25rem;
+  --notification-radius: var(--telekom-radius-standard);
+  --notification-spacing-y: var(--telekom-spacing-composition-space-06);
+  --notification-spacing-y-inner: var(--telekom-spacing-composition-space-04);
+  --notification-spacing-x-aside: var(--telekom-spacing-composition-space-14);
+
+  --notification-duration: var(--telekom-motion-duration-transition);
+  --notification-easing-in: var(--telekom-motion-easing-enter);
+  /* The installed token set renamed upstream's --telekom-motion-easing-exit to
+     ...-easing-leave; same cubic-bezier, current name. */
+  --notification-easing-out: var(--telekom-motion-easing-leave);
+
+  --notification-translate-x: 0;
+  --notification-translate-y: 0;
+
+  --notification-background: transparent;
+  --notification-accent: transparent;
+  --notification-accent-text: currentColor;
+  --notification-shadow: none;
+
+  /* The custom element hosted nothing of its own; display: contents keeps the
+     same box tree so the surface stays a direct child of the page flow. */
+  display: contents;
+}
+
+/* The only visible box. Tailwind cannot express "hidden until the leave
+   animation has run", so the display switch lives here. */
+.scale-notification__base {
+  position: relative;
+  display: none;
+  box-sizing: border-box;
+  border-radius: var(--notification-radius);
+  padding-right: var(--notification-spacing-x-aside);
+  width: var(--notification-width);
+  background: var(--notification-background);
+  box-shadow: var(--notification-shadow);
+  font: var(--telekom-text-style-body);
+}
+
+/* Opened is the only state that paints the surface. */
+.scale-notification__base[data-open] {
+  display: flex;
+}
+
+/* The enter/leave animation. Only the `from` frame is declared, so the
+   element animates to its natural state exactly like upstream's keyframes. */
+@keyframes scale-notification-toggle {
+  from {
+    opacity: 0;
+    transform: translate3d(
+      var(--notification-translate-x),
+      var(--notification-translate-y),
+      0
+    );
+  }
+}
+
+/* Enter plays the keyframe forwards. */
+.scale-notification__base[data-animation="in"] {
+  animation-name: scale-notification-toggle;
+  animation-duration: var(--notification-duration);
+  animation-timing-function: var(--notification-easing-in);
+}
+
+/* Leave plays the same keyframe backwards before the node is hidden. */
+.scale-notification__base[data-animation="out"] {
+  animation-name: scale-notification-toggle;
+  animation-duration: var(--notification-duration);
+  animation-timing-function: var(--notification-easing-out);
+  animation-direction: reverse;
+}
+
+/* Functional variants: the subtle surface plus the accent ink of the icon. */
+.scale-notification__base[data-variant="informational"] {
+  --notification-background: var(--telekom-color-functional-informational-subtle);
+  --notification-accent: var(--telekom-color-functional-informational-standard);
+  --notification-accent-text: var(--telekom-color-text-and-icon-functional-informational);
+}
+
+.scale-notification__base[data-variant="success"] {
+  --notification-background: var(--telekom-color-functional-success-subtle);
+  --notification-accent: var(--telekom-color-functional-success-standard);
+  --notification-accent-text: var(--telekom-color-text-and-icon-functional-success);
+}
+
+.scale-notification__base[data-variant="warning"] {
+  --notification-background: var(--telekom-color-functional-warning-subtle);
+  --notification-accent: var(--telekom-color-functional-warning-standard);
+  --notification-accent-text: var(--telekom-color-text-and-icon-functional-warning);
+}
+
+.scale-notification__base[data-variant="danger"] {
+  --notification-background: var(--telekom-color-functional-danger-subtle);
+  --notification-accent: var(--telekom-color-functional-danger-standard);
+  --notification-accent-text: var(--telekom-color-text-and-icon-functional-danger);
+}
+
+/* Banner lifts off the page; the toast additionally has a fixed width and
+   slides in from the side it is anchored to. */
+.scale-notification__base[data-type="banner"] {
+  --notification-shadow: var(--telekom-shadow-floating-standard);
+}
+
+.scale-notification__base[data-type="toast"] {
+  --notification-translate-x: var(--telekom-spacing-composition-space-05);
+  --notification-shadow: var(--telekom-shadow-top);
+  width: var(--notification-width-toast);
+  /* Port addition: 25rem is wider than a 390px phone, and a toast that cannot
+     shrink would push the document sideways. Only bites below 25rem of room. */
+  max-width: 100%;
+}
+
+/* The icon column reserves the left gutter of the surface; a toast paints it
+   in the accent colour and turns the glyph white. */
+.scale-notification__icon {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: flex-start;
+  width: var(--notification-spacing-x-aside);
+  padding-top: var(--notification-spacing-y);
+  padding-bottom: var(--notification-spacing-y);
+  border-top-left-radius: var(--notification-radius);
+  border-bottom-left-radius: var(--notification-radius);
+  color: var(--notification-accent-text);
+}
+
+.scale-notification__base[data-type="toast"] .scale-notification__icon {
+  background: var(--notification-accent);
+  color: var(--telekom-color-text-and-icon-white-standard);
+  align-items: center;
+}
+
+/* Orange is too light for white ink, so the warning toast keeps black. */
+.scale-notification__base[data-type="toast"][data-variant="warning"]
+  .scale-notification__icon {
+  color: var(--telekom-color-text-and-icon-black-standard);
+}
+
+.scale-notification__body {
+  margin-top: var(--notification-spacing-y);
+  margin-bottom: var(--notification-spacing-y);
+}
+
+.scale-notification__base[data-type="toast"] .scale-notification__body {
+  padding-left: var(--notification-spacing-y);
+}
+
+/* The heading slot in the shadow root; `font` shorthand on purpose so the
+   TeleNeo family from the token survives the page's own type styles. */
+.scale-notification__heading {
+  font: var(--telekom-text-style-heading-6);
+  line-height: var(--telekom-typography-line-spacing-tight);
+  margin: 0;
+}
+
+.scale-notification__text {
+  margin-top: var(--notification-spacing-y-inner);
+  font: var(--telekom-text-style-body);
+}
+
+/* ::slotted(p) in the shadow stylesheet; the caller's own paragraphs must not
+   add browser default margins inside the notification. */
+.scale-notification__text p {
+  margin: 0;
+  margin-top: var(--notification-spacing-y-inner);
+}
+
+/* The close button replaces the scale-button ghost that upstream nested in the
+   shadow root. It keeps that button's 44px hit area and ghost states without
+   importing the button stylesheet into this component. */
+.scale-notification__close {
+  position: absolute;
+  top: var(--telekom-spacing-composition-space-03);
+  right: var(--telekom-spacing-composition-space-03);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--telekom-spacing-composition-space-13);
+  height: var(--telekom-spacing-composition-space-13);
+  padding: 0;
+  border: var(--telekom-spacing-composition-space-01) solid transparent;
+  border-radius: var(--telekom-radius-standard);
+  background: transparent;
+  color: var(--telekom-color-text-and-icon-standard);
+  cursor: pointer;
+  font: inherit;
+}
+
+/* Ghost hover: the state fill plus the link ink Scale gives ghost buttons. */
+.scale-notification__close:hover {
+  background: var(--telekom-color-ui-state-fill-hovered);
+  color: var(--telekom-color-text-and-icon-link-hovered);
+}
+
+/* Pressed mirrors the ghost button as well. */
+.scale-notification__close:active {
+  background: var(--telekom-color-ui-state-fill-pressed);
+  color: var(--telekom-color-text-and-icon-link-active);
+}
+
+/* The ghost button's own focus ring, at the same weight Scale uses. */
+.scale-notification__close:focus-visible {
+  outline: var(--telekom-line-weight-highlight) solid
+    var(--telekom-color-functional-focus-standard);
+  outline-offset: var(--telekom-spacing-composition-space-01);
+}
+
+@media (forced-colors: active) {
+  /* System colours only: the subtle surfaces disappear in forced-colors mode,
+     so the outline carries the shape. */
+  .scale-notification__base {
+    border: 1px solid CanvasText;
+  }
+
+  .scale-notification__close {
+    color: CanvasText;
+  }
+}

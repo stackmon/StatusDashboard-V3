@@ -1,10 +1,10 @@
-import { CounterBadge, FluentProvider, webLightTheme } from "@fluentui/react-components";
 import dayjs from "dayjs";
 import { chain } from "lodash";
 import { useEffect, useState } from "react";
 import { useAuth } from "react-oidc-context";
 import { useStatus } from "~/Services/Status";
 import { Models } from "~/Services/Status.Models";
+import { DotBadge } from "~/Components/Ui/DotBadge";
 import { EventStatus, EventType, IsIncident, IsOpenStatus } from "../Event/Enums";
 import { Indicator } from "./Indicator";
 
@@ -96,12 +96,12 @@ export function ServiceItem({ RegionService }: IServiceItem) {
   return (
     <li className="flex items-center py-2">
       {future ? (
-        <a className="flex h-6" href={`/Event/${nonInfoId}`}>
-          <FluentProvider className="with-dot" theme={webLightTheme}>
+        <a className="flex h-6 items-center" href={`/Event/${nonInfoId}`}>
+          <span className="relative inline-flex">
             <Indicator Type={EventType.Operational} />
 
-            <CounterBadge className="blue-dot" dot />
-          </FluentProvider>
+            <DotBadge className="absolute -right-1.5 -top-1.5" />
+          </span>
         </a>
       ) :
         nonInfoId ? (

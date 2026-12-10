@@ -43,7 +43,7 @@ export function EventEditor({ Event }: { Event: Models.IEvent }) {
       opened={open}
       omitCloseButton
       size="large"
-      class="absolute"
+      className="absolute"
       onScaleBeforeClose={(e) => e.preventDefault()}
     >
       <form

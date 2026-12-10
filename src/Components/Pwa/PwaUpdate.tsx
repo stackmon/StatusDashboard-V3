@@ -19,7 +19,7 @@ export function PwaUpdate() {
   const toast = useAppToast();
   const prompted = useRef(false);
   const checkedAt = useRef(0);
-  const registration = useRef<ServiceWorkerRegistration | null>(null);
+  const registration = useRef<ServiceWorkerRegistration | undefined>(undefined);
 
   const {
     offlineReady: [offlineReady],
@@ -41,7 +41,7 @@ export function PwaUpdate() {
     },
   });
 
-  function checkForUpdate(reg: ServiceWorkerRegistration | null = registration.current) {
+  function checkForUpdate(reg: ServiceWorkerRegistration | undefined = registration.current) {
     checkedAt.current = Date.now();
     reg?.update()
       .catch(error => log.warn("Service worker update check failed", error));

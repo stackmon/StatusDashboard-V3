@@ -7,7 +7,7 @@ import { ScaleTelekomFooter, ScaleTelekomFooterContent } from "@telekom/scale-co
  */
 export function PageFooter() {
   return (
-    <ScaleTelekomFooter slot="footer" type="minimal" class="mt-auto pt-8" data-mode="dark">
+    <ScaleTelekomFooter slot="footer" type="minimal" className="mt-auto pt-8" data-mode="dark">
       <ScaleTelekomFooterContent>
         <span slot="notice"> © T-Systems International GmbH </span>
         <ul slot="navigation">

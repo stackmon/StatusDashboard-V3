@@ -1,7 +1,7 @@
-import { Link } from "@fluentui/react-components";
 import { UserManager, WebStorageStateStore } from "oidc-client-ts";
 import { ReactNode, useEffect } from "react";
 import { AuthProvider, useAuth } from "react-oidc-context";
+import { LinkButton } from "~/Components/Ui/LinkButton";
 import { setTokenRefresher } from "~/Helpers/fetchPlus";
 import { Logger } from "~/Helpers/Logger";
 import { useAppToast } from "~/Helpers/useAppToast";
@@ -66,9 +66,9 @@ function AuthHandler() {
     toast.showWarning("Login Expired", {
       body: "Your session cannot be renewed automatically.",
       action: (
-        <Link onClick={() => auth.signinRedirect()}>
+        <LinkButton onClick={() => auth.signinRedirect()}>
           Login Again
-        </Link>
+        </LinkButton>
       ),
     });
 

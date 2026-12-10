@@ -1,0 +1,196 @@
+import { ODSArrowRight } from "@telekom-ods/react-icons";
+import {
+  ODSDropdownSelect,
+  ODSTable,
+  ODSTableBody,
+  ODSTableHead,
+  ODSTableHeadCell,
+  ODSTableHeadRow,
+  ODSTableRow,
+  ODSTableRowCell,
+} from "@telekom-ods/react-ui-kit";
+import { useMemo, useState, type ReactNode } from "react";
+import { Models } from "~/Services/Status.Models";
+
+export interface IEventColumn {
+  key: string;
+  label: string;
+  render: (event: Models.IEvent) => ReactNode;
+  /** Value used when the user sorts by this column; omit to make it unsortable. */
+  sortValue?: (event: Models.IEvent) => string | number;
+  headClassName?: string;
+  cellClassName?: string;
+}
+
+interface IEventTable {
+  heading: string;
+  events: Models.IEvent[];
+  columns: IEventColumn[];
+  /** localStorage key that remembers the page size for this page. */
+  storageKey: string;
+  defaultPageSize?: number;
+  pageSizeOptions?: number[];
+  emptyText?: string;
+}
+
+const DEFAULT_PAGE_SIZES = [10, 20, 50];
+
+interface ISort {
+  key: string;
+  direction: "asc" | "desc";
+}
+
+function readPageSize(storageKey: string, fallback: number): number {
+  const stored = localStorage.getItem(storageKey);
+  const parsed = stored ? parseInt(stored, 10) : NaN;
+
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+/**
+ * The shared event table for History and Reviews. Both pages show the same
+ * shape — an id, a few dates, region, service and a detail link — so the
+ * sorting, pagination and page-size memory live here once.
+ *
+ * @author Aloento
+ * @since 1.8.0
+ * @version 1.0.0
+ */
+export function EventTable({
+  heading,
+  events,
+  columns,
+  storageKey,
+  defaultPageSize = 20,
+  pageSizeOptions = DEFAULT_PAGE_SIZES,
+  emptyText = "No events match the current filters.",
+}: IEventTable) {
+  const [sort, setSort] = useState<ISort>();
+  const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState(() => readPageSize(storageKey, defaultPageSize));
+
+  const sorted = useMemo(() => {
+    if (!sort) return events;
+
+    const column = columns.find(c => c.key === sort.key);
+
+    if (!column?.sortValue) return events;
+
+    const factor = sort.direction === "asc" ? 1 : -1;
+    const value = column.sortValue;
+
+    return [...events].sort((left, right) => {
+      const a = value(left);
+      const b = value(right);
+
+      if (typeof a === "number" && typeof b === "number") {
+        return (a - b) * factor;
+      }
+
+      return String(a).localeCompare(String(b)) * factor;
+    });
+  }, [events, columns, sort]);
+
+  const visible = useMemo(() => {
+    const start = page * pageSize;
+    return sorted.slice(start, start + pageSize);
+  }, [sorted, page, pageSize]);
+
+  function changePageSize(next: number) {
+    setPageSize(next);
+    setPage(0);
+    localStorage.setItem(storageKey, String(next));
+  }
+
+  return (
+    <section className="flex min-h-0 flex-col overflow-hidden rounded-ods-md border border-ods-border bg-ods-surface">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 pb-1 pt-5">
+        <h2 className="text-xl font-medium text-ods-text">{heading}</h2>
+
+        <div className="w-44">
+          <ODSDropdownSelect
+            label="Rows per page"
+            value={String(pageSize)}
+            items={pageSizeOptions.map(size => ({ label: String(size), value: String(size) }))}
+            onValueChange={(item) => changePageSize(parseInt(String(item.value), 10))}
+          />
+        </div>
+      </header>
+
+      {sorted.length === 0 ? (
+        <p className="px-5 pb-5 text-sm text-ods-text-recessive">{emptyText}</p>
+      ) : (
+        <ODSTable
+          pagination={sorted.length > pageSizeOptions[0]}
+          paginationTableProps={{
+            page,
+            pageSize,
+            pageTotal: sorted.length,
+            pageSizeOptions,
+            onChange: (options) => {
+              setPage(options.page);
+              setPageSize(options.pageSize);
+            },
+          }}
+        >
+          <ODSTableHead>
+            <ODSTableHeadRow>
+              {columns.map(column => {
+                const active = sort?.key === column.key;
+
+                return (
+                  <ODSTableHeadCell
+                    key={column.key}
+                    className={column.headClassName}
+                    label={column.label}
+                    type={active ? sort.direction === "asc" ? "sortedUp" : "sortedDown" : "unsorted"}
+                    showSortIndicator={!!column.sortValue}
+                    onSort={(direction) => {
+                      if (!column.sortValue) return;
+
+                      setSort({
+                        key: column.key,
+                        direction: direction ?? (active && sort.direction === "asc" ? "desc" : "asc"),
+                      });
+                      setPage(0);
+                    }}
+                  />
+                );
+              })}
+
+              <ODSTableHeadCell label="Detail" alignment="right" />
+            </ODSTableHeadRow>
+          </ODSTableHead>
+
+          <ODSTableBody>
+            {visible.map(event => (
+              <ODSTableRow key={event.Id}>
+                {columns.map(column => (
+                  <ODSTableRowCell
+                    key={column.key}
+                    className={column.cellClassName}
+                    type="slot"
+                    contentSlot={column.render(event)}
+                  />
+                ))}
+
+                <ODSTableRowCell
+                  type="action"
+                  alignment="right"
+                  actionProps={{
+                    label: `Open event ${event.Id}`,
+                    as: "a",
+                    href: `/Event/${event.Id}`,
+                    variant: "ghost",
+                    size: "small",
+                    buttonIcon: <ODSArrowRight />,
+                  }}
+                />
+              </ODSTableRow>
+            ))}
+          </ODSTableBody>
+        </ODSTable>
+      )}
+    </section>
+  );
+}

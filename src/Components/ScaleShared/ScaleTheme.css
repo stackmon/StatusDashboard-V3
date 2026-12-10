@@ -4,3 +4,19 @@
  */
 @import "@telekom/design-tokens/dist/telekom/css/telekom-design-tokens.all.css";
 @import "./tokens.css";
+
+/*
+ * Scale's components are authored against content-box; Tailwind's preflight
+ * sets border-box globally. Restoring it inside the ported components keeps
+ * their measured boxes identical to the web components.
+ */
+.scale-tag,
+.scale-tag *,
+.scale-button,
+.scale-button *,
+.scale-table,
+.scale-table *,
+.scale-divider,
+.scale-divider * {
+  box-sizing: content-box;
+}

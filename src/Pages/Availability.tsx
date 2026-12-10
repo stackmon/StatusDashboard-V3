@@ -20,6 +20,8 @@ export function Availability() {
       <title>Availability - {Dic.App} {Dic.Prod}</title>
     </Helmet>
 
+    <h1 className="sr-only">Availability matrix</h1>
+
     {/*
       The region now lives above both the picker and the data provider. It used
       to travel through a module-level rxjs subject, which meant the picker and

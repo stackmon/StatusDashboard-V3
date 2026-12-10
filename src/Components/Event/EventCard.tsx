@@ -13,28 +13,37 @@ import { EventEditor } from "./EventEditor";
 import { EventExtract } from "./EventExtract";
 
 /**
- * The header card of an event: title, the facts, the description and the
- * services it touches.
+ * Represents an EventCard component that displays detailed information about a specific event.
+ * This component is designed to be highly flexible and adaptable to various event types and statuses.
+ * It leverages multiple sub-components to render different parts of the event information.
+ *
+ * @param {Object} props - The properties object.
+ * @param {Models.IEvent} props.Event - The event data to be displayed in the card.
+ *
+ * @remarks
+ * This component is part of a larger system and interacts with several other components and services.
+ * It is important to ensure that the event data passed to this component is accurate and up-to-date.
+ * The component's appearance and behavior may change based on the event type and status.
  *
  * @author Aloento
  * @since 1.0.0
- * @version 0.4.0
+ * @version 0.3.1
  */
 export function EventCard({ Event }: { Event: Models.IEvent }) {
   const currentUserId = useCurrentUserId();
 
   return (
-    <section className="flex flex-col gap-6 rounded-md bg-white px-3.5 py-5 shadow-md md:px-8 md:py-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex min-w-0 items-start gap-3">
+    <section className="flex flex-col gap-y-4 rounded-md bg-white px-8 py-6 shadow-md">
+      <div className="flex justify-between">
+        <div className="flex items-center gap-x-3">
           <Indicator Type={Event.Type} />
 
-          <h1 className="break-words text-2xl font-medium text-ods-text">
+          <h3 className="text-2xl font-medium text-slate-800 break-all">
             {Event.Title}
-          </h1>
+          </h3>
         </div>
 
-        <div className="flex flex-wrap gap-x-3 gap-y-2">
+        <div className="flex gap-x-3">
           <Authorized rules={(roles) =>
             Event.Status === EventStatus.PendingReview && CanApprove(roles)}>
             <EventApprove Event={Event} />
@@ -58,50 +67,75 @@ export function EventCard({ Event }: { Event: Models.IEvent }) {
         </div>
       </div>
 
-      <dl className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-6 gap-y-3 text-sm md:gap-x-10">
-        <dt className="text-ods-text-recessive">
-          {Event.Type === EventType.Information ? "Type" : "Impact type"}
-        </dt>
-        <dd className="font-medium text-ods-text">{Event.Type}</dd>
+      <div className="flex gap-x-2.5">
+        <div className="flex flex-col gap-y-2">
+          <label className="text-xl font-medium text-slate-600">
+            {Event.Type === EventType.Information ? "Type:" : "Impact Type:"}
+          </label>
 
-        <dt className="text-ods-text-recessive">Current status</dt>
-        <dd className="font-medium text-ods-text">{Event.Status}</dd>
+          <label className="text-xl font-medium text-slate-600 whitespace-nowrap">
+            Current Status:
+          </label>
 
-        <dt className="text-ods-text-recessive">Start at</dt>
-        <dd className="font-medium text-ods-text">
-          {dayjs(Event.Start).tz(Dic.TZ).format(Dic.TimeTZ)}
-        </dd>
+          <label className="text-xl font-medium text-slate-600">
+            Start At:
+          </label>
 
-        <dt className="whitespace-nowrap text-ods-text-recessive">
-          {!IsIncident(Event.Type) && Event.Status !== EventStatus.Completed && "(Plan) "}
-          End at
-        </dt>
-        <dd className="font-medium text-ods-text">
-          {Event.End ? dayjs(Event.End).tz(Dic.TZ).format(Dic.TimeTZ) : "Still Ongoing"}
-        </dd>
+          <label className="text-xl font-medium text-slate-600 whitespace-nowrap">
+            {!IsIncident(Event.Type) &&
+              Event.Status !== EventStatus.Completed &&
+              "(Plan)"} End At:
+          </label>
 
-        <Authorized>
-          {Event.ContactEmail && <>
-            <dt className="text-ods-text-recessive">Contact email</dt>
-            <dd className="break-all font-medium">
-              <a
-                href={`mailto:${Event.ContactEmail}`}
-                className="rounded-ods-sm text-ods-link underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
-              >
-                {Event.ContactEmail}
-              </a>
-            </dd>
-          </>}
-        </Authorized>
-      </dl>
+          <Authorized>
+            {Event.ContactEmail &&
+              <label className="text-xl font-medium text-slate-600">
+                Contact Email:
+              </label>}
+          </Authorized>
 
-      {Event.Description && (
-        <div className="prose prose-sm max-w-none text-pretty text-ods-text">
-          <ReactMarkdown remarkPlugins={[remarkGfm, remarkIns]}>{Event.Description}</ReactMarkdown>
+          {Event.Description &&
+            <label className="text-xl font-medium text-slate-600">
+              Description:
+            </label>}
         </div>
-      )}
 
-      <EventAffected Event={Event} />
+        <div className="flex flex-col gap-y-2">
+          <label className="text-xl font-medium text-slate-700">
+            {Event.Type}
+          </label>
+
+          <label className="text-xl font-medium text-slate-700">
+            {Event.Status}
+          </label>
+
+          <label className="text-xl font-medium text-slate-700">
+            {dayjs(Event.Start).tz(Dic.TZ).format(Dic.TimeTZ)}
+          </label>
+
+          <label className="text-xl font-medium text-slate-700">
+            {Event.End ? dayjs(Event.End).tz(Dic.TZ).format(Dic.TimeTZ) : "Still Ongoing"}
+          </label>
+
+          <Authorized>
+            {Event.ContactEmail &&
+              <label className="text-xl font-medium text-slate-700 break-all">
+                <a href={`mailto:${Event.ContactEmail}`} className="text-blue-600 hover:text-blue-800 underline">
+                  {Event.ContactEmail}
+                </a>
+              </label>}
+          </Authorized>
+
+          {Event.Description &&
+            <div className="prose prose-sm w-full text-pretty text-xl font-medium text-slate-700">
+              <ReactMarkdown remarkPlugins={[remarkGfm, remarkIns]}>{Event.Description}</ReactMarkdown>
+            </div>}
+        </div>
+      </div>
+
+      <div className="flex max-h-60 flex-col overflow-y-auto">
+        <EventAffected Event={Event} />
+      </div>
     </section>
   );
 }

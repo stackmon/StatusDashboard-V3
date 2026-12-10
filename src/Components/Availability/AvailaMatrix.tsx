@@ -1,86 +1,65 @@
-import {
-  ODSTable,
-  ODSTableBody,
-  ODSTableHead,
-  ODSTableHeadCell,
-  ODSTableHeadRow,
-} from "@telekom-ods/react-ui-kit";
+import { ScaleTable } from "~/Components/Scale";
 import dayjs from "dayjs";
 import { chain } from "lodash";
 import { useAvailability } from "~/Services/Availability";
 import { CategoryGroup } from "./CategoryGroup";
 
 /**
- * The six-month availability matrix for the selected region.
- *
  * @author Aloento
  * @since 1.0.0
- * @version 0.2.0
+ * @version 0.1.0
  */
 export function AvailaMatrix() {
   const { Region } = useAvailability();
 
-  const months = Array.from({ length: 6 }).map((_, i) => {
-    const date = dayjs().subtract(5 - i, "month");
-
-    return `${date.year()} ${date.format("MMMM")}`;
-  });
-
-  const categories = chain(Array.from(Region.Services))
-    .map(x => x.Category)
-    .uniqBy(x => x.Id)
-    .orderBy(x => x.Name)
-    .value();
-
   return (
-    <section className="flex flex-col gap-3">
-      <div className="overflow-hidden rounded-ods-md border border-ods-border bg-ods-surface">
-        <div
-          role="region"
-          aria-label="Availability by service and month"
-          tabIndex={0}
-          className="max-h-[70dvh] overflow-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
-        >
-          <ODSTable>
-            <ODSTableHead className="sticky top-0 z-10 bg-ods-surface">
-              <ODSTableHeadRow>
-                <ODSTableHeadCell label="Category" rowSpan={2} />
-                <ODSTableHeadCell label="Service" rowSpan={2} />
-                <ODSTableHeadCell label="Availability, %" colSpan={6} alignment="right" />
-              </ODSTableHeadRow>
+    <ScaleTable className="overflow-visible!">
+      <table>
+        <thead className="sticky top-16">
+          <tr>
+            <th className="text-lg!" rowSpan={2} scope="col">
+              Category
+            </th>
 
-              <ODSTableHeadRow>
-                {months.map(month => (
-                  <ODSTableHeadCell key={month} label={month} alignment="right" className="whitespace-nowrap" />
-                ))}
-              </ODSTableHeadRow>
-            </ODSTableHead>
+            <th className="text-lg!" rowSpan={2} scope="col">
+              Service
+            </th>
 
-            <ODSTableBody>
-              {categories.map(category => (
-                <CategoryGroup key={category.Id} Category={category} />
-              ))}
-            </ODSTableBody>
-          </ODSTable>
-        </div>
-      </div>
+            <th className="py-2! text-center! text-lg!" colSpan={6} scope="colgroup">
+              Availability, %
+            </th>
+          </tr>
 
-      <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ods-text-recessive">
-        <li className="flex items-center gap-2">
-          <span aria-hidden className="size-3 rounded-sm bg-ods-success-subtle" />
-          99.95% and above
-        </li>
+          <tr>
+            {Array.from({ length: 6 }).map((_, i) => {
+              const date = dayjs().subtract(5 - i, 'month');
+              const month = date.format('MMMM');
+              const year = date.year();
 
-        <li className="flex items-center gap-2">
-          <span aria-hidden className="size-3 rounded-sm bg-ods-warning-subtle" />
-          99% up to 99.95%
-        </li>
+              return (
+                <th key={i} className="pb-1! text-lg! text-center! w-1/12" scope="col">
+                  {year} <br /> {month}
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
 
-        <li className="flex items-center gap-2">
-          <span aria-hidden className="size-3 rounded-sm bg-ods-error-subtle" />
-          below 99%
-        </li>
-      </ul>
-    </section>
+        <tbody>
+          {chain(Array.from(Region.Services))
+            .map(x => x.Category)
+            .uniqBy(x => x.Id)
+            .orderBy(x => x.Name)
+            .map((x, i) => <CategoryGroup key={i} Category={x} />)
+            .value()}
+        </tbody>
+      </table>
+
+      <template>
+        <p className="bg-emerald-100 hover:bg-emerald-200" />
+        <p className="bg-amber-100 hover:bg-amber-200" />
+        <p className="bg-rose-100 hover:bg-rose-200" />
+      </template>
+    </ScaleTable>
   );
 }

@@ -1,3 +1,4 @@
+@import "./fonts.css";
 /*
  * The token layer the Scale components are written against. Imported once, at
  * the application entry, before any component stylesheet.

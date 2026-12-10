@@ -374,3 +374,7 @@ teal
 .tag--type-strong.tag--color-teal.tag--dismissable scale-icon-action-close {
   color: var(--telekom-color-text-and-icon-black-additional);
 }
+
+.tag {
+  border-style: none;
+}

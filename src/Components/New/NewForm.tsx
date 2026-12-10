@@ -1,10 +1,16 @@
-import { ScaleButton, ScaleDropdownSelect, ScaleDropdownSelectItem, ScaleHelperText, ScaleModal, ScaleTable, ScaleTextField } from "@telekom/scale-components-react";
+import {
+  ODSButton,
+  ODSDropdownSelect,
+  ODSSupportMessage,
+  ODSTextField,
+} from "@telekom-ods/react-ui-kit";
 import dayjs from "dayjs";
 import { orderBy } from "lodash";
 import ReactMarkdown from 'react-markdown';
 import MdEditor from 'react-markdown-editor-lite';
 import remarkGfm from 'remark-gfm';
 import remarkIns from 'remark-ins';
+import { Dialog } from "~/Components/Ui/Dialog";
 import { Dic, MDDecsPlugins } from "~/Helpers/Entities";
 import { useStatus } from "~/Services/Status";
 import { CanApprove, useRoles } from "../Auth/With";
@@ -12,21 +18,13 @@ import { EventType, IsIncident } from "../Event/Enums";
 import { useNewForm } from "./useNewForm";
 
 /**
- * Represents a form component for creating a new event.
- * This component is responsible for rendering the form fields and handling user input.
- * It includes various input fields such as title, type, description, affected services, start time, and end time.
- * The form also includes validation and submission logic.
- *
- * @remarks
- * This component utilizes several custom components from the @telekom/scale-components-react library.
- * It also relies on hooks for managing state and handling form submission.
- * The form fields are dynamically generated based on the provided data.
- * The component ensures that the form is properly validated before submission.
- * The form layout is styled using Tailwind CSS classes.
+ * The create-event form: type, title, description, the service/region matrix,
+ * the window and the contact address, plus the confirmation that covers a start
+ * time inside the 36-hour notice period.
  *
  * @author Aloento
  * @since 1.0.0
- * @version 0.2.1
+ * @version 0.3.0
  */
 export function NewForm() {
   const { DB } = useStatus();
@@ -42,97 +40,113 @@ export function NewForm() {
     <>
       <form
         autoComplete="off"
-        className="flex flex-col gap-y-6 rounded-md bg-white px-8 py-7 shadow-md"
+        className="flex flex-col gap-6 rounded-ods-md border border-ods-border bg-ods-surface px-5 py-6 md:px-8 md:py-7"
         onSubmit={(e) => {
           e.preventDefault();
           OnSubmit();
         }}
       >
-
-        <ScaleDropdownSelect
+        <ODSDropdownSelect
           label="Type"
           value={State.type}
-          onScaleChange={(e) => Actions.setType(e.target.value as EventType)}
-          invalid={!!Validation.type}
-          helperText={Validation.type}
           disabled={isCreatorOnly}
-        >
-          {availableTypes.map((type, i) =>
-            <ScaleDropdownSelectItem value={type} key={i}>
-              {type}
-            </ScaleDropdownSelectItem>)}
-        </ScaleDropdownSelect>
+          items={availableTypes.map(type => ({ label: type, value: type }))}
+          onValueChange={(item) => Actions.setType(String(item.value) as EventType)}
+        />
+        {Validation.type && <ODSSupportMessage mode="error" helperText={Validation.type} />}
 
-        <ScaleTextField
-          placeholder="Please give the title of event"
-          required
-          label="Title"
+        <ODSTextField
+          labelText="Title"
+          placeholderText="Please give the title of event"
+          showAsterisk
           value={State.title}
-          onScaleInput={(e) => Actions.setTitle(e.target.value as string)}
-          invalid={!!Validation.title}
-          helperText={Validation.title}
+          inputProps={{
+            required: true,
+            onChange: (e) => Actions.setTitle(e.target.value),
+          }}
+          supportMessageProps={Validation.title ? { mode: "error", helperText: Validation.title } : undefined}
         />
 
-        <div className="flex flex-col gap-y-2">
-          <label className="text-sm font-medium text-gray-700">Description</label>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="new-event-description" className="text-sm font-medium text-ods-text">Description</label>
+
           <MdEditor
-            className="w-full resize-y overflow-auto min-h-48"
+            id="new-event-description"
+            className="min-h-48 w-full resize-y overflow-auto"
             placeholder="If there is any known information, please write it down here."
             renderHTML={(text) => <ReactMarkdown remarkPlugins={[remarkGfm, remarkIns]}>{text}</ReactMarkdown>}
             value={State.description}
             onChange={({ text }) => Actions.setDescription(text)}
             plugins={MDDecsPlugins}
-            config={{
-              view: {
-                menu: true,
-                md: true,
-                html: false
-              }
-            }}
+            config={{ view: { menu: true, md: true, html: false } }}
           />
-          {Validation.description && (
-            <ScaleHelperText variant="danger" helperText={Validation.description} />
-          )}
+
+          {Validation.description && <ODSSupportMessage mode="error" helperText={Validation.description} />}
         </div>
 
-        <ScaleTable>
-          <div className="max-h-64 overflow-auto">
-            <table>
-              <caption className="text-left sticky top-0 bg-white">
-                Affected Services
+        <fieldset className="rounded-ods-md border border-ods-border p-4">
+          <legend className="px-2 text-sm font-medium text-ods-text">Affected Services</legend>
+
+          <div
+            role="region"
+            aria-label="Affected services matrix"
+            aria-describedby="affected-services-message"
+            tabIndex={0}
+            className="max-h-72 overflow-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
+          >
+            <table className="w-full border-collapse text-sm">
+              <caption className="sr-only">
+                Select the services and regions that this event affects
               </caption>
 
-              <thead className="sticky top-6">
+              <thead className="sticky top-0 bg-ods-surface">
                 <tr>
-                  <th>Name</th>
-                  {DB.Regions.map((region, i) => (
-                    <th key={i}>{region.Name}</th>
+                  <th scope="col" className="border-b border-ods-border px-3 py-2 text-left font-medium">
+                    Service
+                  </th>
+
+                  {DB.Regions.map(region => (
+                    <th scope="col" key={region.Id} className="border-b border-ods-border px-3 py-2 text-center font-medium">
+                      {region.Name}
+                    </th>
                   ))}
                 </tr>
               </thead>
 
               <tbody>
-                {orderBy(DB.Services, x => x.Name).map((service, i) => (
-                  <tr key={i}>
-                    <td>{service.Name}</td>
-                    {DB.Regions.map((region, j) => {
-                      const rs = DB.RegionService.find(rs => rs.Service === service && rs.Region === region);
+                {orderBy(DB.Services, x => x.Name).map(service => (
+                  <tr key={service.Id}>
+                    <th scope="row" className="border-b border-ods-stroke-subtle px-3 py-2 text-left font-normal text-ods-text">
+                      {service.Name}
+                    </th>
+
+                    {DB.Regions.map(region => {
+                      const regionService = DB.RegionService.find(
+                        rs => rs.Service === service && rs.Region === region
+                      );
+
+                      // Compare by id: a failed submit restores a structuredClone
+                      // of the DB, so object identity no longer matches.
+                      const checked = !!regionService && State.services.some(s => s.Id === regionService.Id);
 
                       return (
-                        <td key={j}>
+                        <td key={region.Id} className="border-b border-ods-stroke-subtle px-3 py-2 text-center">
                           <input
                             type="checkbox"
-                            disabled={!rs}
+                            className="size-4 accent-ods-accent"
+                            aria-label={`${service.Name} in ${region.Name}`}
+                            disabled={!regionService}
+                            checked={checked}
                             onChange={(e) => {
-                              const checked = e.target.checked;
+                              const next = e.target.checked;
 
-                              Actions.setServices((curr) => {
-                                if (checked) {
-                                  return [...curr, rs!];
+                              Actions.setServices((current) => {
+                                if (next) {
+                                  return [...current, regionService!];
                                 }
 
-                                return curr.filter(s => s !== rs);
-                              })
+                                return current.filter(s => s.Id !== regionService!.Id);
+                              });
                             }}
                           />
                         </td>
@@ -144,95 +158,101 @@ export function NewForm() {
             </table>
           </div>
 
-          <ScaleHelperText
-            variant={Validation.services ? "danger" : "informational"}
+          <ODSSupportMessage
+            id="affected-services-message"
+            className="mt-3"
+            mode={Validation.services ? "error" : "informative"}
             helperText={Validation.services || `Selected ${State.services.length} services`}
           />
-        </ScaleTable>
+        </fieldset>
 
-        <ScaleTextField
-          type="datetime-local"
-          label="Start CET"
-          required
+        <ODSTextField
+          labelText="Start CET"
+          showAsterisk
           value={dayjs(State.start).format(Dic.Picker)}
-          onScaleInput={(e) => Actions.setStart(new Date(e.target.value as string))}
-          invalid={!!Validation.start}
-          helperText={Validation.start}
+          inputProps={{
+            type: "datetime-local",
+            onChange: (e) => {
+              // An emptied input is a real user action: hand the undefined to the
+              // hook, which reports it through the support message. Swallowing it
+              // here would leave the field showing an error-free stale value.
+              if (e.target.value) {
+                Actions.setStart(new Date(e.target.value));
+              } else {
+                Actions.clearStart();
+              }
+            },
+          }}
+          supportMessageProps={Validation.start ? { mode: "error", helperText: Validation.start } : undefined}
         />
 
         {!IsIncident(State.type) && (
-          <ScaleTextField
-            type="datetime-local"
-            label="(Plan) End CET"
-            required={State.type === EventType.Maintenance}
-            value={State.end ? dayjs(State.end).format(Dic.Picker) : null}
-            onScaleInput={(e) => Actions.setEnd(new Date(e.target.value as string))}
-            invalid={!!Validation.end}
-            helperText={Validation.end}
+          <ODSTextField
+            labelText="(Plan) End CET"
+            showAsterisk={State.type === EventType.Maintenance}
+            value={State.end ? dayjs(State.end).format(Dic.Picker) : ""}
+            inputProps={{
+              type: "datetime-local",
+              onChange: (e) => {
+                if (e.target.value) {
+                  Actions.setEnd(new Date(e.target.value));
+                } else {
+                  Actions.clearEnd();
+                }
+              },
+            }}
+            supportMessageProps={Validation.end ? { mode: "error", helperText: Validation.end } : undefined}
           />
         )}
 
         {State.type === EventType.Maintenance && (
-          <ScaleTextField
-            placeholder="e.g. DL-TSI_OTC_Storage_Squad@t-systems.com"
-            label="Contact Email"
-            type="email"
-            required
+          <ODSTextField
+            labelText="Contact Email"
+            placeholderText="e.g. DL-TSI_OTC_Storage_Squad@t-systems.com"
+            showAsterisk
             value={State.contactEmail || ""}
-            onScaleInput={(e) => Actions.setContactEmail(e.target.value as string)}
-            invalid={!!Validation.contactEmail}
-            helperText={Validation.contactEmail}
+            inputProps={{
+              type: "email",
+              required: true,
+              onChange: (e) => Actions.setContactEmail(e.target.value),
+            }}
+            supportMessageProps={Validation.contactEmail ? { mode: "error", helperText: Validation.contactEmail } : undefined}
           />
         )}
 
-        <ScaleButton
-          className="self-end"
-          size="small"
-          type="submit"
-          disabled={Loading}
-        >
-          Submit
-        </ScaleButton>
+        <ODSButton className="self-end" variant="primary" type="submit" label="Submit" disabled={Loading} />
       </form>
 
-      <ScaleModal
-        heading="Confirm Start Time"
-        opened={Validation.startNeedsConfirm}
-        omitCloseButton
+      <Dialog
+        open={Validation.startNeedsConfirm}
+        blockClose={Loading}
+        onOpenChange={(next) => {
+          if (!next) Actions.dismissStartConfirm();
+        }}
+        title="Confirm Start Time"
         size="small"
-        className="absolute"
-        onScaleBeforeClose={(e) => e.preventDefault()}
+        actions={
+          <>
+            <ODSButton variant="secondary" label="Cancel" disabled={Loading} onClick={Actions.dismissStartConfirm} />
+            <ODSButton variant="primary" label="Submit anyway" disabled={Loading} onClick={OnSubmit} />
+          </>
+        }
       >
-        <div className="flex flex-col gap-y-4">
-          <p className="text-base font-semibold text-red-700">
-            The maintenance start time is earlier than the recommended 36-hour notice period, to give customers a chance to plan accordingly.
-          </p>
-          <p className="text-base text-slate-700">
+        <div className="flex flex-col gap-4">
+          <ODSSupportMessage
+            mode="error"
+            helperText="The maintenance start time is earlier than the recommended 36-hour notice period, to give customers a chance to plan accordingly."
+          />
+
+          <p className="text-sm text-ods-text">
             Selected: {dayjs(State.start).format("YYYY-MM-DD HH:mm")}
           </p>
-          <p className="text-base text-slate-700">
-            Recommended after: {dayjs().add(36, "hour").format("YYYY-MM-DD HH:mm")}
+
+          <p className="text-sm text-ods-text-recessive">
+            Recommended after: {dayjs(Validation.confirmThreshold).format("YYYY-MM-DD HH:mm")}
           </p>
-
-          <div className="flex gap-x-3 self-end">
-            <ScaleButton
-              type="button"
-              onClick={Actions.dismissStartConfirm}
-            >
-              Cancel
-            </ScaleButton>
-
-            <ScaleButton
-              variant="secondary"
-              type="button"
-              disabled={Loading}
-              onClick={OnSubmit}
-            >
-              Confirm Submit
-            </ScaleButton>
-          </div>
         </div>
-      </ScaleModal>
+      </Dialog>
     </>
-  )
+  );
 }

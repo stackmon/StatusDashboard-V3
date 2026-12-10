@@ -66,9 +66,13 @@ export function EventFilters({
     ...Object.values(EventType).slice(1).map(type => ({ label: type, value: type })),
   ];
 
+  // History excludes pending reviews by definition, so offering the filter
+  // would only ever produce an empty table.
   const statusItems = [
     { label: "All Status", value: "" },
-    ...Object.values(EventStatus).map(status => ({ label: status, value: status })),
+    ...Object.values(EventStatus)
+      .filter(status => status !== EventStatus.PendingReview)
+      .map(status => ({ label: status, value: status })),
   ];
 
   return (

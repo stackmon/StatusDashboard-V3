@@ -1,62 +1,75 @@
-import { ScaleTable } from "@telekom/scale-components-react";
+import {
+  ODSTable,
+  ODSTableBody,
+  ODSTableHead,
+  ODSTableHeadCell,
+  ODSTableHeadRow,
+  ODSTableRow,
+  ODSTableRowCell,
+} from "@telekom-ods/react-ui-kit";
 import { useMemo } from "react";
 import { Models } from "~/Services/Status.Models";
 
 /**
- * A component that displays the affected regions for a given event.
- *
- * This component takes an event object and processes its region services
- * to generate a list of services and their corresponding affected regions.
- * The list is then rendered in a table format.
- *
- * @param {Models.IEvent} props.Event - The event object containing region services.
- *
- * @remarks
- * This component uses the `useMemo` hook to memoize the list of services and regions,
- * ensuring that the list is only recalculated when the event object changes.
+ * The services and regions an event touches.
  *
  * @author Aloento
  * @since 1.0.0
- * @version 0.1.0
+ * @version 0.2.0
  */
 export function EventAffected({ Event }: { Event: Models.IEvent }) {
   const list = useMemo(() => {
-    const all = Array.from(Event.RegionServices);
-    const l = new Map<string, Set<string>>();
+    const byService = new Map<string, Set<string>>();
 
-    for (const item of all) {
+    for (const item of Array.from(Event.RegionServices)) {
       const service = item.Service.Name;
       const region = item.Region.Name;
 
-      if (!l.has(service)) {
-        l.set(service, new Set([region]));
+      const regions = byService.get(service);
+
+      if (regions) {
+        regions.add(region);
       } else {
-        l.get(service)!.add(region);
+        byService.set(service, new Set([region]));
       }
     }
 
-    return Array.from(l.entries());
+    return Array.from(byService.entries());
   }, [Event]);
 
-  return (
-    <ScaleTable>
-      <table>
-        <thead>
-          <tr>
-            <th>Service Name</th>
-            <th>Affected Regions</th>
-          </tr>
-        </thead>
+  if (list.length === 0) {
+    return null;
+  }
 
-        <tbody>
-          {list.map(([service, regions], i) => (
-            <tr key={i}>
-              <td>{service}</td>
-              <td>{Array.from(regions).join(", ")}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </ScaleTable>
+  return (
+    /*
+     * A capped scroll area, so one wide incident cannot push the update log off
+     * the page. The region is focusable and named so a keyboard user can scroll
+     * it without a pointer.
+     */
+    <div
+      role="region"
+      aria-label="Affected services and regions"
+      tabIndex={0}
+      className="max-h-80 overflow-auto rounded-ods-sm border border-ods-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
+    >
+    <ODSTable>
+      <ODSTableHead>
+        <ODSTableHeadRow>
+          <ODSTableHeadCell label="Service Name" />
+          <ODSTableHeadCell label="Affected Regions" />
+        </ODSTableHeadRow>
+      </ODSTableHead>
+
+      <ODSTableBody>
+        {list.map(([service, regions]) => (
+          <ODSTableRow key={service}>
+            <ODSTableRowCell type="label" label={service} />
+            <ODSTableRowCell type="label" label={Array.from(regions).join(", ")} />
+          </ODSTableRow>
+        ))}
+      </ODSTableBody>
+    </ODSTable>
+    </div>
   );
 }

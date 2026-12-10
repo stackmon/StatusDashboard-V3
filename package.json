@@ -24,8 +24,6 @@
     "@telekom-ods/design-tokens": "3.1.2",
     "@telekom-ods/react-icons": "3.2.0",
     "@telekom-ods/react-ui-kit": "3.2.0",
-    "@telekom/scale-components": "3.0.0-beta.162",
-    "@telekom/scale-components-react": "3.0.0-beta.162",
     "ahooks": "^3.11.0",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.23",

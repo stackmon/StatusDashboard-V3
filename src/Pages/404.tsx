@@ -1,4 +1,4 @@
-import { ScaleLoadingSpinner } from "@telekom/scale-components-react";
+import { ODSLoadingSpinner } from "@telekom-ods/react-ui-kit";
 import { Helmet } from "react-helmet";
 import { useRouter } from "~/Components/Router";
 import { Dic } from "~/Helpers/Entities";
@@ -18,6 +18,6 @@ export function NotFound() {
       <meta name="robots" content="noindex, nofollow" />
     </Helmet>
 
-    <ScaleLoadingSpinner size="large" text="404, Redirecting..." />
+    <ODSLoadingSpinner size="large" labelText="404, Redirecting..." />
   </>;
 }

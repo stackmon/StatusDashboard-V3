@@ -1,0 +1,99 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * Level indentation, the font of each level and the "one open branch at a time"
+ * visibility depend on four data attributes that the parent menu drives. Those
+ * are compound state selectors on generated values, so they live in CSS; the
+ * header and link geometry is utilities.
+ */
+.scale-telekom-mobile-menu-item {
+  --_height: 72px;
+  --_spacing-level: 0px;
+  --_font: var(--telekom-text-style-lead-text);
+  --_color: var(--telekom-color-text-and-icon-standard);
+  position: relative;
+}
+
+.scale-telekom-mobile-menu-item [data-part="base"] {
+  font: var(--_font);
+  max-width: 572px;
+  color: var(--_color);
+}
+
+.scale-telekom-mobile-menu-item [data-part="base"][data-level="0"] {
+  --_spacing-level: 0px;
+  --_font: var(--telekom-text-style-heading-5);
+}
+
+.scale-telekom-mobile-menu-item [data-part="base"][data-level="0"][data-open] {
+  --_spacing-level: 36px;
+}
+
+.scale-telekom-mobile-menu-item [data-part="base"][data-level="1"],
+.scale-telekom-mobile-menu-item [data-part="base"][data-level="2"],
+.scale-telekom-mobile-menu-item [data-part="base"][data-level="3"],
+.scale-telekom-mobile-menu-item [data-part="base"][data-level="4"] {
+  --_spacing-level: 36px;
+}
+
+/* The branch that leads to the current level is emphasised. */
+.scale-telekom-mobile-menu-item [data-part="base"][data-level="1"][data-current-level="2"],
+.scale-telekom-mobile-menu-item [data-part="base"][data-level="2"][data-current-level="3"],
+.scale-telekom-mobile-menu-item [data-part="base"][data-level="3"][data-current-level="4"] {
+  --_font: var(--telekom-text-style-heading-5);
+}
+
+.scale-telekom-mobile-menu-item [data-part="base"][data-active] {
+  --_color: var(--telekom-color-primary-standard);
+}
+
+/* Leaving a level hides everything that does not belong to the new one. */
+.scale-telekom-mobile-menu-item [data-part="base"][data-hidden],
+.scale-telekom-mobile-menu-item [data-part="header"][data-hidden] {
+  display: none;
+}
+
+.scale-telekom-mobile-menu-item [data-part="header"] {
+  display: flex;
+  width: 100%;
+  height: var(--_height);
+  align-items: center;
+  justify-content: flex-end;
+  border-bottom: 1px solid var(--telekom-color-ui-faint);
+}
+
+/* The slotted link is authored by the consumer, so it is reached by selector. */
+.scale-telekom-mobile-menu-item [data-part="header"] :is(a, button) {
+  position: relative;
+  display: flex;
+  width: calc(100% - var(--_spacing-level));
+  max-width: 572px;
+  height: var(--_height);
+  align-items: center;
+  padding-left: var(--_spacing-level);
+  color: var(--_color);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.scale-telekom-mobile-menu-item [data-part="header"] :is(a, button):hover {
+  color: var(--telekom-color-text-and-icon-primary-hovered);
+}
+
+.scale-telekom-mobile-menu-item [data-part="icon-right-container"] {
+  position: sticky;
+  display: flex;
+  align-items: center;
+}

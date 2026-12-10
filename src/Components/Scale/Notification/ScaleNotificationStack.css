@@ -1,0 +1,49 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/* No upstream counterpart: a plain flex column so several notifications keep
+   one rhythm instead of each consumer inventing its own offsets. */
+.scale-notification-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--telekom-spacing-composition-space-04);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.scale-notification-stack[data-position="top-start"],
+.scale-notification-stack[data-position="top-end"],
+.scale-notification-stack[data-position="bottom-start"],
+.scale-notification-stack[data-position="bottom-end"] {
+  position: fixed;
+  z-index: var(--scl-z-index-50);
+  max-width: calc(100vw - var(--telekom-spacing-composition-space-06) * 2);
+}
+
+.scale-notification-stack[data-position="top-start"] {
+  top: var(--telekom-spacing-composition-space-06);
+  left: var(--telekom-spacing-composition-space-06);
+}
+
+.scale-notification-stack[data-position="top-end"] {
+  top: var(--telekom-spacing-composition-space-06);
+  right: var(--telekom-spacing-composition-space-06);
+}
+
+.scale-notification-stack[data-position="bottom-start"] {
+  bottom: var(--telekom-spacing-composition-space-06);
+  left: var(--telekom-spacing-composition-space-06);
+}
+
+.scale-notification-stack[data-position="bottom-end"] {
+  bottom: var(--telekom-spacing-composition-space-06);
+  right: var(--telekom-spacing-composition-space-06);
+}

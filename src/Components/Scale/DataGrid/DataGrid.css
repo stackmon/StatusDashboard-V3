@@ -1,0 +1,119 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * The grid keeps five kinds of rules in this file. Everything else lives in
+ * Tailwind utilities on the elements themselves.
+ */
+
+/*
+ * 1. Dynamic typography. The text cell's `variant` is a runtime field option,
+ *    so Tailwind cannot generate the matching font shorthand from source. These
+ *    are the same utility classes upstream shipped in data-grid.css.
+ */
+.scl-body {
+  margin: 0;
+  font: var(--telekom-text-style-body);
+}
+
+.scl-label {
+  margin: 0;
+  font: var(--telekom-text-style-small);
+}
+
+.scl-h1 {
+  margin: 0;
+  font: var(--telekom-text-style-heading-1);
+}
+
+.scl-h2 {
+  margin: 0;
+  font: var(--telekom-text-style-heading-2);
+}
+
+.scl-h3 {
+  margin: 0;
+  font: var(--telekom-text-style-heading-3);
+}
+
+.scl-h4 {
+  margin: 0;
+  font: var(--telekom-text-style-heading-4);
+}
+
+.scl-h5 {
+  margin: 0;
+  font: var(--telekom-text-style-heading-5);
+}
+
+.scl-h6 {
+  margin: 0;
+  font: var(--telekom-text-style-heading-6);
+}
+
+/*
+ * 2. Overlay scrollbars. Upstream opts into the deprecated `overlay` value so a
+ *    horizontal scrollbar never steals height from the frozen header; the
+ *    keyword has no Tailwind utility and must not be silently dropped, so it is
+ *    declared here next to the gutter that keeps the header from shifting.
+ */
+.data-grid__scroll-container {
+  /* The base value is the fallback: Chrome rejects `overlay` and then keeps
+     this `auto`, so the grid can always be scrolled horizontally. Leaving the
+     axis rules alone without it clipped the right-most column instead. */
+  overflow: auto;
+  overflow-x: overlay;
+  overflow-y: overlay;
+  scrollbar-gutter: stable;
+}
+
+/*
+ * 3. Divider affordance. The resize handle is a 1px line that has to sit on the
+ *    column edge and stretch the full header height; the ::before pseudo
+ *    element widens the hit area without changing the line. Both are pure
+ *    ::before/::after rules.
+ */
+.thead__divider-line::before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 100%;
+  margin-left: -4px;
+}
+
+
+/*
+ * 4. Pagination box model. shared/base.css resets every .scale-port descendant
+ *    to content-box with an unlayered rule, so a Tailwind box-border utility
+ *    cannot win. Upstream pagination prompts are 44x44 border-box; without the
+ *    opt-in they measure 46px and the info row stretches with them.
+ */
+.scale-port .pagination__button-wrapper button {
+  box-sizing: border-box;
+}
+
+/*
+ * 5. Host typography. Upstream sets line-height 1.4 on the grid host, so every
+ *    table cell inherits 22.4px instead of the page body's 24px. That 1.6px
+ *    difference per line is what made each row 56px instead of 54.4px.
+ */
+.scale-data-grid {
+  line-height: var(--telekom-typography-line-spacing-standard, 1.4);
+}
+
+/*
+ * The mobile card title sits 8px above the first cell upstream. The Tailwind
+ * utility on the element loses to the unlayered .scl-h5 margin reset above, so
+ * the spacing is stated here where it outranks that reset.
+ */
+.scale-data-grid .tbody__mobile-title {
+  margin-block-end: var(--telekom-spacing-composition-space-04, 0.5rem);
+}

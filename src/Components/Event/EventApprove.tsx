@@ -1,4 +1,5 @@
-import { ScaleButton, ScaleIconActionCheckmark } from "@telekom/scale-components-react";
+import { ODSCheckmark } from "@telekom-ods/react-icons";
+import { ODSButton, ODSLoadingSpinner } from "@telekom-ods/react-ui-kit";
 import { useRequest } from "ahooks";
 import { useAuth } from "react-oidc-context";
 import { ApiError, getUserFriendlyMessage } from "~/Helpers/ApiError";
@@ -13,7 +14,7 @@ import { EventStatus } from "./Enums";
 /**
  * @author Aloento
  * @since 1.5.0
- * @version 0.2.3
+ * @version 0.3.0
  */
 export function EventApprove({ Event }: { Event: Models.IEvent }) {
   const { Update } = useStatus();
@@ -52,15 +53,18 @@ export function EventApprove({ Event }: { Event: Models.IEvent }) {
     },
   });
 
+  if (loading) {
+    return <ODSLoadingSpinner size="small" labelText="Approving" labelAlignment="horizontal" />;
+  }
+
   return (
-    <ScaleButton
+    <ODSButton
       size="small"
-      variant="secondary"
-      disabled={loading}
-      onClick={() => { runAsync().catch(() => { /* already reported through onError */ }); }}
-    >
-      <ScaleIconActionCheckmark />
-      &nbsp;Approve
-    </ScaleButton>
+      variant="primary"
+      label="Approve"
+      buttonIcon={<ODSCheckmark />}
+      leftIcon
+      onClick={() => { runAsync().catch(() => { /* reported through onError */ }); }}
+    />
   );
 }

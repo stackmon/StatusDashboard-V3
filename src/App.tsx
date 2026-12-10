@@ -1,5 +1,5 @@
-import { ODSLoadingSpinner } from "@telekom-ods/react-ui-kit";
 import { Suspense } from "react";
+import { ScaleLoadingSpinner } from "./Components/Scale";
 import { OIDCProvider } from "./Components/Auth";
 import { AppErrorBoundary } from "./Components/ErrorBoundary";
 import { PwaUpdate } from "./Components/Pwa/PwaUpdate";
@@ -21,7 +21,7 @@ export function App() {
 
         <OIDCProvider>
           <AppErrorBoundary variant="data">
-            <Suspense fallback={<ODSLoadingSpinner />}>
+            <Suspense fallback={<ScaleLoadingSpinner />}>
               <StatusContext>
                 <Layout />
               </StatusContext>

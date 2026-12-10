@@ -111,9 +111,9 @@ export function EventTable({
   }
 
   return (
-    <section className="flex min-h-0 flex-col rounded-ods-md border border-ods-border bg-ods-surface">
-      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 pb-1 pt-5">
-        <h2 className="text-xl font-medium text-ods-text">{heading}</h2>
+    <section className="flex min-h-0 flex-col overflow-hidden rounded-2xl bg-ods-card shadow-ods-card ring-1 ring-black/5">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 pb-2 pt-6">
+        <h2 className="text-[1.375rem] font-medium leading-tight text-ods-text">{heading}</h2>
 
         <label className="flex items-center gap-2 text-sm text-ods-text-recessive">
           Rows per page

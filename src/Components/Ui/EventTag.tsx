@@ -31,11 +31,11 @@ const Tones: Record<string, ITone> = {
     ink: Ink,
   },
   [EventType.Major]: {
-    surface: "color-mix(in srgb, var(--colours-functional-notification-notification) 14%, var(--colours-basic-background))",
+    surface: "color-mix(in srgb, var(--colours-functional-notification-notification) 16%, var(--colours-basic-background))",
     ink: Ink,
   },
   [EventType.Outage]: {
-    surface: "color-mix(in srgb, var(--colours-functional-destructive-standard) 14%, var(--colours-basic-background))",
+    surface: "color-mix(in srgb, var(--colours-functional-destructive-standard) 16%, var(--colours-basic-background))",
     ink: Ink,
   },
   [EventType.Maintenance]: {
@@ -61,7 +61,7 @@ export function EventTag({ Type, className }: IEventTag) {
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center whitespace-nowrap rounded-ods-sm px-2 py-0.5 text-xs font-medium",
+        "inline-flex w-fit items-center whitespace-nowrap rounded-ods-sm px-2.5 py-1 text-xs font-medium",
         className
       )}
       style={{ background: tone.surface, color: tone.ink }}

@@ -143,7 +143,7 @@ export function EventFilters({
           Found {filteredCount} events, {totalEvents - filteredCount} filtered out
         </p>
 
-        <ODSButton variant="secondary" size="small" label="Clear Filters" onClick={onClearFilters} />
+        <ODSButton variant="outline" size="small" label="Clear Filters" onClick={onClearFilters} />
       </div>
     </section>
   );

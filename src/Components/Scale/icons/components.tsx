@@ -14,174 +14,319 @@
 import { forwardRef } from "react";
 import { ScaleIcon, type ScaleIconComponentProps } from "./ScaleIcon";
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionCheckmark = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionCheckmark(props, ref) {
     return <ScaleIcon ref={ref} name="action-checkmark" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionCircleClose = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionCircleClose(props, ref) {
     return <ScaleIcon ref={ref} name="action-circle-close" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionClose = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionClose(props, ref) {
     return <ScaleIcon ref={ref} name="action-close" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionEdit = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionEdit(props, ref) {
     return <ScaleIcon ref={ref} name="action-edit" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionExport = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionExport(props, ref) {
     return <ScaleIcon ref={ref} name="action-export" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionFavorite = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionFavorite(props, ref) {
     return <ScaleIcon ref={ref} name="action-favorite" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionHidePassword = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionHidePassword(props, ref) {
     return <ScaleIcon ref={ref} name="action-hide-password" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionMenu = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionMenu(props, ref) {
     return <ScaleIcon ref={ref} name="action-menu" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionMinus = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionMinus(props, ref) {
     return <ScaleIcon ref={ref} name="action-minus" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionMinusCircle = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionMinusCircle(props, ref) {
     return <ScaleIcon ref={ref} name="action-minus-circle" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionRemove = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionRemove(props, ref) {
     return <ScaleIcon ref={ref} name="action-remove" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionSort = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionSort(props, ref) {
     return <ScaleIcon ref={ref} name="action-sort" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconActionSuccess = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconActionSuccess(props, ref) {
     return <ScaleIcon ref={ref} name="action-success" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconAlertError = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconAlertError(props, ref) {
     return <ScaleIcon ref={ref} name="alert-error" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconAlertInformation = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconAlertInformation(props, ref) {
     return <ScaleIcon ref={ref} name="alert-information" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconAlertWarning = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconAlertWarning(props, ref) {
     return <ScaleIcon ref={ref} name="alert-warning" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconContentSortIndicatorDown = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconContentSortIndicatorDown(props, ref) {
     return <ScaleIcon ref={ref} name="content-sort-indicator-down" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconContentSortIndicatorUp = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconContentSortIndicatorUp(props, ref) {
     return <ScaleIcon ref={ref} name="content-sort-indicator-up" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconHomeHome = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconHomeHome(props, ref) {
     return <ScaleIcon ref={ref} name="home-home" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconNavigationCollapseDown = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconNavigationCollapseDown(props, ref) {
     return <ScaleIcon ref={ref} name="navigation-collapse-down" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconNavigationCollapseUp = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconNavigationCollapseUp(props, ref) {
     return <ScaleIcon ref={ref} name="navigation-collapse-up" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconNavigationDoubleLeft = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconNavigationDoubleLeft(props, ref) {
     return <ScaleIcon ref={ref} name="navigation-double-left" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconNavigationDoubleRight = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconNavigationDoubleRight(props, ref) {
     return <ScaleIcon ref={ref} name="navigation-double-right" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconNavigationExternalLink = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconNavigationExternalLink(props, ref) {
     return <ScaleIcon ref={ref} name="navigation-external-link" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconNavigationLeft = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconNavigationLeft(props, ref) {
     return <ScaleIcon ref={ref} name="navigation-left" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconNavigationRight = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconNavigationRight(props, ref) {
     return <ScaleIcon ref={ref} name="navigation-right" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconServiceMaintanance = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconServiceMaintanance(props, ref) {
     return <ScaleIcon ref={ref} name="service-maintanance" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconServiceSettings = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconServiceSettings(props, ref) {
     return <ScaleIcon ref={ref} name="service-settings" {...props} />;
   }
 );
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleIconUserFileUser = forwardRef<SVGSVGElement, ScaleIconComponentProps>(
   function ScaleIconUserFileUser(props, ref) {
     return <ScaleIcon ref={ref} name="user-file-user" {...props} />;

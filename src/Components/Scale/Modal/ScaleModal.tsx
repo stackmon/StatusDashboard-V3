@@ -78,6 +78,11 @@ export interface ScaleModalProps
  * handling and body scroll lock; every dismissal is routed through
  * onBeforeClose so callers can veto it.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleModal = forwardRef<HTMLDivElement, ScaleModalProps>(
   function ScaleModal(props, ref) {
     const {

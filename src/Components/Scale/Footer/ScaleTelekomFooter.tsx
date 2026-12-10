@@ -30,6 +30,11 @@ export interface ScaleTelekomFooterProps extends HTMLAttributes<HTMLDivElement> 
  * port keeps that contract — the rules below are the only way to style markup
  * the consumer writes.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTelekomFooter = forwardRef<HTMLDivElement, ScaleTelekomFooterProps>(
   function ScaleTelekomFooter(
     { type = "standard", className, class: classProp, children, ...rest },

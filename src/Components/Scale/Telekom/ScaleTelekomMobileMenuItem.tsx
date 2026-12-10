@@ -61,6 +61,11 @@ function isMenuItem(node: ReactNode): boolean {
  * which a browser drops inside the shadow tree; the port applies the declared
  * intent — per-level indentation, bold roots, one open branch at a time.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTelekomMobileMenuItem = forwardRef<
   HTMLDivElement,
   ScaleTelekomMobileMenuItemProps

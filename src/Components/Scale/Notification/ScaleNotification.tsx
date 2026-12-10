@@ -104,6 +104,11 @@ export interface ScaleNotificationProps
  * keeps both layers: the `.scale-notification` host and the `.base` surface
  * inside it, animated by the same `toggle` keyframes.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleNotification = forwardRef<
   ScaleNotificationHandle,
   ScaleNotificationProps
@@ -185,10 +190,6 @@ export const ScaleNotification = forwardRef<
     [requestClose]
   );
 
-  // The timer must not depend on the identity of the close handler: a parent
-  // that re-renders on every live update would otherwise re-arm it forever and
-  // the notification would never dismiss itself. The ref keeps the latest
-  // handler while the effect only reacts to open state and delay.
   const closeRef = useRef(requestClose);
   useEffect(() => {
     closeRef.current = requestClose;

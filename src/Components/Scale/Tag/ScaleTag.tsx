@@ -70,6 +70,11 @@ export interface ScaleTagProps
  * from the platform, and the click is stopped before the tag's anchor (when
  * present) can navigate.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTag = forwardRef<HTMLSpanElement, ScaleTagProps>(
   function ScaleTag(
     {

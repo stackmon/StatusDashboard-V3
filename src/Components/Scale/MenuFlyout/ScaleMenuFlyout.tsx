@@ -32,10 +32,6 @@ export interface ScaleMenuFlyoutProps
   > {
   /** The trigger content. Rendered inside a button owned by the component. */
   trigger?: ReactNode;
-  /**
-   * Render the supplied trigger element itself, instead of the built-in
-   * button. The element must forward refs.
-   */
   triggerAsChild?: boolean;
   /** Extra classes for the trigger button. */
   triggerClassName?: string;
@@ -91,6 +87,11 @@ function takeTrigger(children: ReactNode): {
  * Radix owns opening/closing, outside clicks, Escape, roving focus and the
  * collision-aware placement. The upstream trigger slot and its menu list keep
  * their own host layer so the DOM still mirrors the web component.
+ */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export const ScaleMenuFlyout = forwardRef<
   HTMLSpanElement,

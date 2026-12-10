@@ -9,10 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * The token and font layer the ported Scale components are written against.
- * Imported once, at the application entry, before index.css.
- */
 @import "./fonts.css";
 @import "@telekom/design-tokens/dist/telekom/css/telekom-design-tokens.all.css";
 @import "./tokens.css";

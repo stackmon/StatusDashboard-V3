@@ -171,6 +171,11 @@ function keyedNodes(node: ReactNode, prefix: string): ReactNode {
  * checkmark. Children with slot="prefix" / slot="suffix" / slot="sublist" are
  * still supported, so the blueprint markup can be dropped in unchanged.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleMenuFlyoutItem = forwardRef<
   HTMLElement,
   ScaleMenuFlyoutItemProps

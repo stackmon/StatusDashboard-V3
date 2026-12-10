@@ -19,6 +19,11 @@ import {
 } from "react";
 import type { ScaleTabRegistry } from "./context";
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function createTabRegistry(): ScaleTabRegistry {
   const headers: ScaleTabRegistry["headers"] = [];
   const panels: ScaleTabRegistry["panels"] = [];
@@ -75,9 +80,9 @@ export interface ScaleTabChildren {
 }
 
 /**
- * Pulls direct (and fragment-level) slot="title" children out of the tablist.
- * Everything else is left untouched inside the tablist so wrapper components
- * keep working; headers and panels then register themselves through context.
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export function splitTabChildren(children: ReactNode): ScaleTabChildren {
   const titles: ReactNode[] = [];

@@ -42,6 +42,11 @@ export interface ScaleTelekomMobileMenuProps
  * a stack of open item ids on the menu; items read it from context, which keeps
  * the level bookkeeping in one place and makes it testable without the DOM.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTelekomMobileMenu = forwardRef<
   HTMLDivElement,
   ScaleTelekomMobileMenuProps

@@ -10,14 +10,17 @@
  */
 
 /**
- * Radix Select refuses an empty string as an item value, while the Scale
- * web component (and the Status Dashboard blueprint) uses value="" for the
- * "All …" choice of every filter. Items translate "" to this sentinel and the
- * root translates it back on the way out, so value="" stays a selectable,
- * displayed option instead of collapsing into "no selection".
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export const EMPTY_VALUE = "__scale_dropdown_select_empty_value__";
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function toInternalValue(
   value: string | null | undefined
 ): string | undefined {
@@ -25,6 +28,11 @@ export function toInternalValue(
   return value === "" ? EMPTY_VALUE : value;
 }
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function fromInternalValue(value: string): string {
   return value === EMPTY_VALUE ? "" : value;
 }

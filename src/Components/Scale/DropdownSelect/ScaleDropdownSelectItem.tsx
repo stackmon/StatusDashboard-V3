@@ -45,6 +45,11 @@ export interface ScaleDropdownSelectItemProps
  * three-part slot layout (prefix, label, suffix) and the selected checkmark.
  * The item root itself is the host layer so callers can style items directly.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleDropdownSelectItem = forwardRef<
   HTMLDivElement,
   ScaleDropdownSelectItemProps

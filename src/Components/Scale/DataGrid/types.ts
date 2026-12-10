@@ -11,10 +11,6 @@
 
 import type { CSSProperties, MouseEvent, ReactNode } from "react";
 
-/* ------------------------------------------------------------------------- *
- * Public types
- * ------------------------------------------------------------------------- */
-
 /** Every cell renderer the upstream grid supported. */
 export type DataGridCellType =
   | "actions"
@@ -67,10 +63,6 @@ export interface DataGridAction {
   onClick?: (event: MouseEvent<HTMLElement>) => void;
 }
 
-/**
- * Column definition. Keys mirror the upstream field options; the cell-specific
- * keys are grouped by the cell type that reads them.
- */
 export interface DataGridField {
   type?: DataGridCellType;
   label?: string;
@@ -163,11 +155,6 @@ export interface DataGridEditDetail {
   value: unknown;
 }
 
-/**
- * The blueprint pages assign `grid.fields` / `grid.rows` through a ref, so the
- * handle keeps the upstream imperative surface while the component also accepts
- * the same data as props.
- */
 export interface ScaleDataGridHandle {
   fields: DataGridField[];
   rows: DataGridRow[];
@@ -213,10 +200,6 @@ export interface ScaleDataGridProps {
   onEdit?: (detail: DataGridEditDetail) => void;
   onSelectionChange?: (selection: DataGridRow[]) => void;
 }
-
-/* ------------------------------------------------------------------------- *
- * Internal model
- * ------------------------------------------------------------------------- */
 
 export interface InternalField extends DataGridField {
   type: DataGridCellType;

@@ -47,8 +47,9 @@ function SortArrow({ direction }: { direction: InternalField["sortDirection"] })
 }
 
 /**
- * The table options flyout, built from the ported ScaleMenuFlyout so consumer
- * menu items (slot="menu") sit in the same primitive they use in the pages.
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export function GridMenu({
   fields,

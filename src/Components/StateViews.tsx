@@ -98,6 +98,11 @@ export function ErrorView({
   );
 }
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function ErrorBanner({
   error,
   onRetry,

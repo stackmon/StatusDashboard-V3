@@ -43,6 +43,11 @@ function iconNameFor(variant: ScaleHelperTextVariant): ScaleIconName | null {
  * flex-direction: row-reverse, exactly as upstream. helperText is the string
  * API; children are the slot equivalent. neutral renders no icon.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleHelperText = forwardRef<HTMLDivElement, ScaleHelperTextProps>(
   function ScaleHelperText(
     {
@@ -82,4 +87,3 @@ export const ScaleHelperText = forwardRef<HTMLDivElement, ScaleHelperTextProps>(
 );
 
 ScaleHelperText.displayName = "ScaleHelperText";
-

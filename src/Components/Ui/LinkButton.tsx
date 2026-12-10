@@ -1,4 +1,4 @@
-import { cn } from "./cn";
+import { cn } from "~/Components/Scale/shared/cn";
 
 /**
  * A button that reads as a link. Used for inline actions such as

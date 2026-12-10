@@ -36,6 +36,11 @@ export interface TelekomLogoProps {
  * Sizing is driven by custom properties so the header and the footer scale the
  * same mark: `--_logo-size` is the box, `--_logo-svg-size` the glyph.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function TelekomLogo({
   variant = "magenta",
   transparent,
@@ -46,9 +51,6 @@ export function TelekomLogo({
   onClick,
   className,
 }: TelekomLogoProps) {
-  // `transparent` and `variant="white"` are both attribute-driven and would
-  // collide as two data-* utilities on the same element, so the surface is
-  // chosen here instead of in CSS.
   const surface = transparent
     ? "bg-transparent"
     : variant === "white"
@@ -93,11 +95,6 @@ export function TelekomLogo({
     </svg>
   );
 
-  /*
-   * Without a link the mark is not interactive, so it renders as a span:
-   * upstream defaulted to `javascript:void(0)`, which React blocks (and an
-   * empty link should not be in the tab order anyway).
-   */
   return href ? (
     <a href={href} {...shared}>
       {glyph}

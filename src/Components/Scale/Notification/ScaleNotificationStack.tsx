@@ -31,11 +31,9 @@ export interface ScaleNotificationStackProps
 }
 
 /**
- * Presentational host for a group of notifications.
- *
- * Upstream had no container: every toast was positioned by the consuming app.
- * The port adds this thin wrapper so a stack is one element with one gap, and
- * so a screen reader gets a named region around otherwise loose live regions.
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export const ScaleNotificationStack = forwardRef<
   HTMLDivElement,

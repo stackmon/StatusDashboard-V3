@@ -42,6 +42,11 @@ export interface ScaleTabPanelProps extends Omit<TabContentProps, "value"> {
  * host outside the tablist. That keeps role="tabpanel" out of role="tablist"
  * while still letting a wrapper component own the header and panel pair.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTabPanel = forwardRef<HTMLDivElement, ScaleTabPanelProps>(
   function ScaleTabPanel(
     {
@@ -80,9 +85,6 @@ export const ScaleTabPanel = forwardRef<HTMLDivElement, ScaleTabPanelProps>(
       classProp
     );
 
-    // Radix sets hidden itself for the normal (unmounted) case. Passing
-    // hidden={undefined} would override that internal prop, so only control
-    // hidden when the panel is force-mounted or the caller asked for it.
     const hiddenProps = shouldKeepMounted
       ? { hidden: !isSelected }
       : hidden !== undefined

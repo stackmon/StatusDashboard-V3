@@ -27,6 +27,11 @@ export interface ScaleDividerProps extends HTMLAttributes<HTMLDivElement> {
  * height and the component tokens) and the inner .divider owns the padding and
  * the actual rule. className goes on the host, matching the custom element.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleDivider = forwardRef<HTMLDivElement, ScaleDividerProps>(
   function ScaleDivider(
     { vertical = false, className, class: classProp, ...rest },

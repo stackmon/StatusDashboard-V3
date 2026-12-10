@@ -9,11 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * The ported components render their own host markup, so the host box must
- * behave like the original custom element: content-box sizing and the Scale
- * font at the root of every component subtree.
- */
 .scale-port,
 .scale-port * {
   box-sizing: content-box;

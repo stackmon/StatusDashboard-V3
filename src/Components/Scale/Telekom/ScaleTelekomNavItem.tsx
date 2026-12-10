@@ -51,6 +51,11 @@ export interface ScaleTelekomNavItemProps
  * slotted anchor after mount; the port renders the anchor itself when `href` is
  * given and otherwise decorates the first `a`/`button` child the same way.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTelekomNavItem = forwardRef<
   HTMLDivElement,
   ScaleTelekomNavItemProps

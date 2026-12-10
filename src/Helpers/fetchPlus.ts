@@ -16,6 +16,11 @@ export type TokenRefresher = () => Promise<string | null>;
 
 let refresher: TokenRefresher | null = null;
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function setTokenRefresher(fn: TokenRefresher | null): void {
   refresher = fn;
 }
@@ -89,5 +94,11 @@ class FetchPlus {
   }
 }
 
-/** Singleton instance */
+/**
+ * Singleton instance
+ *
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const fetchPlus = new FetchPlus();

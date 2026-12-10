@@ -75,6 +75,11 @@ function slotName(node: ReactNode): string | undefined {
  * regions as props, still reads `slot` from its children so the blueprint's
  * markup keeps working, and exposes the scroll state as a controlled prop.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTelekomHeader = forwardRef<HTMLDivElement, ScaleTelekomHeaderProps>(
   function ScaleTelekomHeader(
     {
@@ -215,10 +220,6 @@ export const ScaleTelekomHeader = forwardRef<HTMLDivElement, ScaleTelekomHeaderP
                   "flex h-[var(--_height)] w-[var(--_height)] items-center justify-center",
                   "bg-[var(--_background-logo)]",
                   "[transition:var(--_transition-common-scrolled)]",
-                  // Sizing the mark: the slot is one logo box, the glyph inside
-                  // keeps its own inset, mirroring the web component's parts.
-                  // Upstream keeps the mark at its intrinsic 32x38 box and
-                  // centres it in the magenta slot at every header height.
                   "[--_logo-size:32px]",
                   "[--_logo-svg-size:38px]",
                   "[--_logo-svg-top:0px]"

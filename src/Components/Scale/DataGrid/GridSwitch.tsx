@@ -24,12 +24,9 @@ export interface GridSwitchProps {
 }
 
 /**
- * Port of scale-switch, used by the `checkbox` cell when `style: "switch"`.
- *
- * Radix ships no switch primitive and the contract forbids adding one, so this
- * is a native checkbox input with the upstream track/thumb markup. Small is
- * 42x24, large is 56x32, the thumb is inset by 2px and the checked thumb slides
- * to `width - height + offset`.
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export function GridSwitch({
   checked,

@@ -79,6 +79,11 @@ const HEADER_CLASS = cn(
  * itself with the nav, which is what lets a wrapper component such as
  * RegionSelector's TabItem return this header inside a fragment.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTabHeader = forwardRef<
   HTMLButtonElement,
   ScaleTabHeaderProps
@@ -165,4 +170,3 @@ export const ScaleTabHeader = forwardRef<
     </button>
   );
 });
-

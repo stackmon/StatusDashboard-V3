@@ -69,12 +69,6 @@ function isVisibleChild(node: ReactNode) {
   return true;
 }
 
-/**
- * The web component set child icon sizes to 16/20 through
- * setChildrenIconSize(). React elements are cloned instead of reaching into
- * the DOM; an explicitly sized icon is left alone unless it still uses the
- * source default of 24.
- */
 function resizeIcons(children: ReactNode, size: ScaleButtonSize) {
   const nextSize = iconSizeFor(size);
 
@@ -94,6 +88,11 @@ function resizeIcons(children: ReactNode, size: ScaleButtonSize) {
  * component-scoped custom properties, the native button/anchor is the shadow
  * root equivalent. The host keeps className/class so callers can size the
  * component exactly as they did the custom element.
+ */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export const ScaleButton = forwardRef<
   HTMLButtonElement | HTMLAnchorElement,

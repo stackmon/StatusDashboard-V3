@@ -48,6 +48,11 @@ function slotName(node: ReactNode): string | undefined {
  * regions and sized the logo through a five-breakpoint variable matrix. The
  * port reads the same `slot` names from its children.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTelekomFooterContent = forwardRef<
   HTMLDivElement,
   ScaleTelekomFooterContentProps

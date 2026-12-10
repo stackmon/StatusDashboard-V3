@@ -26,10 +26,6 @@ import type {
   InternalField,
 } from "./types";
 
-/* ------------------------------------------------------------------------- *
- * Shared helpers
- * ------------------------------------------------------------------------- */
-
 /** Cell paragraphs use the upstream typography utilities (see DataGrid.css). */
 const BODY_TEXT = "scl-body";
 
@@ -38,10 +34,9 @@ function asString(value: unknown): string {
 }
 
 /**
- * Parses a date string with the tokens date-fns would have handled upstream.
- * date-fns is not a dependency of this workspace, so the handful of tokens the
- * grid actually used are expanded by hand; anything else falls back to the
- * native parser and, failing that, to text comparison.
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export function parseDateValue(value: unknown, format?: string): number {
   if (value instanceof Date) {
@@ -158,7 +153,13 @@ export function parseDateValue(value: unknown, format?: string): number {
   return Number.isNaN(time) ? Number.NaN : time;
 }
 
-/** Appends a DOM node supplied by the consumer (html cell). */
+/**
+ * Appends a DOM node supplied by the consumer (html cell).
+ *
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function DomNode({ node, className }: { node: HTMLElement; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -183,10 +184,6 @@ type HtmlNode = HTMLElement & { isExpanded?: boolean };
 function asHtmlNode(content: unknown): HtmlNode | null {
   return content instanceof HTMLElement ? (content as HtmlNode) : null;
 }
-
-/* ------------------------------------------------------------------------- *
- * Cell types
- * ------------------------------------------------------------------------- */
 
 const TextCell: CellDefinition = {
   defaults: { sortBy: "text" },
@@ -617,7 +614,13 @@ const ActionsCell: CellDefinition = {
   },
 };
 
-/** Every cell renderer, keyed by the upstream type name. */
+/**
+ * Every cell renderer, keyed by the upstream type name.
+ *
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const CELL_TYPES: Record<DataGridCellType, CellDefinition> = {
   actions: ActionsCell,
   checkbox: CheckboxCell,
@@ -633,9 +636,20 @@ export const CELL_TYPES: Record<DataGridCellType, CellDefinition> = {
   text: TextCell,
 };
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const DEFAULT_CELL_TYPE: DataGridCellType = "text";
 
-/** Common cell defaults, overridable per cell type and per field. */
+/**
+ * Common cell defaults, overridable per cell type and per field.
+ *
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const CELL_DEFAULTS = {
   maxWidth: Infinity,
   minWidth: 20,
@@ -647,7 +661,13 @@ export const CELL_DEFAULTS = {
   width: "auto" as const,
 };
 
-/** Normalises cell content to comparable text for sorting. */
+/**
+ * Normalises cell content to comparable text for sorting.
+ *
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function cellSortText(content: unknown): string {
   if (typeof content === "string") {
     return content.toLowerCase();

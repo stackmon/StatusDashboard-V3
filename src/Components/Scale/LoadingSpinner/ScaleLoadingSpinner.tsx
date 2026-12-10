@@ -38,6 +38,11 @@ export interface ScaleLoadingSpinnerProps
  * decorative because the accessible label lives in a visually hidden live
  * region inside role="status"; that avoids announcing the label twice.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleLoadingSpinner = forwardRef<
   HTMLDivElement,
   ScaleLoadingSpinnerProps

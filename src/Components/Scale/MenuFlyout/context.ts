@@ -26,15 +26,27 @@ export interface ScaleMenuFlyoutContextValue {
 }
 
 /**
- * Shared by the flyout, its lists and its items. A menu list or item rendered
- * on its own still gets the upstream defaults.
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export const ScaleMenuFlyoutContext =
   createContext<ScaleMenuFlyoutContextValue | null>(null);
 
-/** Set by a menu item around its sublist so the list renders SubContent. */
+/**
+ * Set by a menu item around its sublist so the list renders SubContent.
+ *
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleMenuFlyoutSubContext = createContext(false);
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const SCALE_MENU_FLYOUT_LIST = "__scaleMenuFlyoutList";
 
 export type ScaleMenuFlyoutListMarker = {
@@ -42,10 +54,9 @@ export type ScaleMenuFlyoutListMarker = {
 };
 
 /**
- * Upstream names the placement after the direction the panel grows, not the
- * edge it is aligned to: "bottom-right" means below the trigger with its left
- * edge on the trigger's left edge (growing right), which Radix calls
- * side="bottom" align="start".
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export function placementToSideAlign(placement: ScaleMenuFlyoutPlacement): {
   side: "top" | "bottom" | "left" | "right";

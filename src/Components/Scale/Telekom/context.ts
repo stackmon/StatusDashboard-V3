@@ -28,10 +28,21 @@ export interface ScaleTelekomNavListContextValue {
   role: string | null;
 }
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTelekomNavListContext =
   createContext<ScaleTelekomNavListContextValue | null>(null);
 
-/** Reads the surrounding nav list; `null` outside of one. */
+/**
+ * Reads the surrounding nav list; `null` outside of one.
+ *
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function useScaleTelekomNavList() {
   return useContext(ScaleTelekomNavListContext);
 }
@@ -44,10 +55,21 @@ export interface ScaleTelekomFlyoutContextValue {
   close: (options?: { returnFocus?: boolean }) => void;
 }
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTelekomFlyoutContext =
   createContext<ScaleTelekomFlyoutContextValue | null>(null);
 
-/** Reads the surrounding flyout; `null` when a canvas is used outside one. */
+/**
+ * Reads the surrounding flyout; `null` when a canvas is used outside one.
+ *
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function useScaleTelekomFlyout() {
   return useContext(ScaleTelekomFlyoutContext);
 }
@@ -67,12 +89,28 @@ export interface ScaleTelekomMobileMenuContextValue {
   closeFlyout: () => void;
 }
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTelekomMobileMenuContext =
   createContext<ScaleTelekomMobileMenuContextValue | null>(null);
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function useScaleTelekomMobileMenu() {
   return useContext(ScaleTelekomMobileMenuContext);
 }
 
-/** Nesting depth of a mobile menu item, 0 for the root level. */
+/**
+ * Nesting depth of a mobile menu item, 0 for the root level.
+ *
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTelekomMobileDepthContext = createContext(0);

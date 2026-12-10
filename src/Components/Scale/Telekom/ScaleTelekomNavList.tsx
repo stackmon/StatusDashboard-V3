@@ -23,10 +23,6 @@ export interface ScaleTelekomNavListProps
   /** Which region of the header the list belongs to. Defaults to `main-nav`. */
   variant?: ScaleTelekomNavVariant;
   alignment?: ScaleTelekomNavAlignment;
-  /**
-   * Forwarded to the list element. Upstream defaults it to `menu`, which also
-   * turns the items into `menuitem`s; pass `null` to render a plain grouping.
-   */
   role?: string | null;
   children?: ReactNode;
 }
@@ -37,6 +33,11 @@ export interface ScaleTelekomNavListProps
  * The web component pushed its `variant` onto every child element and closed
  * expanded flyout siblings through a DOM event; the port hands the variant to
  * the items through context instead.
+ */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export const ScaleTelekomNavList = forwardRef<
   HTMLDivElement,

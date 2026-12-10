@@ -71,6 +71,11 @@ export interface ScaleTabNavProps
  * Tabs.List; panels are portalled to a host outside the tablist so the ARIA
  * tree never nests role="tabpanel" inside role="tablist".
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTabNav = forwardRef<HTMLDivElement, ScaleTabNavProps>(
   function ScaleTabNav(
     {
@@ -139,11 +144,6 @@ export const ScaleTabNav = forwardRef<HTMLDivElement, ScaleTabNavProps>(
       }
     });
 
-    // Radix keeps every trigger at tabindex=-1 until the tablist itself
-    // receives focus. The APG tabs pattern expects the selected tab to be the
-    // one tab stop, so put it back into the tab order after each selection
-    // change. Focus-driven roving stays owned by Radix (this effect does not
-    // run when only focus moves).
     useLayoutEffect(() => {
       const list = listRef.current;
       if (!list) {

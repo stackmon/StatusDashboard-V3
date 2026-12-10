@@ -25,13 +25,9 @@ export interface GridPaginationProps {
 }
 
 /**
- * Port of scale-pagination, kept internal to the grid because the port has no
- * standalone pagination component in this workspace.
- *
- * The DOM order matches upstream (info first, then the four prompts) and the
- * visual order comes from `order`: first/previous before the info block,
- * next/last after it. At viewport widths under 640px the component stacks, the
- * inline info block hides and the responsive info block takes over.
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export function GridPagination({
   startElement,

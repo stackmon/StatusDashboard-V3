@@ -9,18 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/**
- * Generates the React icon registry from the upstream Scale SVG set.
- *
- * Usage:
- *   node generate-icons.mjs <scale-packages-components-src> [outDir]
- *
- * The upstream icons live in src/telekom/icons/<category>/<name>/default.svg
- * (and optional selected.svg). The custom-element tag is
- * scale-icon-<category>-<name>, with underscores in directory names treated as
- * hyphens. Only icons referenced by the ported components, plus the page-level
- * icons listed below, are emitted.
- */
 import fs from "node:fs";
 import path from "node:path";
 
@@ -123,7 +111,16 @@ const header = [
   "",
 ].join("\n");
 
-const registry = header + "\nexport const iconMarkup = {\n" + icons.map((icon) => {
+const metadata = [
+  "/**",
+  " * @author Aloento",
+  " * @since 2.0.0",
+  " * @version 0.1.0",
+  " */",
+  "",
+].join("\n");
+
+const registry = header + "\n" + metadata + "export const iconMarkup = {\n" + icons.map((icon) => {
   const lines = [
     "  " + JSON.stringify(icon.key) + ": {",
     "    viewBox: " + JSON.stringify(icon.viewBox) + ",",
@@ -148,7 +145,7 @@ const components = header + [
   "",
 ].join("\n") + icons.map((icon) => {
   const name = componentName(icon.key);
-  return "export const " + name + " = forwardRef<SVGSVGElement, ScaleIconComponentProps>(\n" +
+  return metadata + "export const " + name + " = forwardRef<SVGSVGElement, ScaleIconComponentProps>(\n" +
     "  function " + name + "(props, ref) {\n" +
     "    return <ScaleIcon ref={ref} name=" + JSON.stringify(icon.key) + " {...props} />;\n" +
     "  }\n" +

@@ -14,6 +14,11 @@ interface AttributeEntity {
   value: string;
 }
 
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const enum NameEnum {
   Category = "category",
   Region = "region",

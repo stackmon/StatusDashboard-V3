@@ -29,11 +29,6 @@ export interface ScaleTelekomMobileFlyoutCanvasProps
   closeButtonLabel?: string;
   closeButtonTitle?: string;
   onClose?: () => void;
-  /**
-   * Modal semantics: move focus into the panel and lock page scrolling while it
-   * is open. Off by default, because the Telekom mobile menu is a plain drawer:
-   * the trigger keeps the focus and the page behind stays scrollable.
-   */
   modal?: boolean;
   children?: ReactNode;
 }
@@ -60,6 +55,11 @@ function slotOf(node: ReactNode): string | undefined {
  * The web component arranged six named slots in a fixed order around the app
  * name and a close button. The port reads the same `slot` names from its
  * children, and places children without a slot into the main navigation region.
+ */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export const ScaleTelekomMobileFlyoutCanvas = forwardRef<
   HTMLDivElement,

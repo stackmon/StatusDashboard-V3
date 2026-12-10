@@ -104,11 +104,7 @@ export class Station {
     }
 
     if (!factor) {
-      /*
-       * The blueprint suspends until another component registers the topic.
-       * This is what lets Availability render its RegionSelector before the
-       * AvailaContext below it has created the shared subject.
-       */
+      // Suspend until another component registers the topic.
       throw new Promise<void>((res) => {
         const i = setInterval(() => {
           if (this.subjects.has(topic)) {

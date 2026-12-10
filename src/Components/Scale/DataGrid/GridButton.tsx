@@ -11,9 +11,6 @@
 
 import type { MouseEvent, ReactNode } from "react";
 import { cn } from "../shared/cn";
-// The ported ScaleButton has no ref/rest pass-through, so the grid renders the
-// same class contract itself and reuses Button's stylesheet instead of copying
-// its rules. Nothing inside ../Button is modified.
 import "../Button/ScaleButton.css";
 
 export type GridButtonVariant =
@@ -31,9 +28,9 @@ export interface GridButtonClassOptions {
 }
 
 /**
- * The upstream scale-button class contract, shared by the actions cell and by
- * the table options trigger (which must be a plain <button> so Radix can own
- * its ref).
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export function gridButtonClasses(options: GridButtonClassOptions = {}): string {
   const {
@@ -65,9 +62,9 @@ export interface GridButtonProps extends GridButtonClassOptions {
 }
 
 /**
- * Port of scale-button markup for the data grid. The rendered DOM is the
- * upstream one: a host element carrying `.scale-button` plus the inner
- * `.button` element that the stylesheet sizes and colours.
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export function GridButton({
   variant = "primary",

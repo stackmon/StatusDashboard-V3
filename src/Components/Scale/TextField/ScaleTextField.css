@@ -9,27 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * Why this file still exists (Tailwind is the default for this port):
- *
- * - The control/label/meta state matrix (hover, focus, readonly, disabled,
- *   danger/success/warning, floating label) is a complex state selector set;
- *   keeping it here preserves the upstream token chain and avoids repeating
- *   arbitrary values at every call site.
- * - The floating label is a two-position transition driven by the component's
- *   focus/value state; a React state class is simpler and cheaper than
- *   duplicating the whole class string.
- * - Number spinners, the WebKit calendar indicator and the Edge password
- *   reveal are native pseudo-elements that utilities cannot reach.
- * - forced-colors needs an explicit border because the source removed it for
- *   readonly fields; high-contrast users still need the boundary.
- *
- * Geometry: 44px control (space-13), 1px border, 8px radius, the source's
- * 18px/31px/4px/11px padding. The host restores content-box in shared/base.css,
- * so every border-box element opts in here; a Tailwind utility would sit in a
- * layer and lose against the unlayered .scale-port rule.
- */
-
 :where(.scale-text-field) {
   --tf-height: var(--telekom-spacing-composition-space-13);
   --tf-radius: var(--telekom-radius-standard);
@@ -329,7 +308,6 @@
   /* 12px inside the border, which is 1px thick in light DOM. */
   right: 11px;
 }
-
 
 .text-field__control[type="number"]::-webkit-outer-spin-button,
 .text-field__control[type="number"]::-webkit-inner-spin-button {

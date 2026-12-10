@@ -127,6 +127,11 @@ function changeEvent(value: string, name?: string): ScaleTextFieldChangeEvent {
  * ScaleTextField.css for the state matrix that cannot be expressed as
  * utilities without losing the token chain.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleTextField = forwardRef<HTMLInputElement, ScaleTextFieldProps>(
   function ScaleTextField(props, ref) {
     const {

@@ -42,11 +42,9 @@ export interface ScaleIconProps
 export type ScaleIconComponentProps = Omit<ScaleIconProps, "name">;
 
 /**
- * Port of scale-icon and its generated icon children.
- *
- * The custom element had two layers: the generated host element
- * (display: inline-flex) and the inner svg.scale-icon. Both are kept so icon
- * baselines and flex alignment match the web component.
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
  */
 export const ScaleIcon = forwardRef<SVGSVGElement, ScaleIconProps>(
   function ScaleIcon(

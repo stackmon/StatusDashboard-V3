@@ -86,6 +86,11 @@ function changeEvent(
  * trigger, and the option list is portaled so it can escape overflow; the
  * portal keeps the 110 stacking level so it sits above the modal backdrop.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleDropdownSelect = forwardRef<
   HTMLDivElement,
   ScaleDropdownSelectProps

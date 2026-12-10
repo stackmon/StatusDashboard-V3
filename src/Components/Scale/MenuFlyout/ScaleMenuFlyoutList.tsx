@@ -72,6 +72,11 @@ function toCssLength(value: number | string): string {
  * The Radix Content is the positioned host; the inner .menu-flyout-list keeps
  * the surface, scroll region and the two scroll indicators of the shadow DOM.
  */
+/**
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export const ScaleMenuFlyoutList = forwardRef<
   HTMLDivElement,
   ScaleMenuFlyoutListProps
@@ -250,7 +255,13 @@ export const ScaleMenuFlyoutList = forwardRef<
   SCALE_MENU_FLYOUT_LIST
 ] = true;
 
-/** A labelled group inside a menu list. */
+/**
+ * A labelled group inside a menu list.
+ *
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function ScaleMenuFlyoutGroup({
   label,
   className,
@@ -269,7 +280,13 @@ export function ScaleMenuFlyoutGroup({
   );
 }
 
-/** A separator between menu groups. */
+/**
+ * A separator between menu groups.
+ *
+ * @author Aloento
+ * @since 2.0.0
+ * @version 0.1.0
+ */
 export function ScaleMenuFlyoutSeparator({
   className,
   ...rest

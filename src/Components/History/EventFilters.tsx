@@ -1,4 +1,4 @@
-import { ScaleButton, ScaleDropdownSelect, ScaleDropdownSelectItem, ScaleTextField } from "@telekom/scale-components-react";
+import { ODSButton, ODSDropdownSelect, ODSTextField } from "@telekom-ods/react-ui-kit";
 import dayjs from "dayjs";
 import { EventStatus, EventType } from "~/Components/Event/Enums";
 import { Models } from "~/Services/Status.Models";
@@ -29,9 +29,11 @@ interface IEventFilters {
 }
 
 /**
+ * The filter bar above the history table.
+ *
  * @author Aloento
  * @since 1.2.0
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function EventFilters({
   filters,
@@ -46,127 +48,98 @@ export function EventFilters({
   function validateDates(startDate: string, endDate: string) {
     const errors = { startDate: "", endDate: "" };
 
-    if (startDate && endDate) {
-      const start = dayjs(startDate);
-      const end = dayjs(endDate);
-
-      if (start.isAfter(end)) {
-        errors.startDate = "Start date cannot be later than end date.";
-      }
+    if (startDate && endDate && dayjs(startDate).isAfter(dayjs(endDate))) {
+      errors.startDate = "Start date cannot be later than end date.";
     }
 
     onValidationChange(errors);
     return !errors.startDate && !errors.endDate;
   }
 
+  const regionItems = [
+    { label: "All Regions", value: "" },
+    ...regions.map(region => ({ label: region.Name, value: region.Name })),
+  ];
+
+  const typeItems = [
+    { label: "All Types", value: "" },
+    ...Object.values(EventType).slice(1).map(type => ({ label: type, value: type })),
+  ];
+
+  const statusItems = [
+    { label: "All Status", value: "" },
+    ...Object.values(EventStatus).map(status => ({ label: status, value: status })),
+  ];
+
   return (
-    <section className="shrink-0 rounded-lg bg-white shadow-md p-5">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-        <ScaleTextField
-          type="date"
-          label="Start Date"
-          placeholder="Select start date"
+    <section className="rounded-ods-md border border-ods-border bg-ods-surface p-5">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <ODSTextField
+          labelText="Start Date"
+          placeholderText="Select start date"
           value={filters.startDate}
-          invalid={!!validation.startDate}
-          helperText={validation.startDate}
-          onScaleInput={(e) => {
-            const newStartDate = e.target.value as string;
-            onFiltersChange({
-              ...filters,
-              startDate: newStartDate
-            });
-            validateDates(newStartDate, filters.endDate);
+          inputProps={{
+            type: "date",
+            onChange: (e) => {
+              onFiltersChange({ ...filters, startDate: e.target.value });
+              validateDates(e.target.value, filters.endDate);
+            },
           }}
+          supportMessageProps={validation.startDate ? { mode: "error", helperText: validation.startDate } : undefined}
         />
 
-        <ScaleTextField
-          type="date"
-          label="End Date"
-          placeholder="Select end date"
+        <ODSTextField
+          labelText="End Date"
+          placeholderText="Select end date"
           value={filters.endDate}
-          invalid={!!validation.endDate}
-          helperText={validation.endDate}
-          onScaleInput={(e) => {
-            const newEndDate = e.target.value as string;
-            onFiltersChange({
-              ...filters,
-              endDate: newEndDate
-            });
-            validateDates(filters.startDate, newEndDate);
+          inputProps={{
+            type: "date",
+            onChange: (e) => {
+              onFiltersChange({ ...filters, endDate: e.target.value });
+              validateDates(filters.startDate, e.target.value);
+            },
+          }}
+          supportMessageProps={validation.endDate ? { mode: "error", helperText: validation.endDate } : undefined}
+        />
+
+        <ODSTextField
+          labelText="Service Name"
+          placeholderText="Search service name"
+          value={filters.serviceName}
+          inputProps={{
+            autoComplete: "off",
+            onChange: (e) => onFiltersChange({ ...filters, serviceName: e.target.value }),
           }}
         />
 
-        <ScaleTextField
-          label="Service Name"
-          placeholder="Search service name"
-          value={filters.serviceName}
-          inputAutocomplete="off"
-          onScaleInput={(e) => onFiltersChange({
-            ...filters,
-            serviceName: e.target.value as string
-          })}
-        />
-
-        <ScaleDropdownSelect
+        <ODSDropdownSelect
           label="Region"
           value={filters.region}
-          onScaleChange={(e) => onFiltersChange({
-            ...filters,
-            region: e.target.value as string
-          })}
-        >
-          <ScaleDropdownSelectItem value="">All Regions</ScaleDropdownSelectItem>
-          {regions.map((region, i) => (
-            <ScaleDropdownSelectItem value={region.Name} key={i}>
-              {region.Name}
-            </ScaleDropdownSelectItem>
-          ))}
-        </ScaleDropdownSelect>
+          items={regionItems}
+          onValueChange={(item) => onFiltersChange({ ...filters, region: String(item.value) })}
+        />
 
-        <ScaleDropdownSelect
+        <ODSDropdownSelect
           label="Event Type"
           value={filters.eventType}
-          onScaleChange={(e) => onFiltersChange({
-            ...filters,
-            eventType: e.target.value as string
-          })}
-        >
-          <ScaleDropdownSelectItem value="">All Types</ScaleDropdownSelectItem>
-          {Object.values(EventType).slice(1).map((type, i) => (
-            <ScaleDropdownSelectItem value={type} key={i}>
-              {type}
-            </ScaleDropdownSelectItem>
-          ))}
-        </ScaleDropdownSelect>
+          items={typeItems}
+          onValueChange={(item) => onFiltersChange({ ...filters, eventType: String(item.value) })}
+        />
 
-        <ScaleDropdownSelect
+        <ODSDropdownSelect
           label="Event Status"
           value={filters.eventStatus}
-          onScaleChange={(e) => onFiltersChange({
-            ...filters,
-            eventStatus: e.target.value as string
-          })}
-        >
-          <ScaleDropdownSelectItem value="">All Status</ScaleDropdownSelectItem>
-          {Object.values(EventStatus).map((status, i) => (
-            <ScaleDropdownSelectItem value={status} key={i}>
-              {status}
-            </ScaleDropdownSelectItem>
-          ))}
-        </ScaleDropdownSelect>
+          items={statusItems}
+          onValueChange={(item) => onFiltersChange({ ...filters, eventStatus: String(item.value) })}
+        />
       </div>
 
-      <div className="flex justify-between items-center mt-4">
-        <span className="text-sm text-gray-600">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-ods-text-recessive">
           Found {filteredCount} events, {totalEvents - filteredCount} filtered out
-        </span>
-        <ScaleButton
-          variant="secondary"
-          size="small"
-          onClick={onClearFilters}
-        >
-          Clear Filters
-        </ScaleButton>
+        </p>
+
+        <ODSButton variant="secondary" size="small" label="Clear Filters" onClick={onClearFilters} />
       </div>
     </section>
   );

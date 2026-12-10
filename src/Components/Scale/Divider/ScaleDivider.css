@@ -1,0 +1,64 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * Why this file still exists (Tailwind is the default for this port):
+ *
+ * - The host must expose the same custom properties (--width, --height,
+ *   --spacing, --color, ...) that the source :host block declares; Tailwind
+ *   cannot scope variables to a component host.
+ * - The inner .divider carries padding and the vertical height:inherit chain.
+ *   The default hr needs border/margin resets, and the vertical rule needs a
+ *   1px border with a token colour; both are exact-pixel rules that would
+ *   otherwise be repeated as arbitrary-value utilities in the component.
+ * - :where() keeps host specificity at zero so a Tailwind className such as
+ *   h-auto (used by the dashboard's StatusCard) still wins, as document
+ *   styles do over :host in the web component.
+ */
+
+:where(.scale-divider) {
+  --width: 100%;
+  --height: 100%;
+  --spacing: var(--telekom-spacing-composition-space-05);
+  /* FIXME this should be called --border-color */
+  --color: var(--telekom-color-ui-faint);
+  --border-width: var(--telekom-spacing-composition-space-01);
+  --min-height-vertical: var(--telekom-spacing-composition-space-08);
+
+  width: var(--width);
+  height: var(--height);
+}
+
+/* Inner layer: the 12px gutter on every side (space-05). */
+.divider {
+  padding: var(--spacing);
+}
+
+/* Vertical mode is an inline flex track whose height follows the host. */
+.divider--vertical {
+  display: inline-flex;
+  height: inherit;
+}
+
+/* Native hr reset; the 1px token border is the rule itself. */
+.divider__horizontal {
+  margin: 0;
+  border: 0;
+  border-top: var(--border-width) solid var(--color);
+}
+
+/* Vertical rule; the source's minimum height keeps short rows visible. */
+.divider__vertical {
+  display: inline-flex;
+  height: inherit;
+  min-height: var(--min-height-vertical);
+  border-left: var(--border-width) solid var(--color);
+}

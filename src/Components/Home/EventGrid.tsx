@@ -1,13 +1,14 @@
 import { ODSArrowRight } from "@telekom-ods/react-icons";
 import {
-  ODSTable,
-  ODSTableBody,
-  ODSTableHead,
-  ODSTableHeadCell,
-  ODSTableHeadRow,
-  ODSTableRow,
-  ODSTableRowCell,
-} from "@telekom-ods/react-ui-kit";
+  ScaleDataGrid,
+  ScaleDataGridBody,
+  ScaleDataGridCell,
+  ScaleDataGridHead,
+  ScaleDataGridHeadCell,
+  ScaleDataGridRow,
+  ScaleDataGridScroll,
+  ScaleDataGridTable,
+} from "~/Components/ScaleDataGrid/ScaleDataGrid";
 import dayjs from "dayjs";
 import { chain } from "lodash";
 import { useMemo, useState } from "react";
@@ -89,7 +90,7 @@ export function EventGrid() {
 
   const [sort, setSort] = useState<ISort>();
   const [page, setPage] = useState(0);
-  const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+  const [pageSize] = useState(PAGE_SIZES[0]);
 
   const rows = useMemo(() => {
     const now = Date.now();
@@ -170,28 +171,17 @@ export function EventGrid() {
     return sorted.slice(start, start + pageSize);
   }, [sorted, currentPage, pageSize]);
 
-  function headProps(key: SortKey) {
-    const type = sort?.key === key
-      ? sort.direction === "asc" ? "sortedUp" : "sortedDown"
-      : "unsorted";
+  function sortProps(key: SortKey) {
+    const next: "asc" | "desc" | undefined =
+      sort?.key === key ? (sort.direction === "asc" ? "desc" : undefined) : (key === "Start" ? "desc" : "asc");
 
     return {
-      type,
-      showSortIndicator: true,
-      onSort: (direction?: "asc" | "desc") => {
-        // ODS cycles sortedUp -> sortedDown -> unsorted. When it signals
-        // "unsorted" it passes no direction; that is the third click, which
-        // restores the #483 default order rather than starting over.
-        if (!direction && sort?.key === key) {
-          setSort(undefined);
-          setPage(0);
-          return;
-        }
-
-        setSort({ key, direction: direction ?? (key === "Start" ? "desc" : "asc") });
+      sorted: sort?.key === key ? sort.direction : undefined,
+      onSort: () => {
+        setSort(next ? { key, direction: next } : undefined);
         setPage(0);
       },
-    } as const;
+    };
   }
 
   return (
@@ -206,80 +196,66 @@ export function EventGrid() {
       {rows.length === 0 ? (
         <p className="px-5 pb-5 text-sm text-ods-text-recessive">No active events right now.</p>
       ) : (
-        <ODSTable
-          wrapperProps={{
-            role: "region",
-            "aria-label": "Current events table",
-            tabIndex: 0,
-            className: "overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent",
-          }}
-          pagination={sorted.length > PAGE_SIZES[0]}
-          paginationTableProps={{
-            page: currentPage,
-            pageSize,
-            pageTotal: sorted.length,
-            pageSizeOptions: PAGE_SIZES,
-            onChange: (options) => {
-              // Switching from 8 to 50 rows while on a late page would otherwise
-              // land beyond the data and render an empty table.
-              const lastPage = Math.max(0, Math.ceil(sorted.length / options.pageSize) - 1);
+        <ScaleDataGrid className="overflow-hidden rounded-lg bg-white shadow-md">
+          <ScaleDataGridScroll label="Current events table">
+            <ScaleDataGridTable className="w-full" style={{ tableLayout: "fixed" }}>
+              <ScaleDataGridHead>
+                <tr>
+                  <ScaleDataGridHeadCell {...sortProps("Id")} style={{ width: 40, justifyContent: "right" }}>ID</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell {...sortProps("Type")} style={{ width: 75 }}>Type</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell {...sortProps("Start")} style={{ width: 116 }}>Start CET</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell {...sortProps("Status")} style={{ width: 124 }}>Status / Plan CET</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell {...sortProps("Region")} style={{ width: 104 }}>Region</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell {...sortProps("Service")} style={{ width: 505 }}>Service</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell style={{ width: 58 }}>Detail</ScaleDataGridHeadCell>
+                </tr>
+              </ScaleDataGridHead>
 
-              setPage(Math.min(options.page, lastPage));
-              setPageSize(options.pageSize);
-            },
-          }}
-        >
-          <ODSTableHead>
-            <ODSTableHeadRow>
-              <ODSTableHeadCell className="whitespace-nowrap" label="ID" {...headProps("Id")} />
-              <ODSTableHeadCell className="whitespace-nowrap" label="Type" {...headProps("Type")} />
-              <ODSTableHeadCell className="whitespace-nowrap" label="Start CET" {...headProps("Start")} />
-              <ODSTableHeadCell className="whitespace-nowrap" label="Status / Plan CET" {...headProps("Status")} />
-              <ODSTableHeadCell className="whitespace-nowrap" label="Region" {...headProps("Region")} />
-              <ODSTableHeadCell label="Service" {...headProps("Service")} />
-              <ODSTableHeadCell label="Detail" alignment="right" />
-            </ODSTableHeadRow>
-          </ODSTableHead>
+              <ScaleDataGridBody>
+                {visible.map(row => (
+                  <ScaleDataGridRow key={row.Id}>
+                    <ScaleDataGridCell style={{ width: 40 }}>{row.Id}</ScaleDataGridCell>
 
-          <ODSTableBody>
-            {visible.map(row => (
-              <ODSTableRow key={row.Id}>
-                <ODSTableRowCell type="label" label={row.Id} />
+                    <ScaleDataGridCell style={{ width: 75 }}>
+                      <EventTag Type={row.Type} />
+                    </ScaleDataGridCell>
 
-                <ODSTableRowCell type="slot" contentSlot={<EventTag Type={row.Type} />} data-content={row.Type} />
+                    <ScaleDataGridCell style={{ width: 116 }}>{dayjs(row.Start).tz(Dic.TZ).format(Dic.Time)}</ScaleDataGridCell>
 
-                <ODSTableRowCell
-                  className="whitespace-nowrap"
-                  type="label"
-                  label={dayjs(row.Start).tz(Dic.TZ).format(Dic.Time)}
-                />
+                    <ScaleDataGridCell style={{ width: 124 }}>
+                      {row.End ? dayjs(row.End).tz(Dic.TZ).format(Dic.Time) : row.Status}
+                    </ScaleDataGridCell>
 
-                <ODSTableRowCell
-                  type="label"
-                  label={row.End ? dayjs(row.End).tz(Dic.TZ).format(Dic.Time) : row.Status}
-                />
+                    <ScaleDataGridCell style={{ width: 104 }}>{row.Regions}</ScaleDataGridCell>
+                    <ScaleDataGridCell style={{ width: 505 }}>{row.Services}</ScaleDataGridCell>
 
-                <ODSTableRowCell className="whitespace-nowrap" type="label" label={row.Regions} />
-                <ODSTableRowCell type="label" label={row.Services} />
+                    <ScaleDataGridCell className="text-right" style={{ width: 58 }}>
+                      <a
+                        href={`/Event/${row.Id}`}
+                        aria-label={`Open event ${row.Id}`}
+                        className="inline-flex h-6 w-6 items-center justify-center rounded border border-black/20 text-ods-text transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
+                      >
+                        <ODSArrowRight className="size-4 -rotate-45" aria-hidden />
+                      </a>
+                    </ScaleDataGridCell>
+                  </ScaleDataGridRow>
+                ))}
+              </ScaleDataGridBody>
+            </ScaleDataGridTable>
+          </ScaleDataGridScroll>
 
-                <ODSTableRowCell
-                  className="whitespace-nowrap"
-                  type="slot"
-                  alignment="right"
-                  contentSlot={
-                    <a
-                      href={`/Event/${row.Id}`}
-                      aria-label={`Open event ${row.Id}`}
-                      className="inline-flex h-8 w-11 items-center justify-center rounded-lg border border-black/20 text-ods-text transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
-                    >
-                      <ODSArrowRight className="size-4 -rotate-45" aria-hidden />
-                    </a>
-                  }
-                />
-              </ODSTableRow>
-            ))}
-          </ODSTableBody>
-        </ODSTable>
+          {sorted.length > PAGE_SIZES[0] ? (
+            <div className="flex items-center justify-center gap-2 py-2 text-sm">
+              <button type="button" className="px-2" aria-label="First page" onClick={() => setPage(0)}>{"«"}</button>
+              <button type="button" className="px-2" aria-label="Previous page" onClick={() => setPage(Math.max(currentPage - 1, 0))}>{"‹"}</button>
+              <span className="px-2">
+                {currentPage + 1} / {lastPage + 1}
+              </span>
+              <button type="button" className="px-2" aria-label="Next page" onClick={() => setPage(Math.min(currentPage + 1, lastPage))}>{"›"}</button>
+              <button type="button" className="px-2" aria-label="Last page" onClick={() => setPage(lastPage)}>{"»"}</button>
+            </div>
+          ) : null}
+        </ScaleDataGrid>
       )}
     </section>
   );

@@ -21,3 +21,27 @@
 .scale-divider * {
   box-sizing: content-box;
 }
+
+/* The grid in Scale is authored against content-box and declares no borders;
+   Tailwind's preflight sets both, so they are restored here for the port. */
+.scale-data-grid,
+.scale-data-grid * {
+  box-sizing: content-box;
+}
+
+.scale-data-grid .thead__cell,
+.scale-data-grid .tbody__cell,
+.scale-data-grid .tbody__row {
+  border-style: none;
+}
+
+/* The chip is an inline-flex box; aligning it to the middle of the line box stops
+   the cell from growing an extra 5px of baseline space. */
+.scale-data-grid .tbody__cell .tag,
+.scale-data-grid .tbody__cell .scale-tag {
+  vertical-align: middle;
+}
+
+.scale-data-grid .data-grid__table {
+  width: 100%;
+}

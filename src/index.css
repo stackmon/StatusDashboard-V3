@@ -84,9 +84,9 @@
 }
 
 /*
- * Deliberately outside @layer base: the Scale stylesheet still ships a
- * TeleNeoWeb @font-face and a body rule, and an unlayered rule from the last
- * imported sheet is what beats it. This block goes away with Scale in PR9.
+ * Deliberately outside @layer base: the ODS typography and token sheets are
+ * unlayered, so the page defaults have to be unlayered as well or Tailwind's
+ * preflight would win over them.
  */
 html,
 body {
@@ -131,15 +131,4 @@ body {
 img {
   image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
-}
-
-/*
- * Scale DataGrid measures column auto-widths and sizes the table to the full
- * container width, but the rendered columns + reserved scrollbar space end up
- * ~8-20px wider. This always triggers a phantom horizontal scrollbar even when
- * the columns visually fit. Hide the horizontal overflow (vertical scrolling is
- * unaffected) as the standard workaround.
- */
-scale-data-grid::part(scrollable) {
-  overflow-x: hidden !important;
 }

@@ -13,6 +13,8 @@ interface ISheet {
   trigger?: ReactNode;
   /** Accessible name of the drawer. */
   title: string;
+  /** What the drawer contains; defaults to "<title> panel". */
+  description?: string;
   children: ReactNode;
   className?: string;
 }
@@ -26,7 +28,7 @@ interface ISheet {
  * @since 1.8.0
  * @version 1.0.0
  */
-export function Sheet({ open, onOpenChange, trigger, title, children, className }: ISheet) {
+export function Sheet({ open, onOpenChange, trigger, title, description, children, className }: ISheet) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       {trigger ? <Dialog.Trigger asChild>{trigger}</Dialog.Trigger> : null}
@@ -47,7 +49,9 @@ export function Sheet({ open, onOpenChange, trigger, title, children, className 
           )}
         >
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
-          <Dialog.Description className="sr-only">{title}</Dialog.Description>
+          <Dialog.Description className="sr-only">
+            {description ?? `${title} panel`}
+          </Dialog.Description>
 
           <div className="flex flex-1 flex-col overflow-y-auto">{children}</div>
         </Dialog.Content>

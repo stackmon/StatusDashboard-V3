@@ -28,6 +28,17 @@ const DocsLink: NavLink = {
  * @since 1.8.0
  * @version 1.0.0
  */
+/**
+ * Whether a navigation entry is the current page. External links are never
+ * active, and the comparison only looks at the first path segment so a detail
+ * page keeps its section marked.
+ */
+export function isActiveLink(link: NavLink, path: string | undefined): boolean {
+  if (link.External || !path) return false;
+
+  return link.Href.replace(/^\//, "").split("/")[0] === path;
+}
+
 export function useNavLinks(): NavLink[] {
   const { DB } = useStatus();
   const auth = useAuth();

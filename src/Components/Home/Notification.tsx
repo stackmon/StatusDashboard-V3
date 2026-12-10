@@ -1,19 +1,24 @@
-import { Notice, type NoticeMode } from "~/Components/Ui/Notice";
+import { useEffect, useRef, type ComponentProps } from "react";
+import {
+  ScaleNotification,
+  type ScaleNotificationHandle,
+} from "~/Components/Scale/Notification";
 
-interface INotification {
-  heading: string;
-  variant?: "informational" | "warning" | "success" | "error";
-}
+type Element = ScaleNotificationHandle;
 
 /**
- * The status message at the top of Home, on the shared ODS notice surface.
- *
  * @author Aloento
  * @since 1.6.0
- * @version 0.4.0
+ * @version 0.1.0
  */
-export function Notification({ heading, variant = "informational" }: INotification) {
-  const mode: NoticeMode = variant === "informational" ? "informative" : variant;
+export function Notification({ opened, ...props }: ComponentProps<typeof ScaleNotification>) {
+  const ref = useRef<Element>(null);
 
-  return <Notice mode={mode}>{heading}</Notice>;
+  useEffect(() => {
+    if (!opened) return;
+
+    ref.current?.open?.();
+  }, [opened]);
+
+  return <ScaleNotification {...props} opened={opened} ref={ref} />;
 }

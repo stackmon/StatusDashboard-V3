@@ -172,10 +172,15 @@ export function NewForm() {
           value={dayjs(State.start).format(Dic.Picker)}
           inputProps={{
             type: "datetime-local",
-            required: true,
             onChange: (e) => {
-              // An emptied input fires with ""; new Date("") is Invalid Date.
-              if (e.target.value) Actions.setStart(new Date(e.target.value));
+              // An emptied input is a real user action: hand the undefined to the
+              // hook, which reports it through the support message. Swallowing it
+              // here would leave the field showing an error-free stale value.
+              if (e.target.value) {
+                Actions.setStart(new Date(e.target.value));
+              } else {
+                Actions.clearStart();
+              }
             },
           }}
           supportMessageProps={Validation.start ? { mode: "error", helperText: Validation.start } : undefined}
@@ -188,9 +193,12 @@ export function NewForm() {
             value={State.end ? dayjs(State.end).format(Dic.Picker) : ""}
             inputProps={{
               type: "datetime-local",
-              required: State.type === EventType.Maintenance,
               onChange: (e) => {
-                if (e.target.value) Actions.setEnd(new Date(e.target.value));
+                if (e.target.value) {
+                  Actions.setEnd(new Date(e.target.value));
+                } else {
+                  Actions.clearEnd();
+                }
               },
             }}
             supportMessageProps={Validation.end ? { mode: "error", helperText: Validation.end } : undefined}

@@ -120,6 +120,12 @@ export function useNewForm() {
   /** Captured when the 36-hour warning opens, so the dialog and the check agree. */
   const [confirmThreshold, setConfirmThreshold] = useState<Date>();
 
+  function clearEnd() {
+    setValEnd("End Date is required.");
+    _setEnd(undefined);
+    return false;
+  }
+
   function dismissStartConfirm() {
     setStartNeedsConfirm(false);
     setIsShortConfirmed(false);
@@ -131,7 +137,12 @@ export function useNewForm() {
 
     // Guard here as well: a caller passing an emptied input would otherwise
     // store an Invalid Date that every comparison below silently accepts.
-    if (!value || isNaN(value.getTime())) {
+    if (!value) {
+      setValStart("Start Date is required.");
+      return false;
+    }
+
+    if (isNaN(value.getTime())) {
       setValStart("Start Date is invalid.");
       return false;
     }
@@ -157,6 +168,13 @@ export function useNewForm() {
     }
 
     return !err;
+  }
+
+  function clearStart() {
+    setValStart("Start Date is required.");
+    setIsShortConfirmed(false);
+    setStartNeedsConfirm(false);
+    return false;
   }
 
   const [end, _setEnd] = useState<Date>();
@@ -353,6 +371,8 @@ export function useNewForm() {
       setDescription,
       setStart,
       setEnd,
+      clearStart,
+      clearEnd,
       setServices,
       setContactEmail,
       dismissStartConfirm

@@ -1,75 +1,62 @@
-import {
-  ODSTable,
-  ODSTableBody,
-  ODSTableHead,
-  ODSTableHeadCell,
-  ODSTableHeadRow,
-  ODSTableRow,
-  ODSTableRowCell,
-} from "@telekom-ods/react-ui-kit";
+import { ScaleTable } from "~/Components/Scale";
 import { useMemo } from "react";
 import { Models } from "~/Services/Status.Models";
 
 /**
- * The services and regions an event touches.
+ * A component that displays the affected regions for a given event.
+ *
+ * This component takes an event object and processes its region services
+ * to generate a list of services and their corresponding affected regions.
+ * The list is then rendered in a table format.
+ *
+ * @param {Models.IEvent} props.Event - The event object containing region services.
+ *
+ * @remarks
+ * This component uses the `useMemo` hook to memoize the list of services and regions,
+ * ensuring that the list is only recalculated when the event object changes.
  *
  * @author Aloento
  * @since 1.0.0
- * @version 0.2.0
+ * @version 0.1.0
  */
 export function EventAffected({ Event }: { Event: Models.IEvent }) {
   const list = useMemo(() => {
-    const byService = new Map<string, Set<string>>();
+    const all = Array.from(Event.RegionServices);
+    const l = new Map<string, Set<string>>();
 
-    for (const item of Array.from(Event.RegionServices)) {
+    for (const item of all) {
       const service = item.Service.Name;
       const region = item.Region.Name;
 
-      const regions = byService.get(service);
-
-      if (regions) {
-        regions.add(region);
+      if (!l.has(service)) {
+        l.set(service, new Set([region]));
       } else {
-        byService.set(service, new Set([region]));
+        l.get(service)!.add(region);
       }
     }
 
-    return Array.from(byService.entries());
+    return Array.from(l.entries());
   }, [Event]);
 
-  if (list.length === 0) {
-    return null;
-  }
-
   return (
-    /*
-     * A capped scroll area, so one wide incident cannot push the update log off
-     * the page. The region is focusable and named so a keyboard user can scroll
-     * it without a pointer.
-     */
-    <div
-      role="region"
-      aria-label="Affected services and regions"
-      tabIndex={0}
-      className="max-h-80 overflow-auto rounded-ods-sm border border-ods-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
-    >
-    <ODSTable>
-      <ODSTableHead>
-        <ODSTableHeadRow>
-          <ODSTableHeadCell label="Service Name" />
-          <ODSTableHeadCell label="Affected Regions" />
-        </ODSTableHeadRow>
-      </ODSTableHead>
+    <ScaleTable>
+      <table>
+        <thead>
+          <tr>
+            <th>Service Name</th>
+            <th>Affected Regions</th>
+          </tr>
+        </thead>
 
-      <ODSTableBody>
-        {list.map(([service, regions]) => (
-          <ODSTableRow key={service}>
-            <ODSTableRowCell type="label" label={service} />
-            <ODSTableRowCell type="label" label={Array.from(regions).join(", ")} />
-          </ODSTableRow>
-        ))}
-      </ODSTableBody>
-    </ODSTable>
-    </div>
+        <tbody>
+          {list.map(([service, regions], i) => (
+            <tr key={i}>
+              <td>{service}</td>
+              <td>{Array.from(regions).join(", ")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </ScaleTable>
   );
 }

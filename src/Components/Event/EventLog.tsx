@@ -1,12 +1,4 @@
-import {
-  ODSTable,
-  ODSTableBody,
-  ODSTableHead,
-  ODSTableHeadCell,
-  ODSTableHeadRow,
-  ODSTableRow,
-  ODSTableRowCell,
-} from "@telekom-ods/react-ui-kit";
+import { ScaleTable } from "~/Components/Scale";
 import dayjs from "dayjs";
 import { chain } from "lodash";
 import ReactMarkdown from "react-markdown";
@@ -16,11 +8,19 @@ import { Dic } from "~/Helpers/Entities";
 import { Models } from "~/Services/Status.Models";
 
 /**
- * The update history of one event.
+ * The `EventLog` component is responsible for rendering the event log details.
+ * It displays a table with updates and information related to the event histories.
+ *
+ * @param {Object} props - The properties object.
+ * @param {Models.IEvent} props.Event - The event object containing histories.
+ *
+ * @remarks
+ * The event histories are ordered by the creation date in descending order.
+ * The date format used is "YYYY-MM-DD HH:mm [UTC]".
  *
  * @author Aloento
  * @since 1.0.0
- * @version 0.3.0
+ * @version 0.2.0
  */
 export function EventLog({ Event }: { Event: Models.IEvent }) {
   const list = chain(Array.from(Event.Histories))
@@ -28,48 +28,37 @@ export function EventLog({ Event }: { Event: Models.IEvent }) {
     .value();
 
   return (
-    <section className="overflow-hidden rounded-lg bg-white shadow-md">
-      <header className="px-6 py-4">
-        <h2 className="text-base font-bold text-ods-text">Updates</h2>
-      </header>
+    <ScaleTable className="rounded-md bg-white p-6 shadow-md">
+      <table>
+        <thead>
+          <tr>
+            <th>Updates</th>
+            <th>Information</th>
+          </tr>
+        </thead>
 
-      {list.length === 0 ? (
-        <p className="px-5 pb-5 text-sm text-ods-text-recessive">No updates yet.</p>
-      ) : (
-        <ODSTable>
-          <ODSTableHead>
-            <ODSTableHeadRow>
-              <ODSTableHeadCell className="whitespace-nowrap" label="Status & Time" />
-              <ODSTableHeadCell label="Information" />
-            </ODSTableHeadRow>
-          </ODSTableHead>
+        <tbody>
+          {list.map((history, i) => (
+            <tr key={i}>
+              <td className="relative">
+                <div className="flex flex-col min-h-full">
+                  <label className="font-medium">
+                    {history.Status}
+                  </label>
 
-          <ODSTableBody>
-            {list.map((history, i) => (
-              <ODSTableRow key={i}>
-                <ODSTableRowCell
-                  className="align-top whitespace-nowrap"
-                  type="slot"
-                  contentSlot={
-                    <div className="flex flex-col gap-1">
-                      <span className="font-medium text-ods-text">{history.Status}</span>
-                      <span className="text-sm text-ods-text-recessive">
-                        {dayjs(history.Created).tz(Dic.TZ).format(Dic.TimeTZ)}
-                      </span>
-                    </div>
-                  }
-                />
+                  <label>
+                    {dayjs(history.Created).tz(Dic.TZ).format(Dic.TimeTZ)}
+                  </label>
+                </div>
+              </td>
 
-                <ODSTableRowCell
-                  type="slot"
-                  className="prose prose-sm max-w-none text-ods-text"
-                  contentSlot={<ReactMarkdown remarkPlugins={[remarkGfm, remarkIns]}>{history.Message}</ReactMarkdown>}
-                />
-              </ODSTableRow>
-            ))}
-          </ODSTableBody>
-        </ODSTable>
-      )}
-    </section>
+              <td className="prose text-pretty w-full">
+                <ReactMarkdown remarkPlugins={[remarkGfm, remarkIns]}>{history.Message}</ReactMarkdown>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </ScaleTable >
   );
 }

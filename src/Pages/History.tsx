@@ -113,6 +113,8 @@ export function History() {
         <title>History - {Dic.App} {Dic.Prod}</title>
       </Helmet>
 
+      <h1 className="sr-only">Event history</h1>
+
       <EventFilters
         filters={filters}
         validation={validation}

@@ -6,6 +6,13 @@ interface ITone {
   ink: string;
 }
 
+/*
+ * The ink is the ODS body text colour rather than the strong functional tone:
+ * measured against the tinted surfaces, the strong tones land around 4:1 and
+ * axe flags them, while black clears every one of them several times over.
+ */
+const Ink = "var(--colours-basic-text)";
+
 const Neutral: ITone = {
   surface: "var(--colours-shades-neutral-shades-200)",
   ink: "var(--colours-basic-text)",
@@ -21,19 +28,19 @@ const Neutral: ITone = {
 const Tones: Record<string, ITone> = {
   [EventType.Minor]: {
     surface: "var(--colours-functional-warning-subtle)",
-    ink: "var(--colours-functional-warning-standard)",
+    ink: Ink,
   },
   [EventType.Major]: {
     surface: "color-mix(in srgb, var(--colours-functional-notification-notification) 14%, var(--colours-basic-background))",
-    ink: "var(--colours-functional-notification-notification)",
+    ink: Ink,
   },
   [EventType.Outage]: {
     surface: "color-mix(in srgb, var(--colours-functional-destructive-standard) 14%, var(--colours-basic-background))",
-    ink: "var(--colours-functional-destructive-standard)",
+    ink: Ink,
   },
   [EventType.Maintenance]: {
     surface: "var(--colours-functional-informational-subtle)",
-    ink: "var(--colours-functional-informational-standard)",
+    ink: Ink,
   },
   [EventType.Information]: Neutral,
 };

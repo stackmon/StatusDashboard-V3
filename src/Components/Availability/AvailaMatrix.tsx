@@ -42,7 +42,7 @@ export function AvailaMatrix() {
           className="max-h-[70dvh] overflow-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
         >
           <ODSTable>
-            <ODSTableHead>
+            <ODSTableHead className="sticky top-0 z-10 bg-ods-surface">
               <ODSTableHeadRow>
                 <ODSTableHeadCell label="Category" rowSpan={2} />
                 <ODSTableHeadCell label="Service" rowSpan={2} />
@@ -67,17 +67,17 @@ export function AvailaMatrix() {
 
       <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ods-text-recessive">
         <li className="flex items-center gap-2">
-          <span aria-hidden className="size-3 rounded-sm" style={{ background: "var(--colours-functional-success-subtle)" }} />
-          at least 99.95%
+          <span aria-hidden className="size-3 rounded-sm bg-ods-success-subtle" />
+          99.95% and above
         </li>
 
         <li className="flex items-center gap-2">
-          <span aria-hidden className="size-3 rounded-sm" style={{ background: "var(--colours-functional-warning-subtle)" }} />
-          at least 99%
+          <span aria-hidden className="size-3 rounded-sm bg-ods-warning-subtle" />
+          99% up to 99.95%
         </li>
 
         <li className="flex items-center gap-2">
-          <span aria-hidden className="size-3 rounded-sm" style={{ background: "var(--colours-functional-destructive-subtle)" }} />
+          <span aria-hidden className="size-3 rounded-sm bg-ods-error-subtle" />
           below 99%
         </li>
       </ul>

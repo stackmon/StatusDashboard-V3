@@ -9,9 +9,9 @@ import { Models } from "~/Services/Status.Models";
  * never sees — the cells had no colour at all in a production build.
  */
 function tone(value: number): string {
-  if (value >= 99.95) return "var(--colours-functional-success-subtle)";
-  if (value >= 99) return "var(--colours-functional-warning-subtle)";
-  return "var(--colours-functional-destructive-subtle)";
+  if (value >= 99.95) return "bg-ods-success-subtle!";
+  if (value >= 99) return "bg-ods-warning-subtle!";
+  return "bg-ods-error-subtle!";
 }
 
 function AvailabilityCells({ Percentages }: { Percentages: number[] }) {
@@ -22,7 +22,7 @@ function AvailabilityCells({ Percentages }: { Percentages: number[] }) {
           key={i}
           type="label"
           label={percentage.toFixed(2)}
-          style={{ backgroundColor: tone(percentage), textAlign: "center" }}
+          className={`text-center ${tone(percentage)}`}
         />
       ))}
     </>

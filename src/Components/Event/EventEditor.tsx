@@ -1,17 +1,10 @@
-import { ODSEdit } from "@telekom-ods/react-icons";
-import {
-  ODSButton,
-  ODSDropdownSelect,
-  ODSSupportMessage,
-  ODSTextField,
-} from "@telekom-ods/react-ui-kit";
+import { ScaleButton, ScaleDropdownSelect, ScaleDropdownSelectItem, ScaleHelperText, ScaleIconActionEdit, ScaleModal, ScaleTextField } from "~/Components/Scale";
 import { useBoolean } from "ahooks";
 import dayjs from "dayjs";
 import ReactMarkdown from 'react-markdown';
 import MdEditor from 'react-markdown-editor-lite';
 import remarkGfm from 'remark-gfm';
 import remarkIns from 'remark-ins';
-import { Dialog } from "~/Components/Ui/Dialog";
 import { Dic, MDDecsPlugins, MDUpdatePlugins } from "~/Helpers/Entities";
 import { Models } from "~/Services/Status.Models";
 import { useRoles } from "../Auth/With";
@@ -19,174 +12,187 @@ import { EventStatus, EventType, GetStatusList, IsIncident, IsOpenStatus } from 
 import { useEditForm } from "./useEditForm";
 
 /**
- * The edit dialog: type, status, the three timestamps, the contact address and
- * the two markdown editors.
+ * The `EventEditor` component is a versatile and dynamic component designed to handle the editing of events.
+ * It provides a user interface for modifying event details, including title, type, status, and update message.
+ *
+ * This component leverages various hooks and state management techniques to ensure a seamless and responsive user experience.
+ *
+ * @param {Models.IEvent} props.Event - The event object to be edited.
+ *
+ * @remarks
+ * The `EventEditor` component is highly customizable and can be adapted to various use cases.
+ * It includes form validation and handles user input efficiently.
  *
  * @author Aloento
  * @since 1.0.0
- * @version 0.5.0
+ * @version 0.4.1
  */
 export function EventEditor({ Event }: { Event: Models.IEvent }) {
   const { State, Actions, Validation, OnSubmit, Loading } = useEditForm(Event);
   const [open, { setTrue, setFalse }] = useBoolean();
   const roles = useRoles();
 
-  const types = Object.values(EventType).slice(2, 5);
-  const statuses = GetStatusList(State.type, Event.Status, roles);
+  return <>
+    <ScaleButton onClick={setTrue} size="small">
+      <ScaleIconActionEdit />
+      &nbsp;Edit
+    </ScaleButton>
 
-  return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => next ? setTrue() : setFalse()}
-      blockClose={Loading}
-      title="Edit Event"
-      trigger={
-        <ODSButton size="small" variant="ghost" label="Edit" buttonIcon={<ODSEdit />} leftIcon />
-      }
-      actions={
-        <>
-          <ODSButton variant="secondary" label="Cancel" onClick={setFalse} />
-          <ODSButton variant="primary" label="Submit" type="submit" form="event-editor" disabled={Loading} />
-        </>
-      }
+    <ScaleModal
+      heading="Edit Event"
+      opened={open}
+      omitCloseButton
+      size="large"
+      className="absolute"
+      onScaleBeforeClose={(e) => e.preventDefault()}
     >
       <form
-        id="event-editor"
-        className="grid gap-6 md:grid-cols-2"
+        className="flex flex-col gap-y-6 md:flex-row md:gap-x-6"
         autoComplete="off"
         onSubmit={(e) => {
           e.preventDefault();
-          OnSubmit()
-            .then(() => setFalse())
-            .catch(() => { /* field errors are already shown in the form */ });
-        }}
-      >
-        <div className="flex flex-col gap-5">
-          <ODSDropdownSelect
+          OnSubmit().then(() => setFalse());
+        }}>
+
+        <div className="flex flex-col gap-y-6 md:w-1/2">
+          <ScaleDropdownSelect
             label="Type"
             value={State.type}
             disabled={!IsIncident(Event.Type)}
-            items={types.map(type => ({ label: type, value: type }))}
-            onValueChange={(item) => Actions.setType(String(item.value) as EventType)}
-          />
-          {Validation.type && <ODSSupportMessage mode="error" helperText={Validation.type} />}
+            onScaleChange={(e) => Actions.setType(e.target.value as EventType)}
+            invalid={!!Validation.type}
+            helperText={Validation.type}
+          >
+            {Object.values(EventType).slice(2, 5).map((type, i) =>
+              <ScaleDropdownSelectItem value={type} key={i}>
+                {type}
+              </ScaleDropdownSelectItem>)}
+          </ScaleDropdownSelect>
 
-          <ODSTextField
-            labelText="Title"
-            placeholderText="Please give the title of event"
-            showAsterisk
+          <ScaleTextField
+            placeholder="Please give the title of event"
+            required
+            label="Title"
             value={State.title}
-            inputProps={{
-              required: true,
-              onChange: (e) => Actions.setTitle(e.target.value),
-            }}
-            supportMessageProps={Validation.title ? { mode: "error", helperText: Validation.title } : undefined}
+            onScaleInput={(e) => Actions.setTitle(e.target.value as string)}
+            invalid={!!Validation.title}
+            helperText={Validation.title}
           />
 
-          <ODSDropdownSelect
+          <ScaleDropdownSelect
             label="Status"
             value={State.status}
-            items={statuses.map(status => ({ label: status, value: status }))}
-            onValueChange={(item) => Actions.setStatus(String(item.value) as EventStatus)}
-          />
-          {Validation.status && <ODSSupportMessage mode="error" helperText={Validation.status} />}
+            onScaleChange={(e) => Actions.setStatus(e.target.value as EventStatus)}
+            invalid={!!Validation.status}
+            helperText={Validation.status}
+          >
+            {GetStatusList(State.type, Event.Status, roles)
+              .map((status, i) =>
+                <ScaleDropdownSelectItem value={status} key={i}>
+                  {status}
+                </ScaleDropdownSelectItem>)}
+          </ScaleDropdownSelect>
 
-          <ODSTextField
-            labelText="Start CET"
+          <ScaleTextField
+            type="datetime-local"
+            label="Start CET"
             disabled={IsIncident(State.type) && IsOpenStatus(Event.Status)}
             value={dayjs(State.start).format(Dic.Picker)}
-            inputProps={{
-              type: "datetime-local",
-              onChange: (e) => {
-                // An emptied input fires with "", and new Date("") is Invalid
-                // Date, which the controlled value would render verbatim.
-                if (e.target.value) Actions.setStart(new Date(e.target.value));
-              },
-            }}
-            supportMessageProps={Validation.start ? { mode: "error", helperText: Validation.start } : undefined}
+            onScaleInput={(e) => Actions.setStart(new Date(e.target.value as string))}
+            invalid={!!Validation.start}
+            helperText={Validation.start}
           />
 
-          <ODSTextField
-            labelText="(Plan) End CET"
+          <ScaleTextField
+            type="datetime-local"
+            label="(Plan) End CET"
             disabled={!(!IsIncident(State.type) || (State.status && !IsOpenStatus(State.status)))}
-            value={State.end ? dayjs(State.end).format(Dic.Picker) : ""}
-            inputProps={{
-              type: "datetime-local",
-              onChange: (e) => {
-                if (e.target.value) Actions.setEnd(new Date(e.target.value));
-              },
-            }}
-            supportMessageProps={Validation.end ? { mode: "error", helperText: Validation.end } : undefined}
+            value={State.end ? dayjs(State.end).format(Dic.Picker) : null}
+            onScaleInput={(e) => Actions.setEnd(new Date(e.target.value as string))}
+            invalid={!!Validation.end}
+            helperText={Validation.end}
           />
 
-          <ODSTextField
-            labelText="Updated At"
+          <ScaleTextField
+            type="datetime-local"
+            label="Updated At"
             value={dayjs(State.updateAt).format(Dic.Picker)}
-            inputProps={{
-              type: "datetime-local",
-              onChange: (e) => {
-                if (e.target.value) Actions.setUpdateAt(new Date(e.target.value));
-              },
-            }}
-            supportMessageProps={Validation.updateAt ? { mode: "error", helperText: Validation.updateAt } : undefined}
+            onScaleInput={(e) => Actions.setUpdateAt(new Date(e.target.value as string))}
+            invalid={!!Validation.updateAt}
+            helperText={Validation.updateAt}
           />
 
           {State.type === EventType.Maintenance && (
-            <ODSTextField
-              labelText="Contact Email"
-              placeholderText="e.g. DL-TSI_OTC_Storage_Squad@t-systems.com"
+            <ScaleTextField
+              placeholder="e.g. DL-TSI_OTC_Storage_Squad@t-systems.com"
+              label="Contact Email"
+              type="email"
               value={State.contactEmail || ""}
-              inputProps={{
-                type: "email",
-                onChange: (e) => Actions.setContactEmail(e.target.value),
-              }}
-              supportMessageProps={Validation.contactEmail ? { mode: "error", helperText: Validation.contactEmail } : undefined}
+              onScaleInput={(e) => Actions.setContactEmail(e.target.value as string)}
+              invalid={!!Validation.contactEmail}
+              helperText={Validation.contactEmail}
             />
           )}
         </div>
 
-        <div className="flex flex-col gap-5">
-          <div className="flex min-h-56 flex-col gap-2">
-            <label htmlFor="event-description" className="text-sm font-medium text-ods-text">Description</label>
-
+        <div className="flex flex-col gap-y-6 md:w-1/2">
+          <div className="flex flex-1 flex-col gap-y-2 min-h-56 resize-y overflow-auto">
+            <label className="text-sm font-medium text-gray-700">Description</label>
             <MdEditor
-              id="event-description"
-              className="min-h-0 flex-1"
+              className="flex-1 min-h-0"
               placeholder="Optional description for the event"
               renderHTML={(text) => <ReactMarkdown remarkPlugins={[remarkGfm, remarkIns]}>{text}</ReactMarkdown>}
               value={State.description}
               onChange={({ text }) => Actions.setDescription(text)}
               plugins={MDDecsPlugins}
               style={{ minHeight: 0, flex: 1 }}
-              config={{ view: { menu: true, md: true, html: false } }}
+              config={{
+                view: {
+                  menu: true,
+                  md: true,
+                  html: false
+                }
+              }}
             />
-
             {Validation.description && (
-              <ODSSupportMessage mode="error" helperText={Validation.description} />
+              <ScaleHelperText variant="danger" helperText={Validation.description} />
             )}
           </div>
 
-          <div className="flex min-h-56 flex-col gap-2">
-            <label htmlFor="event-update" className="text-sm font-medium text-ods-text">Update Message</label>
-
+          <div className="flex flex-1 flex-col gap-y-2 min-h-56 resize-y overflow-auto">
+            <label className="text-sm font-medium text-gray-700">Update Message</label>
             <MdEditor
-              id="event-update"
-              className="min-h-0 flex-1"
+              className="flex-1 min-h-0"
               placeholder="Message detailing the updates"
               renderHTML={(text) => <ReactMarkdown remarkPlugins={[remarkGfm, remarkIns]}>{text}</ReactMarkdown>}
               value={State.update}
               onChange={({ text }) => Actions.setUpdate(text)}
               plugins={MDUpdatePlugins}
               style={{ minHeight: 0, flex: 1 }}
-              config={{ view: { menu: true, md: true, html: false } }}
+              config={{
+                view: {
+                  menu: true,
+                  md: true,
+                  html: false
+                }
+              }}
             />
-
             {Validation.update && (
-              <ODSSupportMessage mode="error" helperText={Validation.update} />
+              <ScaleHelperText variant="danger" helperText={Validation.update} />
             )}
+          </div>
+
+          <div className="flex gap-x-3 justify-end">
+            <ScaleButton onClick={setFalse} variant="secondary" type="button">
+              Cancel
+            </ScaleButton>
+
+            <ScaleButton type="submit" disabled={Loading}>
+              Submit
+            </ScaleButton>
           </div>
         </div>
       </form>
-    </Dialog>
-  );
+    </ScaleModal >
+  </>;
 }

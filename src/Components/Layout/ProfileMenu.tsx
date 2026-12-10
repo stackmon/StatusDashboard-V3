@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "~/Components/Ui/DropdownMenu";
 import { clearDatabase } from "~/Services/DB";
+import { useDisplayName } from "../Auth/useDisplayName";
 
 /**
  * The account menu in the header. Radix DropdownMenu provides the menu button
@@ -21,7 +22,7 @@ import { clearDatabase } from "~/Services/DB";
  */
 export function ProfileMenu() {
   const auth = useAuth();
-  const name = auth.user?.profile.name || auth.user?.profile.preferred_username;
+  const name = useDisplayName();
 
   return (
     <DropdownMenu>

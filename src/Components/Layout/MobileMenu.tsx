@@ -5,8 +5,9 @@ import { cn } from "~/Components/Ui/cn";
 import { IconButton } from "~/Components/Ui/IconButton";
 import { Sheet } from "~/Components/Ui/Sheet";
 import { clearDatabase } from "~/Services/DB";
+import { useDisplayName } from "../Auth/useDisplayName";
 import { useRouter } from "../Router";
-import type { NavLink } from "./useNavLinks";
+import { isActiveLink, type NavLink } from "./useNavLinks";
 
 interface IMobileMenu {
   links: NavLink[];
@@ -26,7 +27,7 @@ export function MobileMenu({ links }: IMobileMenu) {
   const auth = useAuth();
   const { Paths } = useRouter();
   const path = Paths.at(0);
-  const name = auth.user?.profile.name || auth.user?.profile.preferred_username;
+  const name = useDisplayName();
 
   return (
     <Sheet
@@ -48,8 +49,7 @@ export function MobileMenu({ links }: IMobileMenu) {
 
       <nav aria-label="Main navigation" className="flex flex-col gap-1 px-3">
         {links.map(link => {
-          const segment = link.Href.replace(/^\//, "").split("/")[0];
-          const active = !link.External && path === segment;
+          const active = isActiveLink(link, path);
 
           return (
             <a

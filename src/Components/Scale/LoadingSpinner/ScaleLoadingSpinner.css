@@ -9,19 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * Why this file still exists (Tailwind is the default for this port):
- *
- * - The host declares the size/spacing/colour custom properties that the two
- *   nested SVG circles read; Tailwind cannot scope variables to a host.
- * - @keyframes rotate/dash and the SVG stroke-dasharray animation cannot be
- *   expressed as utilities.
- * - forced-colors overrides and the ::slotted-style descendant selectors are
- *   state/system rules; keeping them here is clearer than arbitrary variants.
- * - :where() zeroes host specificity so a caller's className can override the
- *   host display, matching document styles over :host in the web component.
- */
-
 :where(.scale-loading-spinner) {
   display: inline-flex;
   --size-outer-small: 24px;
@@ -156,9 +143,6 @@
   stroke: var(--color-circle-primary-inner);
 }
 
-/* Literal white is intentional: the white variant must stay white on dark
-   surfaces and in forced-colors mode; the --telekom-color-ui-base token flips
-   with the colour scheme and would lose that contrast. */
 .spinner.spinner--variant-white .spinner__container .spinner__circle .path {
   stroke: white;
 }

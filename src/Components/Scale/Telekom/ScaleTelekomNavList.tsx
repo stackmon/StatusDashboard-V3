@@ -23,10 +23,6 @@ export interface ScaleTelekomNavListProps
   /** Which region of the header the list belongs to. Defaults to `main-nav`. */
   variant?: ScaleTelekomNavVariant;
   alignment?: ScaleTelekomNavAlignment;
-  /**
-   * Forwarded to the list element. Upstream defaults it to `menu`, which also
-   * turns the items into `menuitem`s; pass `null` to render a plain grouping.
-   */
   role?: string | null;
   children?: ReactNode;
 }

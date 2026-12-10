@@ -9,13 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * Reason for CSS instead of utilities: the copyright and legal link areas are
- * sized by a five-breakpoint matrix of custom properties that the footer
- * component also reads (--_nav-items-spacing, --_font-color, --_display-logo).
- * Declaring them once, next to the breakpoints that change them, keeps the
- * cross-component contract readable; the geometry itself is utilities.
- */
 .scale-telekom-footer-content {
   --_max-width-container: none;
   --_spacing-x-container: var(--telekom-spacing-composition-space-06);
@@ -67,12 +60,6 @@
   }
 }
 
-/*
- * The base region is full width and carries the page gutter. The shared layer
- * resets every element to content-box, so a full-width box with 24px side
- * padding measured 48px wider than the footer and bled past the page edges;
- * the box model has to be border-box for this one region.
- */
 .scale-telekom-footer-content [data-part="base"] {
   box-sizing: border-box;
 }

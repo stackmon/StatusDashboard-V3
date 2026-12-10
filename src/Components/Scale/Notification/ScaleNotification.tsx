@@ -185,10 +185,6 @@ export const ScaleNotification = forwardRef<
     [requestClose]
   );
 
-  // The timer must not depend on the identity of the close handler: a parent
-  // that re-renders on every live update would otherwise re-arm it forever and
-  // the notification would never dismiss itself. The ref keeps the latest
-  // handler while the effect only reacts to open state and delay.
   const closeRef = useRef(requestClose);
   useEffect(() => {
     closeRef.current = requestClose;

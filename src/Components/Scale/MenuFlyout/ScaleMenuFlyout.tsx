@@ -32,10 +32,6 @@ export interface ScaleMenuFlyoutProps
   > {
   /** The trigger content. Rendered inside a button owned by the component. */
   trigger?: ReactNode;
-  /**
-   * Render the supplied trigger element itself, instead of the built-in
-   * button. The element must forward refs.
-   */
   triggerAsChild?: boolean;
   /** Extra classes for the trigger button. */
   triggerClassName?: string;

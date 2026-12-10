@@ -26,10 +26,6 @@ import type {
   InternalField,
 } from "./types";
 
-/* ------------------------------------------------------------------------- *
- * Shared helpers
- * ------------------------------------------------------------------------- */
-
 /** Cell paragraphs use the upstream typography utilities (see DataGrid.css). */
 const BODY_TEXT = "scl-body";
 
@@ -37,12 +33,6 @@ function asString(value: unknown): string {
   return value === null || value === undefined ? "" : String(value);
 }
 
-/**
- * Parses a date string with the tokens date-fns would have handled upstream.
- * date-fns is not a dependency of this workspace, so the handful of tokens the
- * grid actually used are expanded by hand; anything else falls back to the
- * native parser and, failing that, to text comparison.
- */
 export function parseDateValue(value: unknown, format?: string): number {
   if (value instanceof Date) {
     return value.getTime();
@@ -183,10 +173,6 @@ type HtmlNode = HTMLElement & { isExpanded?: boolean };
 function asHtmlNode(content: unknown): HtmlNode | null {
   return content instanceof HTMLElement ? (content as HtmlNode) : null;
 }
-
-/* ------------------------------------------------------------------------- *
- * Cell types
- * ------------------------------------------------------------------------- */
 
 const TextCell: CellDefinition = {
   defaults: { sortBy: "text" },

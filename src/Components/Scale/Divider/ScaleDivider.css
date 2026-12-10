@@ -9,21 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * Why this file still exists (Tailwind is the default for this port):
- *
- * - The host must expose the same custom properties (--width, --height,
- *   --spacing, --color, ...) that the source :host block declares; Tailwind
- *   cannot scope variables to a component host.
- * - The inner .divider carries padding and the vertical height:inherit chain.
- *   The default hr needs border/margin resets, and the vertical rule needs a
- *   1px border with a token colour; both are exact-pixel rules that would
- *   otherwise be repeated as arbitrary-value utilities in the component.
- * - :where() keeps host specificity at zero so a Tailwind className such as
- *   h-auto (used by the dashboard's StatusCard) still wins, as document
- *   styles do over :host in the web component.
- */
-
 :where(.scale-divider) {
   --width: 100%;
   --height: 100%;

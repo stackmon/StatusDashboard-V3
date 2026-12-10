@@ -9,13 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * Reason for CSS instead of utilities: the link and list styling targets
- * markup authored by the consumer (`<ul slot="navigation">`, `<a>`, `<span>`),
- * which carries no classes of ours. These rules scope the styling to the slots
- * the footer content actually renders, so the logo link — which the reference
- * kept out of reach inside a shadow root — stays untouched.
- */
 .scale-telekom-footer {
   --font-size: var(--telekom-typography-font-size-caption);
   --font-color: var(--telekom-color-text-and-icon-white-standard);
@@ -67,13 +60,6 @@
   --_nav-items-bottom-margin: 0;
 }
 
-/*
- * Upstream quirk, reproduced on purpose: the base rule for the minimal
- * footer outranked the large-breakpoint `font` shorthand, so the shipped
- * minimal footer keeps caption size and 140% leading while the shorthand
- * still leaks its 500 weight. Restating both declarations here keeps that
- * computed style (14px/500/19.6px at 1440px) without a magic shorthand.
- */
 .scale-telekom-footer[data-type="minimal"]
   :is([data-part="notice"], [data-part="navigation"], [data-part="extended-navigation"])
   :is(a, span) {

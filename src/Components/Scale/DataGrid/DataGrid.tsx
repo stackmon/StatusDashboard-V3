@@ -52,10 +52,6 @@ import type {
 } from "./types";
 import "./DataGrid.css";
 
-/* ------------------------------------------------------------------------- *
- * Working state
- * ------------------------------------------------------------------------- */
-
 interface GridState {
   /** Working copy of the fields; width, visibility and sort state live here. */
   fields: InternalField[];
@@ -129,10 +125,6 @@ function resolveField(field: DataGridField): InternalField {
   };
 }
 
-/**
- * Rebuilds the working field list; this is the moment Stencil's @Watch on
- * `fields` ran upstream.
- */
 function rebuildFields(state: GridState, source: DataGridField[] | undefined) {
   const fields = (source ?? []).map(resolveField);
   state.fields = fields;
@@ -173,10 +165,6 @@ function revalidate(state: GridState) {
     state.invalid = true;
   }
 }
-
-/* ------------------------------------------------------------------------- *
- * Component
- * ------------------------------------------------------------------------- */
 
 export const ScaleDataGrid = forwardRef<ScaleDataGridHandle, ScaleDataGridProps>(
   function ScaleDataGrid(props, ref) {
@@ -246,9 +234,6 @@ export const ScaleDataGrid = forwardRef<ScaleDataGridHandle, ScaleDataGridProps>
 
     const { fields, rows } = state;
 
-    /* ---------------------------------------------------------------- *
-     * Pagination
-     * ---------------------------------------------------------------- */
     const finitePageSize = Number.isFinite(pageSize) && pageSize > 0;
     const safePageSize = finitePageSize ? (pageSize as number) : rows.length || 1;
     const lastStart = finitePageSize
@@ -267,9 +252,6 @@ export const ScaleDataGrid = forwardRef<ScaleDataGridHandle, ScaleDataGridProps>
     const selectedRows = rows.filter((row) => state.selected.has(row));
     const hasData = rows.length > 0 && fields.length > 0 && !state.invalid;
 
-    /* ---------------------------------------------------------------- *
-     * Selection
-     * ---------------------------------------------------------------- */
     const emitSelection = () => {
       if (!onSelectionChange) {
         return;
@@ -299,9 +281,6 @@ export const ScaleDataGrid = forwardRef<ScaleDataGridHandle, ScaleDataGridProps>
       emitSelection();
     };
 
-    /* ---------------------------------------------------------------- *
-     * Sorting
-     * ---------------------------------------------------------------- */
     const compareText = (
       direction: DataGridSortDirection,
       left: string,
@@ -427,9 +406,6 @@ export const ScaleDataGrid = forwardRef<ScaleDataGridHandle, ScaleDataGridProps>
       }
     };
 
-    /* ---------------------------------------------------------------- *
-     * Column widths
-     * ---------------------------------------------------------------- */
     const optionsRef = useRef({ numbered, selectable });
     optionsRef.current = { numbered, selectable };
 
@@ -573,9 +549,6 @@ export const ScaleDataGrid = forwardRef<ScaleDataGridHandle, ScaleDataGridProps>
       }
     }, [bump]);
 
-    /* ---------------------------------------------------------------- *
-     * Divider dragging
-     * ---------------------------------------------------------------- */
     const dragRef = useRef<{
       el: HTMLElement;
       downX: number;
@@ -668,9 +641,6 @@ export const ScaleDataGrid = forwardRef<ScaleDataGridHandle, ScaleDataGridProps>
       [onDividerMove, onDividerUp]
     );
 
-    /* ---------------------------------------------------------------- *
-     * Measurements
-     * ---------------------------------------------------------------- */
     useLayoutEffect(() => {
       const current = stateRef.current;
       if (current.phase === "measure") {
@@ -699,9 +669,6 @@ export const ScaleDataGrid = forwardRef<ScaleDataGridHandle, ScaleDataGridProps>
       return () => observer.disconnect();
     }, [applyStretch]);
 
-    /* ---------------------------------------------------------------- *
-     * Imperative handle
-     * ---------------------------------------------------------------- */
     const refresh = useCallback(() => {
       const current = stateRef.current;
       current.phase = current.fields.some(
@@ -752,9 +719,6 @@ export const ScaleDataGrid = forwardRef<ScaleDataGridHandle, ScaleDataGridProps>
       [refresh, resetSort]
     );
 
-    /* ---------------------------------------------------------------- *
-     * Render helpers
-     * ---------------------------------------------------------------- */
     const isMobile = state.isMobile;
 
     const widthStyle = (field: InternalField) =>

@@ -46,18 +46,7 @@ export const MDDecsPlugins = [
   'table',
 ];
 
-/**
- * A tiny BehaviorSubject stand-in.
- *
- * The blueprint's home page used rxjs only to share the selected region
- * between the selector, the event grid and the status cards. Pulling rxjs in
- * for that one primitive would add a large dependency to a page-level concern,
- * so the port keeps the three methods it actually uses.
- *
- * @author Aloento
- * @since 1.0.0
- * @version 2.0.0
- */
+/** Minimal shared subject used by the home page. */
 export class BehaviorSubject<T> {
   private current: T;
   private readonly listeners = new Set<(value: T) => void>();
@@ -87,13 +76,7 @@ export class BehaviorSubject<T> {
   }
 }
 
-/**
- * Named, lazily-created subjects shared by unrelated parts of a page.
- *
- * @author Aloento
- * @since 1.0.0
- * @version 2.0.0
- */
+/** Named subjects shared by unrelated parts of a page. */
 export class Station {
   private static readonly subjects = new Map<string, BehaviorSubject<unknown>>();
 
@@ -104,11 +87,7 @@ export class Station {
     }
 
     if (!factor) {
-      /*
-       * The blueprint suspends until another component registers the topic.
-       * This is what lets Availability render its RegionSelector before the
-       * AvailaContext below it has created the shared subject.
-       */
+      // Suspend until another component registers the topic.
       throw new Promise<void>((res) => {
         const i = setInterval(() => {
           if (this.subjects.has(topic)) {

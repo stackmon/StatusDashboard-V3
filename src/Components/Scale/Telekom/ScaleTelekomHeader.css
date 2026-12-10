@@ -9,19 +9,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * The header adapts on four axes at once: viewport breakpoint, type (slim /
- * subtle), scroll state and whether an app name exists. Upstream expressed that
- * as a matrix of custom properties; keeping the matrix in one place is cheaper
- * to audit than repeating two dozen arbitrary utilities per element, and it is
- * the only way to keep `--scl-telekom-header-height` in sync with `--_height`.
- * Everything else in this component is Tailwind.
- */
 .scale-telekom-header {
-  /*
-   * The one value the web component hard-coded: no token carries this shadow.
-   * Kept verbatim so the computed style matches the reference pixel for pixel.
-   */
   --_shadow: 0px 2px 9px hsla(0, 0%, 0%, 0.15);
   --_background: var(--telekom-color-background-surface);
   --_background-logo: var(--telekom-color-primary-standard);
@@ -71,7 +59,6 @@
     --_height-top-bar: 30px;
     --_height-bottom-bar: 54px;
 
-
     --_grid-template-columns-container: repeat(16, minmax(0, 1fr));
     --_grid-column-body: 3 / span 14;
     --_spacing-left-body: 0px;
@@ -103,7 +90,6 @@
     --_height-logo-svg: 40px;
     --_height-top-bar: 0px;
     --_height-bottom-bar: 72px;
-
 
     --_spacing-left-body: var(--telekom-spacing-composition-space-06);
 
@@ -177,7 +163,6 @@
     --_height-top-bar: 0px;
     --_height-bottom-bar: 96px;
 
-
     --_spacing-left-body: 24px;
     --_spacing-right-bottom-app-name: var(
       --telekom-spacing-composition-space-14
@@ -192,7 +177,6 @@
     --_height-top-bar: 0px;
     --_height-bottom-bar: 72px;
 
-
     --_spacing-right-bottom-app-name: var(
       --telekom-spacing-composition-space-12
     );
@@ -200,12 +184,6 @@
   }
 }
 
-/*
- * The bottom bar carries its top padding inside the bar height: the shared
- * layer resets every element to content-box, so the height would overflow by
- * the padding and the bar would grow from 84px to 104px at 1440px.
- * Utilities cannot win that reset; a scoped rule can.
- */
 .scale-telekom-header [data-part="main-nav"],
 .scale-telekom-header [data-part="functions"] {
   box-sizing: border-box;
@@ -216,11 +194,6 @@
   --_background: transparent;
 }
 
-/*
- * Entering the scrolled state slides the app name out. The keyframes are the
- * only reason this rule lives in CSS: the animation name is a custom property
- * and the shorthand offsets depend on the direction of the scroll.
- */
 @media screen and (min-width: 1040px) {
   .scale-telekom-header[data-scrolled] [data-part="bottom-app-name"] {
     animation-duration: var(--telekom-motion-duration-animation);
@@ -247,14 +220,6 @@
   }
 }
 
-/*
- * Region visibility is a four-axis matrix: breakpoint, header type, scroll
- * state and whether an app name exists. It used to ride on `--_display-*`
- * custom properties consumed by a `display` utility on each region, but those
- * utilities lost the cascade to the layout utilities on the same element
- * (`inline-flex` on the main navigation won over the variable), so the matrix
- * is spelled out here, where its breakpoints already live.
- */
 .scale-telekom-header [data-part="top-app-name"],
 .scale-telekom-header [data-part="bottom-app-name"],
 .scale-telekom-header [data-part="main-nav"],

@@ -43,44 +43,25 @@ The build asks for the `sd_creators`, `sd_operators` and `sd_admins` role scopes
 
 ## Design system
 
-The UI is built on the Telekom One Design System (ODS) 3.2 and Radix, with no second design language in
-the tree.
+The UI is built on a self-hosted React port of Telekom Scale 3.0.0-beta.162 in
+`src/Components/Scale`, with Radix primitives for behaviour and Tailwind utilities for layout.
 
-| Package | Role |
-| ------- | ---- |
-| `@telekom-ods/react-ui-kit` | Buttons, inputs, tables, banners, dialogs, the logo and the footer |
-| `@telekom-ods/react-icons` | Every icon, including the coloured status indicators |
-| `@telekom-ods/design-tokens` | Colour/typography/spacing variables and the TeleNeo woff2 files |
-
-`@telekom-ods` is published to the Telekom JFrog only, so `pnpm install` needs a token for that scope in
-your user-level npm config — the committed `.npmrc` declares the registry and nothing else:
-
-```
-npm config set //artifactory.devops.telekom.de/artifactory/api/npm/one-design-system-npm/:_authToken=<token>
-```
-
-CI authenticates with `secrets.NPM_AUTH_TOKEN`.
+The port keeps the upstream `--telekom-*` and `--scl-*` custom properties and bundles the TeleNeo
+Web fonts from `src/Components/Scale/shared/fonts`; `@telekom/design-tokens` supplies the token
+values at build time. No ODS or Scale runtime package is installed.
 
 ### Rules
 
-- **Radix owns behaviour, ODS owns the look.** Menus, drawers, modals and popovers are Radix primitives
-  wrapped in `src/Components/Ui`; they are styled exclusively with ODS tokens. Pages never import
-  `@radix-ui/*` directly.
-- **Standard controls stay ODS.** Buttons, text fields, dropdowns and tables are used as shipped. When a
-  component cannot express what the screen needs (a service/region matrix, a tinted status chip, a
-  dismissable notification with a surface), `src/Components/Ui` builds it from ODS tokens instead of
-  bending the component.
-- **Semantic utilities only.** `src/index.css` maps the ODS variables onto the Tailwind scale once
-  (`bg-ods-surface`, `text-ods-text-recessive`, `rounded-ods-md`, …). Raw `var(--colours-*)` references
-  belong in that mapping, not in components. The one exception is a component that has to derive a
-  colour from the surface at runtime, such as the tinted `Ui/EventTag`, which mixes a functional tone
-  with the page background; it keeps those expressions in one table instead of spreading them.
-- **ODS CSS is unlayered.** An unlayered rule always beats Tailwind's layered utilities, so a utility
-  applied to an ODS component's own element needs the `!` suffix to win; layout belongs on a wrapper.
-- **Fonts.** TeleNeo is bundled from the design tokens package and the three core weights are preloaded
-  from the emitted bundle by the `sd3-font-preload` Vite plugin. There is no third-party font origin.
+- **Radix owns behaviour, the port owns the look.** Menus, dialogs, selects, tabs and popovers use
+  Radix primitives inside `src/Components/Scale`; pages do not import `@radix-ui/*` directly.
+- **Tailwind first.** Layout and spacing live in utilities. A component stylesheet is kept only for
+  state matrices, pseudo-elements, keyframes and other rules Tailwind cannot express.
+- **Tokens, not raw colours.** Colours, spacing and typography use `--telekom-*` and `--scl-*`
+  variables.
+- **DOM parity.** The port keeps the upstream host layer and the inner BEM layer so computed styles
+  and the responsive breakpoints remain identical.
 
 ### Quality gates
 
-`pnpm lint`, `pnpm typecheck` and `pnpm test` run locally and in the `check` workflow. `pnpm build`
-still needs the `SD_*` environment variables listed above.
+`pnpm lint` and `pnpm typecheck` run locally and in the `check` workflow. `pnpm build` still needs the
+`SD_*` environment variables listed above.

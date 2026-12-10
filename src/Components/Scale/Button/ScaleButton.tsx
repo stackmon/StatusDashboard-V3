@@ -69,12 +69,6 @@ function isVisibleChild(node: ReactNode) {
   return true;
 }
 
-/**
- * The web component set child icon sizes to 16/20 through
- * setChildrenIconSize(). React elements are cloned instead of reaching into
- * the DOM; an explicitly sized icon is left alone unless it still uses the
- * source default of 24.
- */
 function resizeIcons(children: ReactNode, size: ScaleButtonSize) {
   const nextSize = iconSizeFor(size);
 

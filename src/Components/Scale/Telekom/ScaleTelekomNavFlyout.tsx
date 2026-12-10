@@ -120,11 +120,6 @@ export const ScaleTelekomNavFlyout = forwardRef<
     triggerRef.current = trigger;
     if (!trigger) return;
 
-    /*
-     * The trigger is the previous sibling, which for a wrapped control is the
-     * component root rather than the button itself; the disclosure attributes
-     * belong on the element the user can focus.
-     */
     const control =
       trigger.matches("button, a, [role=button], [tabindex]")
         ? trigger
@@ -174,11 +169,6 @@ export const ScaleTelekomNavFlyout = forwardRef<
 
   useEffect(() => () => cancelClose(), [cancelClose]);
 
-  /*
-   * Radix marks the focus-scope callbacks as private in its public types but
-   * still forwards them to the menu, so a hover-opened panel keeps the page
-   * focus where it is while a click-opened one takes it, as a menu should.
-   */
   const focusScopeProps = {
     onOpenAutoFocus: (event: Event) => {
       if (hover) event.preventDefault();
@@ -199,13 +189,6 @@ export const ScaleTelekomNavFlyout = forwardRef<
 
   const isMobile = variant === "mobile";
 
-  /*
-   * The mobile canvas is a viewport-sized sheet that has to stay inside the
-   * header's stacking context: upstream rendered it in place, where its own
-   * z-index only ordered it among the bar's children. A portal would escape
-   * that context and the fixed bar would cover the sheet's heading, so the
-   * mobile variant is rendered in flow and dismisses itself.
-   */
   useEffect(() => {
     if (!isMobile || !open) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -229,13 +212,6 @@ export const ScaleTelekomNavFlyout = forwardRef<
     };
   }, [close, isMobile, open, setOpen]);
 
-  /*
-   * The sheet hangs directly below its own bar: the header height is read from
-   * the element the trigger lives in, because the panel may be portalled out of
-   * the header and would not inherit the header height variable there. The value
-   * is applied from the panel ref because Radix mounts the content one commit
-   * after `open` flips, when an [open] effect would already have run.
-   */
   const applyFlyoutTop = useCallback(() => {
     const panel = panelRef.current;
     const header =
@@ -266,14 +242,7 @@ export const ScaleTelekomNavFlyout = forwardRef<
     return () => observer.disconnect();
   }, [applyFlyoutTop, isMobile, open]);
 
-
   if (isMobile) {
-    /*
-     * In the page the drawer is fixed to the viewport, so it covers the bar it
-     * belongs to. A consumer that portals it into a sized box (a gallery frame,
-     * a preview pane) gets it inset into that box instead: `fixed` would escape
-     * the box and lose its containing block there.
-     */
     const contained = portalContainer ?? null;
     const panel = (
       <div

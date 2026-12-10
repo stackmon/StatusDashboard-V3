@@ -9,24 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * Why this file still exists (Tailwind is the default for this port):
- *
- * - This is the verified 0-diff ScaleTag baseline. The color x type x state
- *   matrix is a set of compound selectors (type + color + dismissable +
- *   disabled + hover/active) that Tailwind would have to repeat in long
- *   arbitrary-value strings while preserving the exact token chain. Keeping it
- *   in CSS protects the pixels the dashboard already relies on.
- * - The dismiss button's hover/active/focus backgrounds are state selectors on
- *   a descendant native button plus the colour matrix; a utility-only version
- *   cannot reach the button from the tag's colour class without @apply.
- * - The host block carries the component-scoped custom properties.
- *
- * The only selectors changed for the React port are the web-component icon tag
- * (now the generated ScaleIcon host with data-scale-icon) and :focus becoming
- * :focus-visible for keyboard-only rings.
- */
-
 :where(.scale-tag) {
   --background: var(--telekom-color-ui-faint);
   --color: var(--telekom-color-text-and-icon-standard);
@@ -107,13 +89,6 @@
   color: var(--icon-color-hover);
 }
 
-/*
- * dismissable
- * The close control is a native button. The 20/16px square, its margins and
- * its hover/active fills are state rules on a descendant, kept here so the
- * colour matrix can colour the icon through the tag's classes.
- */
-
 .tag--dismissable {
   padding: 0 0 0 8px;
 }
@@ -160,12 +135,6 @@
   background: var(--background-button-standard-strong-dismissible-hover);
 }
 
-/*
- * size small
- * The 20px height and 6px inline padding are the source's small-chip metrics;
- * they are repeated by the dismissable button override.
- */
-
 .tag--size-small {
   font-size: var(--font-size-small);
   padding: 0 6px;
@@ -180,12 +149,6 @@
   margin: var(--spacing-dismissable-small);
 }
 
-/*
- * disabled
- * !important mirrors the source; it must win over every colour pair. The
- * native close button is also disabled, so pointer-events:none is safe.
- */
-
 .tag--disabled {
   background-color: var(--telekom-color-ui-faint) !important;
   color: var(--color-disabled) !important;
@@ -195,12 +158,6 @@
   color: var(--color-disabled) !important;
   pointer-events: none;
 }
-
-/*
- * link
- * The source used :focus; focus-visible keeps the same ring for keyboard
- * users without showing it after a mouse click.
- */
 
 .tag--link {
   text-decoration: none;
@@ -214,13 +171,6 @@
 .tag--link:hover {
   background: var(--background-secondary);
 }
-
-/*
- * standard type
- * Colour matrix: background + foreground + dismissable icon colour for every
- * supported colour. One block per colour; the type-qualified selectors keep
- * standard and strong from leaking into each other.
- */
 
 /*cyan*/
 .tag--type-standard.tag--color-cyan {
@@ -304,12 +254,6 @@
   [data-scale-icon="action-close"] {
   color: var(--telekom-color-text-and-icon-on-subtle-teal);
 }
-
-/*
- * strong type
- * Filled chips used by the event grid. The icon switches to the inverted or
- * black additional colour per hue, exactly as upstream.
- */
 
 /*standard*/
 .tag--type-strong.tag--color-standard {

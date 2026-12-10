@@ -82,4 +82,3 @@ export const ScaleHelperText = forwardRef<HTMLDivElement, ScaleHelperTextProps>(
 );
 
 ScaleHelperText.displayName = "ScaleHelperText";
-

@@ -45,10 +45,5 @@ export interface ScaleTabNavContextValue {
 export const ScaleTabNavContext =
   createContext<ScaleTabNavContextValue | null>(null);
 
-/**
- * Present only inside the Tabs.List owned by ScaleTabNav. Headers and panels
- * register themselves here, so a wrapper component such as RegionSelector's
- * TabItem can return a fragment without the nav having to inspect it.
- */
 export const ScaleTabListContext =
   createContext<ScaleTabListContextValue | null>(null);

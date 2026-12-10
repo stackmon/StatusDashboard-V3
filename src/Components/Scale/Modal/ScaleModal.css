@@ -9,25 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * Why this file still exists (Tailwind is the default for this port):
- *
- * - The three source widths are calc() expressions over the Scale spacing
- *   tokens (6/8/12 x 3.5rem + 5/7/11 x 32px); they are size contracts and
- *   would repeat an unreadable arbitrary value at every call site.
- * - max-height needs a viewport rule plus a short-viewport media override;
- *   both are layout contracts from the source.
- * - The open/close animations are keyframes, and Radix Presence only waits
- *   for the exit animation when it is declared as a CSS animation.
- * - The scrolled header border and scrolled action-bar background depend on a
- *   state class measured with ResizeObserver; they are state selectors.
- * - forced-colors needs an explicit window border for high-contrast users.
- *
- * The layout (fixed overlay, flex centring, radii, surface, shadow) stays in
- * Tailwind classes on the component. The window never sets position here, so
- * the caller's class="absolute" keeps winning through tailwind-merge.
- */
-
 :where(.scale-modal) {
   --scale-modal-duration: 200ms;
   --scale-modal-ease: var(--telekom-motion-easing-standard);

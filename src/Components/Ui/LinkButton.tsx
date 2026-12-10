@@ -1,13 +1,5 @@
-import { cn } from "./cn";
+import { cn } from "~/Components/Scale/shared/cn";
 
-/**
- * A button that reads as a link. Used for inline actions such as
- * "Login Again" inside a toast, where navigation is triggered in code.
- *
- * @author Aloento
- * @since 1.8.0
- * @version 1.1.0
- */
 export function LinkButton({ className, type = "button", ...rest }: React.ComponentPropsWithoutRef<"button">) {
   return (
     <button

@@ -9,24 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * Why this file still exists (Tailwind is the default for this port):
- *
- * - The trigger/label state matrix (hover, open, focus, disabled, invalid,
- *   floating label) is a complex state selector set; keeping it here preserves
- *   the upstream token chain without repeating arbitrary values at each use.
- * - The popup is portaled outside .scale-port, so its type, colours and
- *   border-box reset cannot rely on the host; they are declared here.
- * - Radix sets data-state on the popup; its enter/exit animation is a
- *   keyframe pair, and Presence waits for that animation before unmounting.
- * - The menu uses a CSS individual translate in the keyframes instead of
- *   transform, because Radix Popper positions the popup with an inline
- *   transform that an animated transform would overwrite.
- * - The item highlight, checked checkmark placement and forced-colors borders
- *   are state/native concerns; the source's 12px option padding, 30px checked
- *   gutter and 300px max menu height are geometry contracts kept together.
- */
-
 :where(.scale-dropdown-select) {
   --sd-height: var(--telekom-spacing-composition-space-13);
   --sd-radius: var(--telekom-radius-standard);

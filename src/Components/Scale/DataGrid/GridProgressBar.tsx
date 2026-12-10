@@ -20,13 +20,6 @@ export interface GridProgressBarProps {
   className?: string;
 }
 
-/**
- * Port of scale-progress-bar for the grid's `graph` cell.
- *
- * Upstream mounted the whole component; the grid only needs the mute variant
- * without a label, so this keeps the outer/inner track markup, the 6px track,
- * the status text and the success icon at 100%.
- */
 export function GridProgressBar({
   percentage,
   showStatus,

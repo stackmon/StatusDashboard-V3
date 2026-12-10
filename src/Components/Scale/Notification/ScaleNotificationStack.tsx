@@ -30,13 +30,6 @@ export interface ScaleNotificationStackProps
   children?: ReactNode;
 }
 
-/**
- * Presentational host for a group of notifications.
- *
- * Upstream had no container: every toast was positioned by the consuming app.
- * The port adds this thin wrapper so a stack is one element with one gap, and
- * so a screen reader gets a named region around otherwise loose live regions.
- */
 export const ScaleNotificationStack = forwardRef<
   HTMLDivElement,
   ScaleNotificationStackProps

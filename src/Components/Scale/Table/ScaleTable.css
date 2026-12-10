@@ -9,17 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * Upstream styled a shadow-less custom element: `.table th`, `.table tbody tr`
- * and friends were global. Every rule below is scoped to the port's
- * .scale-table root so those very generic selectors cannot reach the rest of
- * the dashboard.
- *
- * Lengths that upstream wrote as bare pixels are expressed with the token of
- * the same value (8px = space-04, 12px = space-05, 16px = space-06,
- * 32px = space-10) so the sizes stay on the design scale.
- */
-
 /* The custom properties the rules below read, on the root as upstream's
    `scale-table {` block declared them. */
 .scale-table {
@@ -137,15 +126,6 @@
   padding: var(--table-spacing-tbody-td);
 }
 
-/* ---------------------------------------------------------------------------
- * Sortable headers
- *
- * The whole cell is the hit area. Upstream dropped the cell padding so the
- * sort arrow sits flush against the label and gave the cell hover/active
- * backgrounds; none of that can be expressed on th elements React does not
- * own.
- * ------------------------------------------------------------------------- */
-
 .scale-table.table--sortable th {
   cursor: pointer;
   padding: var(--table-spacing-th-sortable);
@@ -203,10 +183,6 @@
   display: none;
 }
 
-/* Hovering an unsorted column previews the arrow again, which is what upstream's
-   late `th:hover .scale-sort-indicator { display: inline-block }` did; the hover
-   colour rule above then paints the ascending glyph. Repeating the display here
-   keeps the preview without also restoring the cell padding on hover. */
 .scale-table.table--sortable th:hover .scale-sort-indicator {
   display: inline-block;
 }

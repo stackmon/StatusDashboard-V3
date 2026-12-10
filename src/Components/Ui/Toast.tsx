@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Toaster as SonnerToaster, toast } from "sonner";
 import { ScaleIcon, type ScaleIconName } from "~/Components/Scale";
-import { cn } from "./cn";
+import { cn } from "~/Components/Scale/shared/cn";
 
 export type ToastIntent = "success" | "info" | "warning" | "error";
 
@@ -42,14 +42,6 @@ interface IToastCard {
   action?: ReactNode;
 }
 
-/**
- * One notification card. sonner owns the queue, the stacking, the
- * hover-to-pause and the live region; this component owns only the look.
- *
- * @author Aloento
- * @since 1.8.0
- * @version 1.1.0
- */
 function ToastCard({ id, intent, title, body, action }: IToastCard) {
   const { icon, tone, rule } = Intents[intent];
 
@@ -98,15 +90,6 @@ export interface ShowToastOptions {
   duration?: number;
 }
 
-/**
- * Pushes one notification onto the sonner queue.
- *
- * @returns The sonner toast id, so a caller can dismiss it early.
- *
- * @author Aloento
- * @since 1.8.0
- * @version 1.0.0
- */
 export function showToast({ title, intent, body, action, duration = 5000 }: ShowToastOptions) {
   return toast.custom(
     (id) => <ToastCard id={id} intent={intent} title={title} body={body} action={action} />,
@@ -114,21 +97,7 @@ export function showToast({ title, intent, body, action, duration = 5000 }: Show
   );
 }
 
-/**
- * The single toast mount point. sonner already marks the stack as a live
- * region and never steals focus, which is what the accessibility baseline in
- * the migration plan asks for.
- *
- * @author Aloento
- * @since 1.8.0
- * @version 1.0.0
- */
 export function Toaster() {
-  /*
-   * unstyled turns sonner's own card off for every toast, so callers must go
-   * through showToast above (or useAppToast) — a bare sonner toast(...) would
-   * render with no surface at all.
-   */
   return (
     <SonnerToaster
       position="bottom-right"

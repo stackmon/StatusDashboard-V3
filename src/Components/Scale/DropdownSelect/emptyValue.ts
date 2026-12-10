@@ -9,13 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/**
- * Radix Select refuses an empty string as an item value, while the Scale
- * web component (and the Status Dashboard blueprint) uses value="" for the
- * "All …" choice of every filter. Items translate "" to this sentinel and the
- * root translates it back on the way out, so value="" stays a selectable,
- * displayed option instead of collapsing into "no selection".
- */
 export const EMPTY_VALUE = "__scale_dropdown_select_empty_value__";
 
 export function toInternalValue(

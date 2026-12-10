@@ -23,17 +23,6 @@ export interface GridCheckboxProps {
   onCheckedChange?: (checked: boolean) => void;
 }
 
-/**
- * Port of scale-checkbox as used by the data grid (selection column and the
- * select-all header cell).
- *
- * Upstream rendered an <input> plus a label wrapper because the host lived in
- * the light DOM; the contract maps the grid checkbox onto
- * @radix-ui/react-checkbox, so the box itself is the Radix root button and the
- * label markup collapses into it. Every visual value comes from the upstream
- * checkbox stylesheet: a 20px control, 1px ui-border-standard, radius-small and
- * a 16px white indicator.
- */
 export function GridCheckbox({
   checked,
   indeterminate,

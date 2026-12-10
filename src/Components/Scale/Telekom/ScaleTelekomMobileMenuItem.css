@@ -9,12 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * Level indentation, the font of each level and the "one open branch at a time"
- * visibility depend on four data attributes that the parent menu drives. Those
- * are compound state selectors on generated values, so they live in CSS; the
- * header and link geometry is utilities.
- */
 .scale-telekom-mobile-menu-item {
   --_height: 72px;
   --_spacing-level: 0px;

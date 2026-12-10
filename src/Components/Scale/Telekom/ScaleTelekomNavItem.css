@@ -9,15 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * The anchor inside a navigation item belongs to the consumer: the blueprint
- * passes <a href> as a child, exactly like the web component's slotted content.
- * A slotted element cannot receive utilities from us, so the whole anchor
- * skin — box, font, underline — lives in CSS keyed on the list's variant, the
- * same structure the upstream stylesheet uses. The vertical spacing matrix
- * (five breakpoints x scrolled x slim) is a custom-property block for the same
- * reason: utilities cannot reach a child the consumer authored.
- */
 .scale-telekom-nav-item {
   --_spacing-top-slotted-top: var(--telekom-spacing-composition-space-07);
   --_spacing-bottom-slotted-bottom: var(--telekom-spacing-composition-space-07);
@@ -152,20 +143,12 @@
   }
 }
 
-/*
- * The bar itself: drawn only while the entry is hovered, opened, pressed or
- * current. Pseudo elements are the reason this lives in CSS.
- */
 .scale-telekom-nav-list[data-variant="main-nav"]
   > .scale-telekom-nav-item
   > :where(a, button):hover::after,
 .scale-telekom-nav-list[data-variant="main-nav"]
   > .scale-telekom-nav-item
   > :where(button[aria-expanded="true"])::after,
-/*
- * The bar under a main entry is inset like the label: it starts one inline
- * step in and spans the text width, not the padded hit area.
- */
 .scale-telekom-nav-list[data-variant="main-nav"]
   > .scale-telekom-nav-item
   > :where(a, button)::after {

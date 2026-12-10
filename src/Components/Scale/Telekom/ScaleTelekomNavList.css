@@ -9,12 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/*
- * The horizontal gap between two navigation entries differs per region
- * (main 32px, functions 24px, meta 20px, language 8px) and grows at the wider
- * breakpoints. Items read it as `--_nav-gap`, so the value has to be a custom
- * property on the list; a utility class cannot express the breakpoint matrix.
- */
 .scale-telekom-nav-list {
   --_nav-gap: var(--telekom-spacing-composition-space-08);
 }
@@ -60,12 +54,6 @@
   }
 }
 
-/*
- * Spacing lives between the entries, not on the list: the main navigation pulls
- * its items one inline step to the left so the first label lines up with the
- * container gutter while the underline still starts at the label. Kept in CSS
- * because the offset is the negative twin of the item's inline padding.
- */
 .scale-telekom-nav-list[data-variant="main-nav"] > .scale-telekom-nav-item {
   position: relative;
   inset-inline-start: calc(
@@ -93,11 +81,6 @@
   margin-inline-start: var(--_nav-gap);
 }
 
-/*
- * The language switcher and the meta navigation stack vertically inside the
- * mobile flyout; the slot name is the only signal the consumer gives, so it is
- * read from the data attribute the port reflects from the `slot` prop.
- */
 .scale-telekom-nav-list[slot="mobile-meta-nav"],
 .scale-telekom-nav-list[slot="mobile-meta-nav-external"] {
   flex-direction: column;

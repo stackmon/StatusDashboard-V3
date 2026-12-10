@@ -9,18 +9,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-/**
- * Generates the React icon registry from the upstream Scale SVG set.
- *
- * Usage:
- *   node generate-icons.mjs <scale-packages-components-src> [outDir]
- *
- * The upstream icons live in src/telekom/icons/<category>/<name>/default.svg
- * (and optional selected.svg). The custom-element tag is
- * scale-icon-<category>-<name>, with underscores in directory names treated as
- * hyphens. Only icons referenced by the ported components, plus the page-level
- * icons listed below, are emitted.
- */
 import fs from "node:fs";
 import path from "node:path";
 

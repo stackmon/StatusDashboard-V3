@@ -165,4 +165,3 @@ export const ScaleTabHeader = forwardRef<
     </button>
   );
 });
-

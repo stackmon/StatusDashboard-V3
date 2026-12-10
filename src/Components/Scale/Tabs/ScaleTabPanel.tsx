@@ -80,9 +80,6 @@ export const ScaleTabPanel = forwardRef<HTMLDivElement, ScaleTabPanelProps>(
       classProp
     );
 
-    // Radix sets hidden itself for the normal (unmounted) case. Passing
-    // hidden={undefined} would override that internal prop, so only control
-    // hidden when the panel is force-mounted or the caller asked for it.
     const hiddenProps = shouldKeepMounted
       ? { hidden: !isSelected }
       : hidden !== undefined

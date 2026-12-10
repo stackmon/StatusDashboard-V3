@@ -46,9 +46,6 @@ export function TelekomLogo({
   onClick,
   className,
 }: TelekomLogoProps) {
-  // `transparent` and `variant="white"` are both attribute-driven and would
-  // collide as two data-* utilities on the same element, so the surface is
-  // chosen here instead of in CSS.
   const surface = transparent
     ? "bg-transparent"
     : variant === "white"
@@ -93,11 +90,6 @@ export function TelekomLogo({
     </svg>
   );
 
-  /*
-   * Without a link the mark is not interactive, so it renders as a span:
-   * upstream defaulted to `javascript:void(0)`, which React blocks (and an
-   * empty link should not be in the tab order anyway).
-   */
   return href ? (
     <a href={href} {...shared}>
       {glyph}

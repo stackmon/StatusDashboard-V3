@@ -215,10 +215,6 @@ export const ScaleTelekomHeader = forwardRef<HTMLDivElement, ScaleTelekomHeaderP
                   "flex h-[var(--_height)] w-[var(--_height)] items-center justify-center",
                   "bg-[var(--_background-logo)]",
                   "[transition:var(--_transition-common-scrolled)]",
-                  // Sizing the mark: the slot is one logo box, the glyph inside
-                  // keeps its own inset, mirroring the web component's parts.
-                  // Upstream keeps the mark at its intrinsic 32x38 box and
-                  // centres it in the magenta slot at every header height.
                   "[--_logo-size:32px]",
                   "[--_logo-svg-size:38px]",
                   "[--_logo-svg-top:0px]"

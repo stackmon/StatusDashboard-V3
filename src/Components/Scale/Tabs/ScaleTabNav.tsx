@@ -139,11 +139,6 @@ export const ScaleTabNav = forwardRef<HTMLDivElement, ScaleTabNavProps>(
       }
     });
 
-    // Radix keeps every trigger at tabindex=-1 until the tablist itself
-    // receives focus. The APG tabs pattern expects the selected tab to be the
-    // one tab stop, so put it back into the tab order after each selection
-    // change. Focus-driven roving stays owned by Radix (this effect does not
-    // run when only focus moves).
     useLayoutEffect(() => {
       const list = listRef.current;
       if (!list) {

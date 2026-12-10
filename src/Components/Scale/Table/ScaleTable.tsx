@@ -31,9 +31,6 @@ function sortIcon(kind: "up" | "down"): string {
       kind === "up" ? "content-sort-indicator-up" : "content-sort-indicator-down"
     ];
 
-  // The registry is the single source of icon geometry; the markup mirrors what
-  // ScaleIcon renders, because this span is injected into cells React owns and
-  // a portal per header cell would be far heavier than the string it needs.
   return (
     `<span class="scale-icon-host scale-sort-indicator-icon ${kind}">` +
     `<svg class="scale-icon" xmlns="http://www.w3.org/2000/svg" width="${SORT_ICON_SIZE}"` +
@@ -49,10 +46,6 @@ const SORT_INDICATOR =
   sortIcon("down") +
   `</span>`;
 
-/**
- * True when the subtree already renders its own `<table>`, which is how every
- * ported dashboard page uses the element.
- */
 function containsTable(node: ReactNode, depth = 0): boolean {
   if (depth > 6) return false;
 
@@ -82,19 +75,9 @@ export interface ScaleTableProps
   showSort?: boolean;
   /** Zebra-stripe the rows. */
   striped?: boolean;
-  /**
-   * @deprecated upstream prop. beta.162 never emitted the class its rule
-   * reaches for (getCssClassMap only knew sortable and striped), so the
-   * 16px/8px variant was unreachable there; the port applies it when the prop
-   * is passed, and leaves the faithful 8px inset otherwise.
-   */
   size?: "default";
   /** Raw CSS injected next to the wrapper, as upstream allowed. */
   styles?: string;
-  /**
-   * Force the content mode. By default it is inferred: children that already
-   * contain a `<table>` are rendered as-is, everything else is wrapped in one.
-   */
   wrapTable?: boolean;
   children?: ReactNode;
 }

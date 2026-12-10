@@ -74,11 +74,6 @@ export interface ScaleTabChildren {
   content: ReactNode[];
 }
 
-/**
- * Pulls direct (and fragment-level) slot="title" children out of the tablist.
- * Everything else is left untouched inside the tablist so wrapper components
- * keep working; headers and panels then register themselves through context.
- */
 export function splitTabChildren(children: ReactNode): ScaleTabChildren {
   const titles: ReactNode[] = [];
   const content: ReactNode[] = [];

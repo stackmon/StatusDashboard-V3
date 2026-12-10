@@ -181,9 +181,6 @@
   margin-top: var(--notification-spacing-y-inner);
 }
 
-/* The close button replaces the scale-button ghost that upstream nested in the
-   shadow root. It keeps that button's 44px hit area and ghost states without
-   importing the button stylesheet into this component. */
 .scale-notification__close {
   position: absolute;
   top: var(--telekom-spacing-composition-space-03);

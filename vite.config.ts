@@ -146,7 +146,7 @@ export default defineConfig(({ mode }) => {
         },
       },
       {
-        // TeleNeo arrives through the ODS typography stylesheet, so the woff2
+        // TeleNeo arrives from the self-hosted Scale font stylesheet, so the woff2
         // names carry a content hash and cannot be hard-coded in index.html.
         // Preload the weights the first screen actually paints.
         name: "sd3-font-preload",

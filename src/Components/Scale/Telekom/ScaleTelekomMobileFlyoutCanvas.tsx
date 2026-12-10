@@ -29,11 +29,6 @@ export interface ScaleTelekomMobileFlyoutCanvasProps
   closeButtonLabel?: string;
   closeButtonTitle?: string;
   onClose?: () => void;
-  /**
-   * Modal semantics: move focus into the panel and lock page scrolling while it
-   * is open. Off by default, because the Telekom mobile menu is a plain drawer:
-   * the trigger keeps the focus and the page behind stays scrollable.
-   */
   modal?: boolean;
   children?: ReactNode;
 }

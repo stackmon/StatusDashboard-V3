@@ -15,14 +15,7 @@ interface ShowOptions extends ToastOptions {
 
 const DEDUP_WINDOW_MS = 30_000;
 
-/**
- * Application-level toast helper. The visual layer moved to sonner in the ODS
- * migration; the call signatures stayed the same so call sites did not change.
- *
- * @author Aloento
- * @since 1.5.0
- * @version 2.0.0
- */
+/** Application-level toast helper backed by Sonner. */
 export function useAppToast() {
   const lastErrors = useRef<Map<string, number>>(new Map());
 

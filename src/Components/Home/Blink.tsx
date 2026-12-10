@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
 import type { ConnectionState } from "~/Helpers/Connection";
+import { cn } from "~/Components/Ui/cn";
 
 interface IBlink {
   Connection: ConnectionState;
@@ -37,18 +38,34 @@ function describe(connection: ConnectionState, savedAt: Date | null): IDescripti
   }
 }
 
+const Tones: Record<ConnectionState, string> = {
+  online: "bg-ods-success",
+  connecting: "bg-ods-warning",
+  offline: "bg-ods-error",
+};
+
 /**
+ * The connection indicator: a pulsing dot in the ODS functional colour of the
+ * current connection state, with the same sentence it always had next to it.
+ *
  * @author Aloento
  * @since 1.6.0
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function Blink({ Connection, SavedAt }: IBlink) {
   const { Title, Text } = describe(Connection, SavedAt);
+  const tone = Tones[Connection];
 
   return (
-    <div role="status" aria-live="polite" className="flex items-center gap-x-2">
-      <span aria-hidden="true" className={`Blink Blink--${Connection}`} title={Title} />
-      <label>{Text}</label>
+    <div role="status" aria-live="polite" className="flex items-center gap-x-2.5">
+      <span aria-hidden="true" title={Title} className="relative flex size-2.5">
+        {Connection === "online" && (
+          <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-60", tone)} />
+        )}
+        <span className={cn("relative inline-flex size-2.5 rounded-full", tone)} />
+      </span>
+
+      <span className="text-sm text-ods-text-recessive">{Text}</span>
     </div>
   );
 }

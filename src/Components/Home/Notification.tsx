@@ -1,21 +1,19 @@
-import { ScaleNotification } from "@telekom/scale-components-react";
-import { useEffect, useRef, type ComponentProps, type ComponentRef } from "react";
+import { Notice, type NoticeMode } from "~/Components/Ui/Notice";
 
-type Element = ComponentRef<typeof ScaleNotification>;
+interface INotification {
+  heading: string;
+  variant?: "informational" | "warning" | "success" | "error";
+}
 
 /**
+ * The status message at the top of Home, on the shared ODS notice surface.
+ *
  * @author Aloento
  * @since 1.6.0
- * @version 0.1.0
+ * @version 0.4.0
  */
-export function Notification({ opened, ...props }: ComponentProps<typeof ScaleNotification>) {
-  const ref = useRef<Element>(null);
+export function Notification({ heading, variant = "informational" }: INotification) {
+  const mode: NoticeMode = variant === "informational" ? "informative" : variant;
 
-  useEffect(() => {
-    if (!opened) return;
-
-    (ref.current as (Element & { open?: () => void }) | null)?.open?.();
-  }, [opened]);
-
-  return <ScaleNotification {...props} opened={opened} ref={ref} />;
+  return <Notice mode={mode}>{heading}</Notice>;
 }

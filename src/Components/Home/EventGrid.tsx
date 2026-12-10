@@ -202,34 +202,34 @@ export function EventGrid() {
               <ScaleDataGridHead>
                 <tr>
                   <ScaleDataGridHeadCell {...sortProps("Id")} style={{ width: 40, justifyContent: "right" }}>ID</ScaleDataGridHeadCell>
-                  <ScaleDataGridHeadCell {...sortProps("Type")} style={{ width: "8.6%" }}>Type</ScaleDataGridHeadCell>
-                  <ScaleDataGridHeadCell {...sortProps("Start")} style={{ width: "11.8%" }}>Start CET</ScaleDataGridHeadCell>
-                  <ScaleDataGridHeadCell {...sortProps("Status")} style={{ width: "12.4%" }}>Status / Plan CET</ScaleDataGridHeadCell>
-                  <ScaleDataGridHeadCell {...sortProps("Region")} style={{ width: "10.9%" }}>Region</ScaleDataGridHeadCell>
-                  <ScaleDataGridHeadCell {...sortProps("Service")} style={{ width: "42.7%" }}>Service</ScaleDataGridHeadCell>
-                  <ScaleDataGridHeadCell style={{ width: 50 }}>Detail</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell {...sortProps("Type")} style={{ width: 75 }}>Type</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell {...sortProps("Start")} style={{ width: 116 }}>Start CET</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell {...sortProps("Status")} style={{ width: 124 }}>Status / Plan CET</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell {...sortProps("Region")} style={{ width: 104 }}>Region</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell {...sortProps("Service")} style={{ width: 505 }}>Service</ScaleDataGridHeadCell>
+                  <ScaleDataGridHeadCell style={{ width: 58 }}>Detail</ScaleDataGridHeadCell>
                 </tr>
               </ScaleDataGridHead>
 
               <ScaleDataGridBody>
                 {visible.map(row => (
                   <ScaleDataGridRow key={row.Id}>
-                    <ScaleDataGridCell>{row.Id}</ScaleDataGridCell>
+                    <ScaleDataGridCell style={{ width: 40 }}>{row.Id}</ScaleDataGridCell>
 
-                    <ScaleDataGridCell>
+                    <ScaleDataGridCell style={{ width: 75 }}>
                       <EventTag Type={row.Type} />
                     </ScaleDataGridCell>
 
-                    <ScaleDataGridCell>{dayjs(row.Start).tz(Dic.TZ).format(Dic.Time)}</ScaleDataGridCell>
+                    <ScaleDataGridCell style={{ width: 116 }}>{dayjs(row.Start).tz(Dic.TZ).format(Dic.Time)}</ScaleDataGridCell>
 
-                    <ScaleDataGridCell>
+                    <ScaleDataGridCell style={{ width: 124 }}>
                       {row.End ? dayjs(row.End).tz(Dic.TZ).format(Dic.Time) : row.Status}
                     </ScaleDataGridCell>
 
-                    <ScaleDataGridCell>{row.Regions}</ScaleDataGridCell>
-                    <ScaleDataGridCell>{row.Services}</ScaleDataGridCell>
+                    <ScaleDataGridCell style={{ width: 104 }}>{row.Regions}</ScaleDataGridCell>
+                    <ScaleDataGridCell style={{ width: 505 }}>{row.Services}</ScaleDataGridCell>
 
-                    <ScaleDataGridCell className="text-right">
+                    <ScaleDataGridCell className="text-right" style={{ width: 58 }}>
                       <a
                         href={`/Event/${row.Id}`}
                         aria-label={`Open event ${row.Id}`}

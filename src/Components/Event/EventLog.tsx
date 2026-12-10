@@ -29,7 +29,7 @@ export function EventLog({ Event }: { Event: Models.IEvent }) {
     .value();
 
   return (
-    <ScaleTable class="rounded-md bg-white p-6 shadow-md">
+    <ScaleTable className="rounded-md bg-white p-6 shadow-md">
       <table>
         <thead>
           <tr>

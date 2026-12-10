@@ -1,4 +1,3 @@
-import { CounterBadge, FluentProvider, webLightTheme } from "@fluentui/react-components";
 import { useCreation } from "ahooks";
 import { chain } from "lodash";
 import { useEffect, useMemo, useState } from "react";
@@ -13,6 +12,7 @@ import { Indicator } from "~/Components/Home/Indicator";
 import { Notification } from "~/Components/Home/Notification";
 import { RegionSelector } from "~/Components/Home/RegionSelector";
 import { StatusCard } from "~/Components/Home/StatusCard";
+import { DotBadge } from "~/Components/Ui/DotBadge";
 import { Dic, Station } from "~/Helpers/Entities";
 import { Logger } from "~/Helpers/Logger";
 import { useStatus } from "~/Services/Status";
@@ -123,10 +123,10 @@ export function Home() {
           ))}
 
           <div className="flex gap-x-2 self-end">
-            <FluentProvider className="with-dot" theme={webLightTheme}>
+            <span className="relative inline-flex">
               <Indicator Type={EventType.Operational} />
-              <CounterBadge className="blue-dot" dot />
-            </FluentProvider>
+              <DotBadge className="absolute -right-1.5 -top-1.5" />
+            </span>
             <label>Planned Maintenance</label>
           </div>
         </legend>

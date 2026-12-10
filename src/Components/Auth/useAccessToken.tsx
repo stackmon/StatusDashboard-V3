@@ -1,5 +1,5 @@
-import { Link } from "@fluentui/react-components";
 import { useAuth } from "react-oidc-context";
+import { LinkButton } from "~/Components/Ui/Link";
 import { useAppToast } from "~/Helpers/useAppToast";
 
 /**
@@ -21,9 +21,9 @@ export function useAccessToken() {
     if (!user) {
       toast.showWarning("You're not logged in.", {
         action: (
-          <Link onClick={() => auth.signinRedirect()}>
+          <LinkButton onClick={() => auth.signinRedirect()}>
             Login
-          </Link>
+          </LinkButton>
         ),
       });
 

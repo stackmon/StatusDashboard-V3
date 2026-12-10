@@ -7,7 +7,7 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "./test/vitest.setup.ts",
     alias: {
-      "~": path.resolve(__dirname, "./src"),
+      "~": path.resolve(import.meta.dirname, "./src"),
     },
     env: loadEnv("", process.cwd(), ""),
   },

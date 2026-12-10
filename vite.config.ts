@@ -136,9 +136,34 @@ export default defineConfig(({ mode }) => {
           order: "pre",
           handler() {
             copyFileSync(
-              path.resolve(__dirname, "dist/index.html"),
-              path.resolve(__dirname, "dist/shell.html")
+              path.resolve(import.meta.dirname, "dist/index.html"),
+              path.resolve(import.meta.dirname, "dist/shell.html")
             );
+          },
+        },
+      },
+      {
+        // TeleNeo arrives through the ODS typography stylesheet, so the woff2
+        // names carry a content hash and cannot be hard-coded in index.html.
+        // Preload the weights the first screen actually paints.
+        name: "sd3-font-preload",
+        apply: "build",
+        transformIndexHtml: {
+          order: "post",
+          handler(html, ctx) {
+            if (!ctx.bundle) return html;
+
+            const wanted = ["TeleNeoWeb-Regular", "TeleNeoWeb-Medium", "TeleNeoWeb-Bold"];
+
+            const tags = Object.keys(ctx.bundle)
+              .filter(file => file.endsWith(".woff2") && !file.includes("Italic"))
+              .filter(file => wanted.some(name => file.includes(name)))
+              .sort()
+              .map(file => `<link rel="preload" href="/${file}" as="font" type="font/woff2" crossorigin />`);
+
+            if (tags.length === 0) return html;
+
+            return html.replace("</head>", `    ${tags.join("\n    ")}\n  </head>`);
           },
         },
       },

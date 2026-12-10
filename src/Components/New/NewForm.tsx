@@ -186,7 +186,7 @@ export function NewForm() {
         )}
 
         <ScaleButton
-          class="self-end"
+          className="self-end"
           size="small"
           type="submit"
           disabled={Loading}
@@ -200,7 +200,7 @@ export function NewForm() {
         opened={Validation.startNeedsConfirm}
         omitCloseButton
         size="small"
-        class="absolute"
+        className="absolute"
         onScaleBeforeClose={(e) => e.preventDefault()}
       >
         <div className="flex flex-col gap-y-4">

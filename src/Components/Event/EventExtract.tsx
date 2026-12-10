@@ -24,7 +24,7 @@ export function EventExtract({ Event }: { Event: Models.IEvent }) {
       opened={open}
       omitCloseButton
       size="small"
-      class="absolute"
+      className="absolute"
       onScaleBeforeClose={(e) => e.preventDefault()}
     >
       <form

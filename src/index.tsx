@@ -1,7 +1,6 @@
 import "@telekom-ods/design-tokens/design-tokens.css";
 import "@telekom-ods/design-tokens/typography.css";
 import "@telekom-ods/react-ui-kit/style.css";
-import "@telekom/scale-components/dist/scale-components/scale-components.css";
 import "react-markdown-editor-lite/lib/index.css";
 import "./index.css";
 

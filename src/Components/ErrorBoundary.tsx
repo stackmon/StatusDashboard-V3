@@ -1,4 +1,4 @@
-import { ScaleLoadingSpinner } from "@telekom/scale-components-react";
+import { ODSLoadingSpinner } from "@telekom-ods/react-ui-kit";
 import { useCallback, useRef } from "react";
 import { ErrorBoundary, type FallbackProps } from "react-error-boundary";
 
@@ -51,7 +51,7 @@ function DataLoadFallback({ error, resetErrorBoundary }: FallbackProps) {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-zinc-50 p-8">
-      <ScaleLoadingSpinner size="large" text="Loading data..." />
+      <ODSLoadingSpinner size="large" labelText="Loading data..." />
       <div className="flex flex-col items-center gap-3 text-center">
         <p className="text-sm text-red-600">
           {error instanceof Error ? error.message : "Failed to load data."}

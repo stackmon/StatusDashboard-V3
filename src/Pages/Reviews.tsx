@@ -90,6 +90,8 @@ export function Reviews() {
         <title>Reviews - {Dic.App} {Dic.Prod}</title>
       </Helmet>
 
+      <h1 className="sr-only">Pending reviews</h1>
+
       <EventTable
         heading="Pending Review Maintenances"
         events={pendingEvents}

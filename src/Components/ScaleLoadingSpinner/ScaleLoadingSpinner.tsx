@@ -1,4 +1,4 @@
-import { cn } from "./cn";
+import { cn } from "../ScaleShared/cn";
 
 /**
  * Port of `scale-loading-spinner` (telekom/scale, MPL-2.0).

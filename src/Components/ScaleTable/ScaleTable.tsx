@@ -1,5 +1,6 @@
+import "./ScaleTable.css";
 import type { TableHTMLAttributes } from "react";
-import { cn } from "./cn";
+import { cn } from "../ScaleShared/cn";
 
 /**
  * Port of `scale-table` (telekom/scale, MPL-2.0): a `.table` wrapper around a

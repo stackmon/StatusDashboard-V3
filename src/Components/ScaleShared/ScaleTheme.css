@@ -1,0 +1,6 @@
+/*
+ * The token layer the Scale components are written against. Imported once, at
+ * the application entry, before any component stylesheet.
+ */
+@import "@telekom/design-tokens/dist/telekom/css/telekom-design-tokens.all.css";
+@import "./tokens.css";

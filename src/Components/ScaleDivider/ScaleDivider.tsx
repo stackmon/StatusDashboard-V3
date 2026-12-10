@@ -1,4 +1,5 @@
-import { cn } from "./cn";
+import "./ScaleDivider.css";
+import { cn } from "../ScaleShared/cn";
 
 /**
  * Port of `scale-divider` (telekom/scale, MPL-2.0).

@@ -1,5 +1,6 @@
+import "./ScaleButton.css";
 import type { ReactNode } from "react";
-import { cn } from "./cn";
+import { cn } from "../ScaleShared/cn";
 
 type Variant = "primary" | "secondary" | "secondary-white" | "ghost";
 type Size = "small" | "large";

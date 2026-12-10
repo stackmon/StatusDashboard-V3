@@ -1,5 +1,5 @@
 import { EventType } from "~/Components/Event/Enums";
-import { Tag, type TagColor } from "./scale";
+import { ScaleTag, type TagColor } from "../ScaleTag/ScaleTag";
 
 /*
  * The reference dashboard marks event types with Scale's coloured tags; the
@@ -25,8 +25,8 @@ interface IEventTag {
  */
 export function EventTag({ Type, className }: IEventTag) {
   return (
-    <Tag color={Colors[Type] ?? "standard"} strong className={className}>
+    <ScaleTag color={Colors[Type] ?? "standard"} strong className={className}>
       {Type}
-    </Tag>
+    </ScaleTag>
   );
 }

@@ -39,28 +39,68 @@
   --color-ods-info-subtle: var(--colours-functional-informational-subtle);
   --color-ods-overlay: var(--colours-basic-modal-overlay);
 
+  --animate-ods-fade-in: ods-fade-in 150ms ease-out;
+  --animate-ods-fade-out: ods-fade-out 120ms ease-in;
+  --animate-ods-pop-in: ods-pop-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-ods-pop-out: ods-pop-out 120ms ease-in;
+  --animate-ods-slide-in: ods-slide-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-ods-slide-out: ods-slide-out 160ms ease-in;
+
   --radius-ods-sm: var(--radius-small);
   --radius-ods-md: var(--radius-medium);
   --radius-ods-lg: var(--radius-large);
   --radius-ods-full: var(--radius-full);
 }
 
-@layer base {
-  html {
-    background-color: var(--colours-basic-background);
-    color: var(--colours-basic-text);
-    font-family: var(--body-m-regular-font-family);
-    font-size: var(--body-m-regular-font-size);
-    font-weight: var(--body-m-regular-font-weight);
-    line-height: var(--body-m-regular-line-height);
-    letter-spacing: var(--body-m-regular-letter-spacing);
-    -moz-osx-font-smoothing: grayscale;
-    -webkit-font-smoothing: antialiased;
-  }
+@keyframes ods-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
-  body {
-    background-color: var(--colours-basic-background);
-  }
+@keyframes ods-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes ods-pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ods-pop-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-4px) scale(0.97); }
+}
+
+@keyframes ods-slide-in {
+  from { opacity: 0.5; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ods-slide-out {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0.5; transform: translateX(100%); }
+}
+
+/*
+ * Deliberately outside @layer base: the Scale stylesheet still ships a
+ * TeleNeoWeb @font-face and a body rule, and an unlayered rule from the last
+ * imported sheet is what beats it. This block goes away with Scale in PR9.
+ */
+html,
+body {
+  background-color: var(--colours-basic-background);
+  color: var(--colours-basic-text);
+  font-family: var(--body-m-regular-font-family);
+  font-size: var(--body-m-regular-font-size);
+  font-weight: var(--body-m-regular-font-weight);
+  line-height: var(--body-m-regular-line-height);
+  letter-spacing: var(--body-m-regular-letter-spacing);
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
 
   /*
    * One focus ring for the whole app. ODS components draw their own on top of
@@ -69,6 +109,10 @@
   :focus-visible {
     outline: 2px solid var(--colours-basic-accent);
     outline-offset: 2px;
+  }
+
+  body {
+    margin: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {

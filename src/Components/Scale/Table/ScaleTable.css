@@ -1,0 +1,289 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * Upstream styled a shadow-less custom element: `.table th`, `.table tbody tr`
+ * and friends were global. Every rule below is scoped to the port's
+ * .scale-table root so those very generic selectors cannot reach the rest of
+ * the dashboard.
+ *
+ * Lengths that upstream wrote as bare pixels are expressed with the token of
+ * the same value (8px = space-04, 12px = space-05, 16px = space-06,
+ * 32px = space-10) so the sizes stay on the design scale.
+ */
+
+/* The custom properties the rules below read, on the root as upstream's
+   `scale-table {` block declared them. */
+.scale-table {
+  --table-radius: var(--telekom-radius-standard) var(--telekom-radius-standard)
+    0 0;
+  --table-background: var(--telekom-color-ui-state-fill-standard);
+  --table-color: var(--telekom-color-text-and-icon-standard);
+  --table-color-hover: var(--telekom-color-text-and-icon-primary-hovered);
+  --table-color-active: var(--telekom-color-text-and-icon-primary-pressed);
+  --table-font-size: var(--telekom-typography-font-size-small);
+  --table-font-weight: var(--telekom-typography-font-weight-bold);
+
+  --table-spacing-tbody-td: var(--telekom-spacing-composition-space-06)
+    var(--telekom-spacing-composition-space-04);
+  --table-border-bottom-tbody-td: var(--telekom-spacing-composition-space-01)
+    solid var(--telekom-color-ui-faint);
+  --table-background-tbody: var(--telekom-color-ui-state-fill-standard);
+  --table-background-tbody-tr-hover: var(--telekom-color-ui-state-fill-hovered);
+  --table-background-tfoot: var(--telekom-color-ui-state-fill-standard);
+  --table-border-bottom-tfoot-td: var(--telekom-spacing-composition-space-01)
+    solid var(--telekom-color-ui-extra-strong);
+
+  --table-spacing-th-sortable: 0 0 0 0;
+  --table-background-th-sortable-hover: var(--telekom-color-ui-subtle);
+  --table-background-th-sortable-active: var(--telekom-color-ui-faint);
+  --table-box-shadow-th-sortable-focus: inset 0 0 0
+    var(--telekom-spacing-composition-space-02)
+    var(--telekom-color-functional-focus-standard);
+  --table-background-tr-striped: var(--telekom-color-ui-subtle);
+  --table-padding: var(--telekom-spacing-composition-space-00)
+    var(--telekom-spacing-composition-space-04);
+
+  /* The wrapper is the scroll container, exactly like the custom element was:
+     a wide table scrolls inside the card instead of widening the page. */
+  display: block;
+  overflow: auto;
+  border-radius: var(--table-radius);
+  background: var(--table-background);
+  color: var(--table-color);
+}
+
+/* Cell rhythm and the one-line default are inherited from the wrapper, which
+   is where the shadow-less upstream component put them. */
+.scale-table table {
+  width: 100%;
+  white-space: nowrap;
+  border-spacing: 0;
+  border-collapse: collapse;
+}
+
+/* Header row: 12px bold label on the subtle surface, 32px line box, 8px inset. */
+.scale-table th {
+  padding: var(--table-padding);
+  text-align: left;
+  line-height: var(--telekom-spacing-composition-space-10);
+  color: var(--table-color);
+  font-size: var(--table-font-size);
+  background: var(--telekom-color-background-surface-subtle);
+}
+
+/* Body cells start from the same inset the header carries. */
+.scale-table td {
+  padding: var(--table-padding);
+}
+
+/* The dashboard tables use the compact 8px cell inset; the more specific
+   selector beats the row above exactly as it did upstream. */
+.scale-table tbody tr td {
+  padding: var(--telekom-spacing-composition-space-04);
+}
+
+/* One hairline under every body cell, in the faint border token. */
+.scale-table tbody td {
+  border-bottom: var(--table-border-bottom-tbody-td);
+}
+
+/* The trailing cell is pulled closer to the card edge than the leading one. */
+.scale-table thead tr th:last-of-type,
+.scale-table tbody tr td:last-of-type,
+.scale-table tfoot tr td:last-of-type {
+  padding-right: var(--telekom-spacing-composition-space-05);
+}
+
+/* The summary keeps the standard surface so it reads as part of the table. */
+.scale-table tfoot {
+  background: var(--table-background-tfoot);
+}
+
+/* Body surface is explicit, as upstream set it on the section. */
+.scale-table tbody {
+  background: var(--table-background-tbody);
+}
+
+/* Summary cells: compact inset, bold text, strong rule under the footer. */
+.scale-table tfoot tr td {
+  padding: var(--telekom-spacing-composition-space-04);
+  font-weight: var(--table-font-weight);
+  border-bottom: var(--table-border-bottom-tfoot-td);
+}
+
+/* Row hover tint: the caller owns the rows, so this cannot be a utility. */
+.scale-table tbody tr:hover {
+  background: var(--table-background-tbody-tr-hover);
+}
+
+/* Zebra striping. As upstream, it intentionally outranks the hover tint on
+   even rows; the two rules keep their original specificity. */
+.scale-table.table--striped table tr:nth-child(even) {
+  background: var(--table-background-tr-striped);
+}
+
+/* Roomier cell inset for the deprecated `size="default"`; the component only
+   adds the class when the prop is set. */
+.scale-table.table--size-default tbody tr td {
+  padding: var(--table-spacing-tbody-td);
+}
+
+/* ---------------------------------------------------------------------------
+ * Sortable headers
+ *
+ * The whole cell is the hit area. Upstream dropped the cell padding so the
+ * sort arrow sits flush against the label and gave the cell hover/active
+ * backgrounds; none of that can be expressed on th elements React does not
+ * own.
+ * ------------------------------------------------------------------------- */
+
+.scale-table.table--sortable th {
+  cursor: pointer;
+  padding: var(--table-spacing-th-sortable);
+  padding-right: 0;
+}
+
+/* Hover makes the whole cell one hit area and drops the inline inset. */
+.scale-table.table--sortable th:hover {
+  padding: var(--table-spacing-th-sortable);
+  background: var(--table-background-th-sortable-hover);
+}
+
+/* Pressed uses the stronger fill. */
+.scale-table.table--sortable th:active {
+  background: var(--table-background-th-sortable-active);
+}
+
+/* Replaces the dropped outline with an inset ring, so keyboard users still
+   see where they are inside the header row. */
+.scale-table.table--sortable th:focus {
+  outline: none;
+}
+
+/* Keyboard focus draws the inset ring upstream attached to :focus. */
+.scale-table.table--sortable th:focus-visible {
+  box-shadow: var(--table-box-shadow-th-sortable-focus);
+  border-radius: var(--table-radius);
+}
+
+/* Columns that are not sortable keep the default cell padding and never show
+   an arrow, even though the indicator markup is injected into every th. */
+.scale-table.table--sortable th:not([aria-sort]) {
+  padding: var(--table-padding);
+  padding-right: var(--telekom-spacing-composition-space-07);
+}
+
+/* Non-sortable columns never show the injected arrows. */
+.scale-table.table--sortable th:not([aria-sort]) .scale-sort-indicator {
+  display: none;
+}
+
+/* Hovering a non-sortable header restores only the inline inset. */
+.scale-table.table--sortable th:not([aria-sort]):hover {
+  padding: 0 var(--telekom-spacing-composition-space-04) 0 0;
+}
+
+/* `aria-sort="none"` is a sortable column that is currently unsorted. */
+.scale-table.table--sortable th[aria-sort="none"] {
+  padding: var(--table-padding);
+  padding-right: var(--telekom-spacing-composition-space-05);
+}
+
+/* Unsorted sortable columns keep the arrow hidden until hover. */
+.scale-table.table--sortable th[aria-sort="none"] .scale-sort-indicator {
+  display: none;
+}
+
+/* Hovering an unsorted column previews the arrow again, which is what upstream's
+   late `th:hover .scale-sort-indicator { display: inline-block }` did; the hover
+   colour rule above then paints the ascending glyph. Repeating the display here
+   keeps the preview without also restoring the cell padding on hover. */
+.scale-table.table--sortable th:hover .scale-sort-indicator {
+  display: inline-block;
+}
+
+/* Hover drops the padding so the preview arrow aligns with the label. */
+.scale-table.table--sortable th[aria-sort="none"]:hover {
+  padding: var(--table-spacing-th-sortable);
+}
+
+/* Header cells flagged `aria-disabled` are not interactive. */
+.scale-table.table--sortable th[aria-disabled] {
+  padding: var(--table-padding);
+  pointer-events: none;
+}
+
+/* The 16px box that holds both arrows; only one of them is painted. */
+.scale-table.table--sortable th .scale-sort-indicator {
+  width: var(--telekom-spacing-composition-space-06);
+  height: var(--telekom-spacing-composition-space-06);
+  margin: 0 0 0 var(--telekom-spacing-composition-space-03);
+  display: inline-block;
+  position: relative;
+  color: transparent;
+}
+
+/* Both arrows are stacked on the same spot and inherit the transparent ink
+   above until an aria-sort/hover rule paints one of them. */
+.scale-table.table--sortable th .scale-sort-indicator-icon {
+  position: absolute;
+  top: var(--telekom-spacing-composition-space-03);
+  left: 0;
+  width: var(--telekom-spacing-composition-space-06);
+  height: var(--telekom-spacing-composition-space-06);
+  display: inline-flex;
+}
+
+/* Hovering any sortable column previews the ascending arrow. */
+.scale-table.table--sortable th:hover .scale-sort-indicator-icon.up {
+  color: var(--table-color-hover);
+}
+
+/* Ascending: the up arrow is the active one, in the standard, hover and
+   pressed ink of the header row. */
+.scale-table.table--sortable
+  th[aria-sort="ascending"]
+  .scale-sort-indicator-icon.up {
+  color: var(--table-color);
+}
+
+.scale-table.table--sortable
+  th[aria-sort="ascending"]:hover
+  .scale-sort-indicator-icon.up {
+  color: var(--table-color-hover);
+}
+
+.scale-table.table--sortable
+  th[aria-sort="ascending"]:active
+  .scale-sort-indicator-icon.up {
+  color: var(--table-color-active);
+}
+
+/* Descending: the down arrow is the active one; the up arrow stays
+   transparent because the `color: transparent` above outlives these rules. */
+.scale-table.table--sortable
+  th[aria-sort="descending"]
+  .scale-sort-indicator-icon.down {
+  color: var(--table-color);
+}
+
+.scale-table.table--sortable
+  th[aria-sort="descending"]:hover
+  .scale-sort-indicator-icon.down {
+  color: var(--table-color-hover);
+}
+
+.scale-table.table--sortable
+  th[aria-sort="descending"]:active
+  .scale-sort-indicator-icon.down {
+  color: var(--table-color-active);
+}

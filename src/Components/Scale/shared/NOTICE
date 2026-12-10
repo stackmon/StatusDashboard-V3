@@ -1,0 +1,7 @@
+Scale https://github.com/telekom/scale
+
+Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+
+This directory contains a React port derived from @telekom/scale-components 3.0.0-beta.162.
+The original source is licensed under the Mozilla Public License, v. 2.0.
+A copy of the license is in LICENSE and the original authors are listed in AUTHORS.

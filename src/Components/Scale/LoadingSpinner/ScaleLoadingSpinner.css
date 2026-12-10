@@ -1,0 +1,213 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * Why this file still exists (Tailwind is the default for this port):
+ *
+ * - The host declares the size/spacing/colour custom properties that the two
+ *   nested SVG circles read; Tailwind cannot scope variables to a host.
+ * - @keyframes rotate/dash and the SVG stroke-dasharray animation cannot be
+ *   expressed as utilities.
+ * - forced-colors overrides and the ::slotted-style descendant selectors are
+ *   state/system rules; keeping them here is clearer than arbitrary variants.
+ * - :where() zeroes host specificity so a caller's className can override the
+ *   host display, matching document styles over :host in the web component.
+ */
+
+:where(.scale-loading-spinner) {
+  display: inline-flex;
+  --size-outer-small: 24px;
+  --size-outer-large: 48px;
+  --size-inner-small: 24px;
+  --size-inner-large: 48px;
+
+  --line-height-size-small: 24px;
+  --line-height-size-large: 48px;
+
+  --font: var(--telekom-text-style-ui-bold);
+
+  --color-circle-primary: var(--telekom-color-primary-standard);
+  --color-circle-primary-inner: var(--telekom-color-ui-subtle);
+  --color-text-primary: var(--telekom-color-text-and-icon-additional);
+  --color-circle-white: var(--telekom-color-ui-base);
+  --color-circle-white-inner: var(--telekom-color-ui-regular);
+  --color-text-white: var(--telekom-color-text-and-icon-white-standard);
+
+  --spacing-vertical: var(--telekom-spacing-composition-space-05);
+  --spacing-horizontal: var(--telekom-spacing-composition-space-06);
+}
+
+/* Visually hidden live label. Kept in CSS (instead of the Tailwind sr-only
+   utility) so the exact -10000px offset from the source is preserved. */
+.sr-only {
+  position: absolute;
+  left: -10000px;
+  overflow: hidden;
+}
+
+/* Inner flex track. */
+.spinner {
+  display: inline-flex;
+  align-items: center;
+}
+
+.spinner.spinner--alignment-vertical {
+  flex-direction: column;
+}
+
+.spinner .spinner__text {
+  font: var(--telekom-text-style-ui-bold);
+  color: var(--color-text-primary);
+}
+
+.spinner.spinner--variant-white .spinner__text {
+  color: var(--color-text-white);
+}
+
+.spinner.spinner--alignment-horizontal .spinner__text {
+  display: flex;
+  align-self: center;
+  margin-left: var(--spacing-horizontal);
+}
+
+.spinner.spinner--alignment-horizontal.spinner--size-small .spinner__text {
+  line-height: var(--line-height-size-small);
+}
+
+.spinner.spinner--alignment-horizontal.spinner--size-large .spinner__text {
+  line-height: var(--line-height-size-large);
+}
+
+.spinner.spinner--alignment-vertical .spinner__text {
+  margin-top: var(--spacing-vertical);
+}
+
+/* The container is the fixed square that both SVG circles are centred in. */
+.spinner.spinner--alignment-vertical.spinner--size-small .spinner__container {
+  height: var(--size-inner-small);
+  width: var(--size-inner-small);
+}
+
+.spinner.spinner--alignment-vertical.spinner--size-large .spinner__container {
+  height: var(--size-outer-large);
+  width: var(--size-outer-large);
+}
+
+.spinner.spinner--alignment-horizontal.spinner--size-small .spinner__container {
+  height: var(--size-inner-small);
+  width: var(--size-inner-small);
+  text-align: left;
+}
+
+.spinner.spinner--alignment-horizontal.spinner--size-large .spinner__container {
+  height: var(--size-outer-large);
+  width: var(--size-outer-large);
+  text-align: left;
+}
+
+.spinner .spinner__container {
+  align-items: center;
+  display: inline-flex;
+}
+
+/* Both circles are absolutely stacked and share the rotate keyframe; the
+   foreground circle additionally runs the dash keyframe below. */
+.spinner .spinner__container .spinner__circle {
+  animation: rotate 2s linear infinite;
+  z-index: 2;
+  position: absolute;
+  width: var(--size-inner-small);
+  height: var(--size-inner-small);
+}
+
+.spinner .spinner__container .spinner__circle-background {
+  animation: rotate 2s linear infinite;
+  position: absolute;
+  width: var(--size-outer-small);
+  height: var(--size-outer-small);
+}
+
+.spinner.spinner--size-large .spinner__container .spinner__circle-background {
+  width: var(--size-outer-large);
+  height: var(--size-outer-large);
+}
+
+.spinner.spinner--size-large .spinner__container .spinner__circle {
+  width: var(--size-inner-large);
+  height: var(--size-inner-large);
+}
+
+.spinner.spinner--variant-white
+  .spinner__container
+  .spinner__circle-background
+  .path {
+  stroke: var(--color-circle-white-inner);
+}
+
+.spinner .spinner__container .spinner__circle-background .path {
+  stroke: var(--color-circle-primary-inner);
+}
+
+/* Literal white is intentional: the white variant must stay white on dark
+   surfaces and in forced-colors mode; the --telekom-color-ui-base token flips
+   with the colour scheme and would lose that contrast. */
+.spinner.spinner--variant-white .spinner__container .spinner__circle .path {
+  stroke: white;
+}
+
+.spinner .spinner__container .spinner__circle .path {
+  animation: dash 1.5s ease-in-out infinite;
+  stroke: var(--color-circle-primary);
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dash {
+  0% {
+    stroke-dasharray: 1, 150;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -124;
+  }
+}
+
+/* Forced-colors keeps the ring visible by dropping the track and forcing the
+   foreground stroke, mirroring the source's high-contrast fallback. */
+@media screen and (forced-colors: active), (-ms-high-contrast: active) {
+  .spinner .spinner__container .spinner__circle-background .path {
+    stroke: none;
+  }
+
+  .spinner .spinner__container .spinner__circle .path {
+    stroke: white;
+  }
+
+  .spinner.spinner--variant-white
+    .spinner__container
+    .spinner__circle-background
+    .path {
+    stroke: none;
+  }
+
+  .spinner.spinner--variant-white .spinner__container .spinner__circle .path {
+    stroke: white;
+  }
+}

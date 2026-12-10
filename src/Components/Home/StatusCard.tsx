@@ -31,8 +31,8 @@ export function StatusCard({ Category, Region }: IStatusCard) {
   }
 
   return (
-    <section className="flex h-fit flex-col rounded-ods-md border border-ods-border bg-ods-surface p-5">
-      <h3 className="text-xl font-medium text-ods-text">{Category.Name}</h3>
+    <section className="flex h-fit flex-col rounded-2xl bg-ods-card p-6 shadow-ods-card ring-1 ring-black/5">
+      <h3 className="text-[1.375rem] font-medium leading-tight text-ods-text">{Category.Name}</h3>
 
       <ODSDivider spacing />
 

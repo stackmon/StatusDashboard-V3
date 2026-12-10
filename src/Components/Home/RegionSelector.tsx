@@ -20,7 +20,7 @@ export function RegionSelector({ Title, Regions, Value, OnChange }: IRegionSelec
   return (
     <section className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <h2 className="text-2xl font-medium text-ods-text">{Title}</h2>
+        <h2 className="text-[1.75rem] font-medium leading-tight text-ods-text">{Title}</h2>
 
         <SegmentedControl
           label="Region"

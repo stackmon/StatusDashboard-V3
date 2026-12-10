@@ -24,7 +24,7 @@ export function EventCard({ Event }: { Event: Models.IEvent }) {
   const currentUserId = useCurrentUserId();
 
   return (
-    <section className="flex flex-col gap-6 rounded-2xl bg-ods-card p-5 shadow-ods-card ring-1 ring-black/5 md:p-7">
+    <section className="flex flex-col gap-6 rounded-md bg-white px-3.5 py-5 shadow-md md:px-8 md:py-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 items-start gap-3">
           <Indicator Type={Event.Type} />

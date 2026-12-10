@@ -16,16 +16,6 @@
 @theme {
   --font-sans: "TeleNeo Var", ui-sans-serif, system-ui, sans-serif;
 
-  /*
-   * The dashboard reads as a light-grey page with white cards on top; the ODS
-   * `background` token is pure white, so the page and the card surfaces are
-   * separated explicitly here instead of relying on the card tint.
-   */
-  --color-ods-page: var(--colours-shades-neutral-shades-50);
-  --color-ods-card: var(--colours-basic-background);
-  --shadow-ods-card: 0 1px 2px rgb(16 24 40 / 4%), 0 12px 28px -18px rgb(16 24 40 / 22%);
-  --shadow-ods-raised: 0 1px 2px rgb(16 24 40 / 6%), 0 18px 44px -20px rgb(16 24 40 / 26%);
-
   --color-ods-background: var(--colours-basic-background);
   --color-ods-background-subtle: var(--colours-basic-background-subtle);
   --color-ods-surface: var(--colours-basic-background-card);
@@ -100,7 +90,8 @@
  */
 html,
 body {
-  background-color: var(--color-ods-page);
+  /* Tailwind zinc-50, which is the surface the reference dashboard sits on. */
+  background-color: var(--color-zinc-50);
   color: var(--colours-basic-text);
   font-family: var(--body-m-regular-font-family);
   font-size: var(--body-m-regular-font-size);
@@ -142,20 +133,18 @@ img {
   image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
 }
-
 /*
  * ---------------------------------------------------------------------------
- * ODS component refinements
+ * ODS component refinements, pixel-matched to the Scale dashboard
  * ---------------------------------------------------------------------------
  * ODS ships its component CSS unlayered, so the only way to adjust it is an
- * unlayered block of our own. The README documents that escape hatch; keeping
- * every override here means the pages stay free of `!` utilities.
+ * unlayered block of our own. Every override stays in this one place.
  *
- * The table needs it most. Stock ODSTable draws a heavy rounded box around
- * itself, a mid-grey rule under the header, bold body labels and no separation
- * between rows, which reads like a spreadsheet dropped into a card. The
- * dashboard wants the opposite: the card is the surface, the header is a quiet
- * band, cell text is regular weight and rows are separated by a hairline.
+ * The reference site (status.otc-service.com) draws its event table as a plain
+ * white surface: a 54px row, zebra striping on the neutral 100 token, a 16px
+ * bold header in 65% body ink and no cell rules at all. Stock ODSTable does the
+ * opposite, so the numbers below come from measuring that page, and every colour
+ * is an ODS token rather than a literal.
  */
 .ODSTable-Wrapper {
   border: 0 !important;
@@ -164,48 +153,59 @@ img {
 
 .ODSTable-Wrapper table {
   border-collapse: collapse;
+  width: 100%;
 }
 
 .ODSTable-Wrapper thead th {
-  background: var(--colours-shades-neutral-shades-50) !important;
+  background: transparent !important;
   border: 0 !important;
-  border-bottom: 1px solid var(--colours-shades-neutral-shades-200) !important;
-  color: var(--colours-basic-text-recessive) !important;
-  font-size: 0.8125rem !important;
-  font-weight: 500 !important;
+  border-bottom: 1px solid var(--colours-shades-neutral-shades-100) !important;
+  color: color-mix(in srgb, var(--colours-basic-text) 65%, var(--colours-basic-background)) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.ODSTable-Wrapper thead th:first-child {
+  padding-left: 1.5rem !important;
 }
 
 .ODSTable-Wrapper tbody td,
 .ODSTable-Wrapper tbody th {
   border: 0 !important;
-  border-bottom: 1px solid rgb(0 0 0 / 7%) !important;
-  font-size: 0.9375rem !important;
+  font-size: 1rem !important;
   font-weight: 400 !important;
+  height: 54px;
+  padding: 0 1rem !important;
 }
 
-.ODSTable-Wrapper tbody tr:last-child td,
-.ODSTable-Wrapper tbody tr:last-child th {
-  border-bottom: 0 !important;
+.ODSTable-Wrapper tbody td:first-child,
+.ODSTable-Wrapper tbody th:first-child {
+  padding-left: 1.5rem !important;
 }
 
-.ODSTable-Wrapper tbody tr:hover td,
-.ODSTable-Wrapper tbody tr:hover th {
-  background: var(--colours-shades-neutral-shades-50) !important;
+.ODSTable-Wrapper tbody tr:nth-child(even) > td,
+.ODSTable-Wrapper tbody tr:nth-child(even) > th {
+  background: var(--colours-shades-neutral-shades-100) !important;
 }
 
-/* ODS sets every label cell to 700; the table reads much quieter at 400. */
+.ODSTable-Wrapper tbody tr:hover > td,
+.ODSTable-Wrapper tbody tr:hover > th {
+  background: var(--colours-shades-neutral-shades-200) !important;
+}
+
+/* ODS sets every label cell to 700; the reference table is regular weight. */
 .ODSTableRowCell-Label,
 .ODSTableRowCell-LabelContainer {
   font-weight: 400 !important;
 }
 
-/* The pagination footer sits inside the card, so it does not need its own frame. */
 .ODSTable-Pagination {
-  border-top: 1px solid rgb(0 0 0 / 7%) !important;
+  border-top: 1px solid var(--colours-shades-neutral-shades-100) !important;
 }
 
-/* ODS frames its inputs with the strong stroke token (black). On a light
-   dashboard the controls read better with the quieter neutral. */
+/* ODS frames its inputs with the strong stroke token (black); the reference
+   controls use the quiet neutral. */
 .ODSTextField-InputField,
 .ODSDropdownSelect-InputField,
 .ODSDatePicker-InputField {
@@ -219,4 +219,17 @@ img {
   .ODSTable-Wrapper table {
     min-width: 900px;
   }
+}
+
+.ODSTable-Wrapper thead tr {
+  background: transparent !important;
+}
+
+/* ODS paints a grey chip behind every header label; the reference header is plain text. */
+.ODSTable-Wrapper thead th > div,
+.ODSTable-Wrapper thead th > div > div,
+.ODSTable-Wrapper thead th > div > div > div {
+  background: transparent !important;
+  padding: 0 !important;
+  min-height: 0 !important;
 }

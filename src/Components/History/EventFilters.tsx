@@ -76,7 +76,7 @@ export function EventFilters({
   ];
 
   return (
-    <section className="rounded-ods-md border border-ods-border bg-ods-surface p-5">
+    <section className="rounded-lg bg-white p-5 shadow-md">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <ODSTextField
           labelText="Start Date"

@@ -1,4 +1,3 @@
-import { ODSDivider } from "@telekom-ods/react-ui-kit";
 import { Models } from "~/Services/Status.Models";
 import { SegmentedControl } from "~/Components/Ui/SegmentedControl";
 
@@ -18,9 +17,9 @@ interface IRegionSelector {
  */
 export function RegionSelector({ Title, Regions, Value, OnChange }: IRegionSelector) {
   return (
-    <section className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <h2 className="text-[1.75rem] font-medium leading-tight text-ods-text">{Title}</h2>
+    <section className="flex flex-col">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-black/10 pb-1">
+        <h2 className="text-3xl font-medium leading-tight text-slate-800">{Title}</h2>
 
         <SegmentedControl
           label="Region"
@@ -32,8 +31,6 @@ export function RegionSelector({ Title, Regions, Value, OnChange }: IRegionSelec
           }}
         />
       </div>
-
-      <ODSDivider />
     </section>
   );
 }

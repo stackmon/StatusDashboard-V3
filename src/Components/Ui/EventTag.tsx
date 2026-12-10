@@ -1,48 +1,18 @@
 import { EventType } from "~/Components/Event/Enums";
 import { cn } from "./cn";
 
-interface ITone {
-  surface: string;
-  ink: string;
-}
-
 /*
- * The ink is the ODS body text colour rather than the strong functional tone:
- * measured against the tinted surfaces, the strong tones land around 4:1 and
- * axe flags them, while black clears every one of them several times over.
+ * The reference dashboard marks event types with Scale's solid tag colours.
+ * These map onto the Tailwind palette rather than new literals: black for
+ * information, yellow-300 / orange-400 / cyan-400 for minor, major and
+ * maintenance, and red-700 for an outage so white type clears AA on it.
  */
-const Ink = "var(--colours-basic-text)";
-
-const Neutral: ITone = {
-  surface: "var(--colours-shades-neutral-shades-200)",
-  ink: "var(--colours-basic-text)",
-};
-
-/**
- * ODS tags only carry a semantic mode, but the dashboard separates minor,
- * major, outage, maintenance and information by colour. Each one is mapped onto
- * an ODS functional pair — the light `subtle` surface with the matching strong
- * ink — so the hue survives without a second palette, and every label keeps
- * readable contrast on the card surface.
- */
-const Tones: Record<string, ITone> = {
-  [EventType.Minor]: {
-    surface: "var(--colours-functional-warning-subtle)",
-    ink: Ink,
-  },
-  [EventType.Major]: {
-    surface: "color-mix(in srgb, var(--colours-functional-notification-notification) 16%, var(--colours-basic-background))",
-    ink: Ink,
-  },
-  [EventType.Outage]: {
-    surface: "color-mix(in srgb, var(--colours-functional-destructive-standard) 16%, var(--colours-basic-background))",
-    ink: Ink,
-  },
-  [EventType.Maintenance]: {
-    surface: "var(--colours-functional-informational-subtle)",
-    ink: Ink,
-  },
-  [EventType.Information]: Neutral,
+const Tones: Record<string, string> = {
+  [EventType.Information]: "bg-black text-white",
+  [EventType.Minor]: "bg-yellow-300 text-black",
+  [EventType.Major]: "bg-orange-400 text-black",
+  [EventType.Outage]: "bg-red-700 text-white",
+  [EventType.Maintenance]: "bg-cyan-400 text-black",
 };
 
 interface IEventTag {
@@ -53,18 +23,16 @@ interface IEventTag {
 /**
  * @author Aloento
  * @since 1.8.0
- * @version 1.1.0
+ * @version 2.1.0
  */
 export function EventTag({ Type, className }: IEventTag) {
-  const tone = Tones[Type] ?? Neutral;
-
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center whitespace-nowrap rounded-ods-sm px-2.5 py-1 text-xs font-medium",
+        "inline-flex w-fit items-center whitespace-nowrap rounded px-2 py-0.5 text-xs font-bold",
+        Tones[Type] ?? Tones[EventType.Information],
         className
       )}
-      style={{ background: tone.surface, color: tone.ink }}
     >
       {Type}
     </span>

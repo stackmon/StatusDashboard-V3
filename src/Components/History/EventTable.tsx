@@ -111,9 +111,9 @@ export function EventTable({
   }
 
   return (
-    <section className="flex min-h-0 flex-col overflow-hidden rounded-2xl bg-ods-card shadow-ods-card ring-1 ring-black/5">
-      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 pb-2 pt-6">
-        <h2 className="text-[1.375rem] font-medium leading-tight text-ods-text">{heading}</h2>
+    <section className="flex min-h-0 flex-col overflow-hidden rounded-lg bg-white shadow-md">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-4">
+        <h2 className="text-base font-bold text-ods-text">{heading}</h2>
 
         <label className="flex items-center gap-2 text-sm text-ods-text-recessive">
           Rows per page
@@ -210,16 +210,17 @@ export function EventTable({
 
                 <ODSTableRowCell
                   className="whitespace-nowrap"
-                  type="action"
+                  type="slot"
                   alignment="right"
-                  actionProps={{
-                    label: `Open event ${event.Id}`,
-                    as: "a",
-                    href: `/Event/${event.Id}`,
-                    variant: "ghost",
-                    size: "small",
-                    buttonIcon: <ODSArrowRight />,
-                  }}
+                  contentSlot={
+                    <a
+                      href={`/Event/${event.Id}`}
+                      aria-label={`Open event ${event.Id}`}
+                      className="inline-flex h-8 w-11 items-center justify-center rounded-lg border border-black/20 text-ods-text transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
+                    >
+                      <ODSArrowRight className="size-4 -rotate-45" aria-hidden />
+                    </a>
+                  }
                 />
               </ODSTableRow>
             ))}

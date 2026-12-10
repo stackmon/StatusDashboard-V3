@@ -94,7 +94,7 @@ export function ServiceItem({ RegionService }: IServiceItem) {
   }, [DB, RegionService, auth.isAuthenticated]);
 
   return (
-    <li className="flex items-center py-1.5">
+    <li className="flex items-center py-2.5">
       {future ? (
         <a className="flex h-6 items-center" href={`/Event/${nonInfoId}`}>
           <span className="relative inline-flex">

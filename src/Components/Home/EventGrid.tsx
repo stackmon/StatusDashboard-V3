@@ -195,9 +195,9 @@ export function EventGrid() {
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl bg-ods-card shadow-ods-card ring-1 ring-black/5">
-      <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-6 pb-2 pt-6">
-        <h2 className="text-[1.375rem] font-medium leading-tight text-ods-text">Current Events</h2>
+    <section className="overflow-hidden rounded-lg bg-white shadow-md">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 py-4">
+        <h2 className="text-base font-bold text-ods-text">Current Events</h2>
         <p className="text-sm text-ods-text-recessive">
           {rows.length === 0 ? "Nothing active" : `${rows.length} active`}
         </p>
@@ -260,20 +260,21 @@ export function EventGrid() {
                 />
 
                 <ODSTableRowCell className="whitespace-nowrap" type="label" label={row.Regions} />
-                <ODSTableRowCell className="whitespace-nowrap" type="label" label={row.Services} />
+                <ODSTableRowCell type="label" label={row.Services} />
 
                 <ODSTableRowCell
                   className="whitespace-nowrap"
-                  type="action"
+                  type="slot"
                   alignment="right"
-                  actionProps={{
-                    label: `Open event ${row.Id}`,
-                    as: "a",
-                    href: `/Event/${row.Id}`,
-                    variant: "ghost",
-                    size: "small",
-                    buttonIcon: <ODSArrowRight />,
-                  }}
+                  contentSlot={
+                    <a
+                      href={`/Event/${row.Id}`}
+                      aria-label={`Open event ${row.Id}`}
+                      className="inline-flex h-8 w-11 items-center justify-center rounded-lg border border-black/20 text-ods-text transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
+                    >
+                      <ODSArrowRight className="size-4 -rotate-45" aria-hidden />
+                    </a>
+                  }
                 />
               </ODSTableRow>
             ))}

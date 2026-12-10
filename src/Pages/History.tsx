@@ -87,7 +87,6 @@ const Columns: IEventColumn[] = [
   {
     key: "service",
     label: "Service",
-    cellClassName: "whitespace-nowrap",
     render: (event) => {
       const services = servicesOf(event);
 

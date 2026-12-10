@@ -179,9 +179,16 @@ export function EventGrid() {
       type,
       showSortIndicator: true,
       onSort: (direction?: "asc" | "desc") => {
-        const fallback = key === "Start" ? "desc" : "asc";
-        const nextDirection = direction ?? (sort?.direction === "asc" ? "desc" : fallback);
-        setSort({ key, direction: nextDirection });
+        // ODS cycles sortedUp -> sortedDown -> unsorted. When it signals
+        // "unsorted" it passes no direction; that is the third click, which
+        // restores the #483 default order rather than starting over.
+        if (!direction && sort?.key === key) {
+          setSort(undefined);
+          setPage(0);
+          return;
+        }
+
+        setSort({ key, direction: direction ?? (key === "Start" ? "desc" : "asc") });
         setPage(0);
       },
     } as const;

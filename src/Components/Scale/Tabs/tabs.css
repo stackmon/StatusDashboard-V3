@@ -1,0 +1,22 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * shared/base.css resets every .scale-port descendant to content-box with an
+ * unlayered rule, so the Tailwind box-border utility cannot win. Upstream's
+ * tab header is border-box: 3rem total height, including 1.5rem vertical
+ * padding. Both selectors are needed because the header is a .scale-port host
+ * and also sits inside the nav's .scale-port.
+ */
+.scale-tab-header.scale-port,
+.scale-port .scale-tab-header {
+  box-sizing: border-box;
+}

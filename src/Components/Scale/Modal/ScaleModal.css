@@ -1,0 +1,166 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * Why this file still exists (Tailwind is the default for this port):
+ *
+ * - The three source widths are calc() expressions over the Scale spacing
+ *   tokens (6/8/12 x 3.5rem + 5/7/11 x 32px); they are size contracts and
+ *   would repeat an unreadable arbitrary value at every call site.
+ * - max-height needs a viewport rule plus a short-viewport media override;
+ *   both are layout contracts from the source.
+ * - The open/close animations are keyframes, and Radix Presence only waits
+ *   for the exit animation when it is declared as a CSS animation.
+ * - The scrolled header border and scrolled action-bar background depend on a
+ *   state class measured with ResizeObserver; they are state selectors.
+ * - forced-colors needs an explicit window border for high-contrast users.
+ *
+ * The layout (fixed overlay, flex centring, radii, surface, shadow) stays in
+ * Tailwind classes on the component. The window never sets position here, so
+ * the caller's class="absolute" keeps winning through tailwind-merge.
+ */
+
+:where(.scale-modal) {
+  --scale-modal-duration: 200ms;
+  --scale-modal-ease: var(--telekom-motion-easing-standard);
+  background-color: var(--telekom-color-background-backdrop);
+}
+
+.modal__window {
+  box-sizing: border-box;
+  max-height: calc(
+    100vh - 2 * var(--telekom-spacing-composition-space-19)
+  );
+}
+
+.modal__window--size-small {
+  max-width: calc(
+    6 * var(--telekom-spacing-unit-x14, 3.5rem) + 5 *
+      var(--telekom-spacing-composition-space-10)
+  );
+}
+
+.modal__window--size-default {
+  max-width: calc(
+    8 * var(--telekom-spacing-unit-x14, 3.5rem) + 7 *
+      var(--telekom-spacing-composition-space-10)
+  );
+}
+
+.modal__window--size-large {
+  max-width: calc(
+    12 * var(--telekom-spacing-unit-x14, 3.5rem) + 11 *
+      var(--telekom-spacing-composition-space-10)
+  );
+}
+
+.modal__heading {
+  margin: 0;
+  color: var(--telekom-color-text-and-icon-standard);
+  font-family: var(--telekom-typography-font-family-sans);
+  font-size: var(--telekom-typography-font-size-callout);
+  font-weight: var(--telekom-typography-font-weight-extra-bold);
+  line-height: var(--telekom-typography-line-spacing-tight);
+}
+
+.modal__body {
+  font: var(--telekom-text-style-body);
+}
+
+.modal__header--scrolled {
+  border-bottom: 1px solid var(--telekom-color-ui-subtle);
+}
+
+.modal__actions--scrolled {
+  background-color: var(--telekom-color-ui-subtle);
+}
+
+/* Animations ----------------------------------------------------------- */
+
+.scale-modal[data-state="open"] {
+  animation: scale-modal-overlay-in var(--scale-modal-duration)
+    var(--scale-modal-ease) both;
+}
+
+.scale-modal[data-state="closed"] {
+  animation: scale-modal-overlay-out var(--scale-modal-duration)
+    var(--scale-modal-ease) both;
+}
+
+.modal__window[data-state="open"] {
+  animation: scale-modal-window-in var(--scale-modal-duration)
+    var(--scale-modal-ease) both;
+  animation-delay: calc(var(--scale-modal-duration) * 0.5);
+}
+
+.modal__window[data-state="closed"] {
+  animation: scale-modal-window-out calc(var(--scale-modal-duration) * 0.7)
+    var(--scale-modal-ease) both;
+}
+
+@keyframes scale-modal-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-modal-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes scale-modal-window-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-modal-window-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* Short viewports: keep 24px of breathing room instead of the 160px desktop
+   reservation, exactly as the source's @media (max-height: 30em) block. */
+@media (max-height: 30em) {
+  .modal__window {
+    max-height: calc(100vh - 24px);
+  }
+}
+
+@media (forced-colors: active) {
+  .modal__window {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+  }
+
+  .modal__header--scrolled {
+    border-bottom-color: CanvasText;
+  }
+}

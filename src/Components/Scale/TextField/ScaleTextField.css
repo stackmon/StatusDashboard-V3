@@ -1,0 +1,369 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * Why this file still exists (Tailwind is the default for this port):
+ *
+ * - The control/label/meta state matrix (hover, focus, readonly, disabled,
+ *   danger/success/warning, floating label) is a complex state selector set;
+ *   keeping it here preserves the upstream token chain and avoids repeating
+ *   arbitrary values at every call site.
+ * - The floating label is a two-position transition driven by the component's
+ *   focus/value state; a React state class is simpler and cheaper than
+ *   duplicating the whole class string.
+ * - Number spinners, the WebKit calendar indicator and the Edge password
+ *   reveal are native pseudo-elements that utilities cannot reach.
+ * - forced-colors needs an explicit border because the source removed it for
+ *   readonly fields; high-contrast users still need the boundary.
+ *
+ * Geometry: 44px control (space-13), 1px border, 8px radius, the source's
+ * 18px/31px/4px/11px padding. The host restores content-box in shared/base.css,
+ * so every border-box element opts in here; a Tailwind utility would sit in a
+ * layer and lose against the unlayered .scale-port rule.
+ */
+
+:where(.scale-text-field) {
+  --tf-height: var(--telekom-spacing-composition-space-13);
+  --tf-radius: var(--telekom-radius-standard);
+  --tf-border: var(--telekom-color-ui-border-standard);
+  --tf-border-hover: var(--telekom-color-ui-border-hovered);
+  --tf-border-disabled: var(--telekom-color-ui-border-disabled);
+  --tf-fill-hover: var(--telekom-color-ui-state-fill-hovered);
+  --tf-focus: var(--telekom-color-functional-focus-standard);
+  --tf-text: var(--telekom-color-text-and-icon-standard);
+  --tf-label: var(--telekom-color-text-and-icon-additional);
+  --tf-disabled: var(--telekom-color-text-and-icon-disabled);
+  --tf-danger: var(--telekom-color-functional-danger-hovered);
+  --tf-success: var(--telekom-color-functional-success-standard);
+  --tf-warning: var(--telekom-color-functional-warning-standard);
+  --tf-transition: 200ms var(--telekom-motion-easing-standard);
+}
+
+.text-field {
+  position: relative;
+  width: 100%;
+}
+
+.text-field__control {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--tf-height);
+  min-height: var(--tf-height);
+  margin: 0;
+  padding: 1.125rem calc(2rem - 1px) 0.25rem calc(0.75rem - 1px);
+  font: var(--telekom-text-style-body);
+  color: var(--tf-text);
+  background: var(--telekom-color-ui-state-fill-standard);
+  border: var(--telekom-line-weight-standard) solid var(--tf-border);
+  border-radius: var(--tf-radius);
+  outline: none;
+  transition:
+    border-color var(--tf-transition),
+    background-color var(--tf-transition);
+}
+
+.text-field__control::placeholder {
+  color: var(--tf-label);
+}
+
+/* The label is the placeholder until the control has focus or a value, so the
+   native placeholder only appears once the label has floated out of the way. */
+.text-field--has-label .text-field__control::placeholder {
+  color: transparent;
+}
+
+.text-field--has-label .text-field__control:focus::placeholder {
+  color: var(--tf-label);
+}
+
+/* hideLabelVisually removes the visible label, so the placeholder has to take
+   over the empty-state hint. */
+.text-field--hide-label .text-field__control::placeholder {
+  color: var(--tf-label);
+}
+
+.text-field__control:hover:not(:disabled):not(:read-only) {
+  border-color: var(--tf-border-hover);
+  background-color: var(--tf-fill-hover);
+}
+
+.text-field__control:focus {
+  border-color: var(--tf-border-hover);
+  outline: 2px solid var(--tf-focus);
+  outline-offset: 1px;
+}
+
+.text-field--readonly .text-field__control {
+  border-color: transparent;
+  background-color: var(--telekom-color-ui-disabled);
+  color: var(--tf-text);
+}
+
+.text-field--readonly .text-field__control:focus {
+  border-color: transparent;
+  background-color: var(--telekom-color-ui-disabled);
+}
+
+.text-field--disabled .text-field__control {
+  border-color: var(--tf-border-disabled);
+  background-color: transparent;
+  color: var(--tf-disabled);
+  cursor: not-allowed;
+}
+
+.text-field--disabled .text-field__control::placeholder {
+  color: var(--tf-disabled);
+}
+
+.text-field--transparent .text-field__control {
+  background-color: transparent;
+}
+
+/* Floating label ------------------------------------------------------- */
+
+.text-field__label {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.75rem;
+  z-index: 10;
+  max-width: calc(100% - 1.5rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--tf-label);
+  font-family: var(--telekom-typography-font-family-sans);
+  font-size: var(--telekom-typography-font-size-body);
+  font-weight: var(--telekom-typography-font-weight-medium);
+  line-height: 1;
+  transition:
+    top var(--tf-transition),
+    color var(--tf-transition),
+    font-size var(--tf-transition),
+    font-weight var(--tf-transition);
+}
+
+.text-field--floating .text-field__label {
+  top: calc(0.25rem + 1px);
+  font: var(--telekom-text-style-small-bold);
+}
+
+.text-field--has-prefix .text-field__label {
+  left: 3.25rem;
+  max-width: calc(100% - 4rem);
+}
+
+.text-field--readonly .text-field__label {
+  color: var(--tf-text);
+}
+
+.text-field--disabled .text-field__label {
+  color: var(--tf-disabled);
+}
+
+/* No label: the value is vertically centred instead of sitting on the label
+   baseline. hide-label keeps the source's compact 5px padding. */
+.text-field--no-label .text-field__control {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.text-field--hide-label .text-field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-field--hide-label .text-field__control {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+/* Meta row ------------------------------------------------------------- */
+
+.text-field--has-meta .text-field__control {
+  margin-bottom: 4px;
+}
+
+.text-field__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--telekom-spacing-composition-space-04);
+  margin-top: 4px;
+  color: var(--tf-text);
+}
+
+.text-field__helper {
+  min-width: 0;
+}
+
+.text-field__counter {
+  margin-left: auto;
+  color: var(--tf-text);
+  font: var(--telekom-text-style-small);
+  white-space: nowrap;
+}
+
+.text-field--invalid .text-field__counter,
+.text-field--variant-danger .text-field__counter {
+  color: var(--tf-danger);
+}
+
+/* Adornments ----------------------------------------------------------- */
+
+.text-field__prefix,
+.text-field__actions {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  color: var(--tf-label);
+}
+
+.text-field__prefix {
+  left: 12px;
+  pointer-events: none;
+}
+
+.text-field__actions {
+  right: 8px;
+  gap: 4px;
+}
+
+.text-field__suffix {
+  display: inline-flex;
+  align-items: center;
+  font: var(--telekom-text-style-body);
+  white-space: nowrap;
+}
+
+.text-field__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--tf-label);
+  background: transparent;
+  border: 0;
+  border-radius: var(--tf-radius);
+  cursor: pointer;
+  transition:
+    background-color var(--tf-transition),
+    color var(--tf-transition);
+}
+
+.text-field__action:hover {
+  color: var(--tf-text);
+  background-color: var(--tf-fill-hover);
+}
+
+.text-field__action:focus-visible {
+  outline: 2px solid var(--tf-focus);
+  outline-offset: 1px;
+}
+
+/* Validation variants -------------------------------------------------- */
+
+.text-field--variant-danger .text-field__control,
+.text-field--invalid .text-field__control {
+  border-width: 2px;
+  border-color: var(--tf-danger);
+}
+
+.text-field--variant-danger .text-field__control:hover:not(:disabled):not(:read-only),
+.text-field--variant-danger .text-field__control:focus,
+.text-field--invalid .text-field__control:hover:not(:disabled):not(:read-only),
+.text-field--invalid .text-field__control:focus {
+  border-color: var(--telekom-color-functional-danger-hovered);
+}
+
+.text-field--variant-success .text-field__control {
+  border-width: 2px;
+  border-color: var(--tf-success);
+}
+
+.text-field--variant-success .text-field__control:hover:not(:disabled):not(:read-only),
+.text-field--variant-success .text-field__control:focus {
+  border-color: var(--telekom-color-functional-success-hovered);
+}
+
+.text-field--variant-warning .text-field__control {
+  border-width: 2px;
+  border-color: var(--tf-warning);
+}
+
+.text-field--variant-warning .text-field__control:hover:not(:disabled):not(:read-only),
+.text-field--variant-warning .text-field__control:focus {
+  border-color: var(--telekom-color-functional-warning-hovered);
+}
+
+/* Native controls ------------------------------------------------------ */
+
+/* Upstream parks the native date picker glyph 12px from the control edge;
+   without this Chrome centres it after the date text. */
+.text-field__control[type="datetime-local"]::-webkit-calendar-picker-indicator,
+.text-field__control[type="time"]::-webkit-calendar-picker-indicator,
+.text-field__control[type="date"]::-webkit-calendar-picker-indicator,
+.text-field__control[type="week"]::-webkit-calendar-picker-indicator,
+.text-field__control[type="month"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  /* 12px inside the border, which is 1px thick in light DOM. */
+  right: 11px;
+}
+
+
+.text-field__control[type="number"]::-webkit-outer-spin-button,
+.text-field__control[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.text-field__control[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.text-field__control::-ms-reveal {
+  display: none;
+}
+
+/* High contrast: readonly fields have no border in the source, but without one
+   the field disappears entirely against the system background. */
+@media (forced-colors: active) {
+  .text-field__control {
+    color: CanvasText;
+    background-color: Field;
+  }
+
+  .text-field__control:read-only {
+    border: 1px solid CanvasText;
+  }
+
+  .text-field__control:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .text-field__label {
+    color: CanvasText;
+  }
+}

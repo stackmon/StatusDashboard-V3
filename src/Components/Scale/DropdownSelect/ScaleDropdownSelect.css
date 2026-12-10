@@ -1,0 +1,319 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * Why this file still exists (Tailwind is the default for this port):
+ *
+ * - The trigger/label state matrix (hover, open, focus, disabled, invalid,
+ *   floating label) is a complex state selector set; keeping it here preserves
+ *   the upstream token chain without repeating arbitrary values at each use.
+ * - The popup is portaled outside .scale-port, so its type, colours and
+ *   border-box reset cannot rely on the host; they are declared here.
+ * - Radix sets data-state on the popup; its enter/exit animation is a
+ *   keyframe pair, and Presence waits for that animation before unmounting.
+ * - The menu uses a CSS individual translate in the keyframes instead of
+ *   transform, because Radix Popper positions the popup with an inline
+ *   transform that an animated transform would overwrite.
+ * - The item highlight, checked checkmark placement and forced-colors borders
+ *   are state/native concerns; the source's 12px option padding, 30px checked
+ *   gutter and 300px max menu height are geometry contracts kept together.
+ */
+
+:where(.scale-dropdown-select) {
+  --sd-height: var(--telekom-spacing-composition-space-13);
+  --sd-radius: var(--telekom-radius-standard);
+  --sd-border: var(--telekom-color-ui-border-standard);
+  --sd-border-hover: var(--telekom-color-ui-border-hovered);
+  --sd-border-disabled: var(--telekom-color-ui-border-disabled);
+  --sd-fill-hover: var(--telekom-color-ui-state-fill-hovered);
+  --sd-focus: var(--telekom-color-functional-focus-standard);
+  --sd-text: var(--telekom-color-text-and-icon-standard);
+  --sd-label: var(--telekom-color-text-and-icon-additional);
+  --sd-disabled: var(--telekom-color-text-and-icon-disabled);
+  --sd-danger: var(--telekom-color-functional-danger-hovered);
+  --sd-transition: 200ms var(--telekom-motion-easing-standard);
+}
+
+.select {
+  position: relative;
+  width: 100%;
+}
+
+.select__trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--sd-height);
+  min-height: var(--sd-height);
+  margin: 0;
+  padding: 1.125rem calc(2rem - 1px) 0.25rem calc(0.75rem - 1px);
+  font: var(--telekom-text-style-body);
+  text-align: left;
+  color: var(--sd-text);
+  background-color: var(--telekom-color-ui-state-fill-standard);
+  border: var(--telekom-line-weight-standard) solid var(--sd-border);
+  border-radius: var(--sd-radius);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color var(--sd-transition),
+    background-color var(--sd-transition);
+}
+
+.select__trigger:hover:not(:disabled) {
+  border-color: var(--sd-border-hover);
+  background-color: var(--sd-fill-hover);
+}
+
+.select__trigger:focus-visible {
+  border-color: var(--sd-border-hover);
+  outline: 2px solid var(--sd-focus);
+  outline-offset: 1px;
+}
+
+.select--open .select__trigger {
+  border-color: var(--sd-border-hover);
+}
+
+.select--invalid .select__trigger {
+  border-width: 2px;
+  border-color: var(--sd-danger);
+}
+
+.select--invalid .select__trigger:hover:not(:disabled),
+.select--invalid .select__trigger:focus-visible {
+  border-color: var(--sd-danger);
+}
+
+.select--disabled .select__trigger {
+  color: var(--sd-disabled);
+  border-color: var(--sd-border-disabled);
+  background-color: transparent;
+  cursor: not-allowed;
+}
+
+.select__value {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select__trigger[data-placeholder] .select__value {
+  color: var(--sd-label);
+}
+
+.select__icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: flex;
+  color: var(--sd-text);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.select--disabled .select__icon {
+  color: var(--sd-disabled);
+}
+
+/* Floating label ------------------------------------------------------- */
+
+.select__label {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.75rem;
+  z-index: 10;
+  max-width: calc(100% - 2.75rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--sd-label);
+  font-family: var(--telekom-typography-font-family-sans);
+  font-size: var(--telekom-typography-font-size-body);
+  font-weight: var(--telekom-typography-font-weight-medium);
+  line-height: 1;
+  transition:
+    top var(--sd-transition),
+    color var(--sd-transition),
+    font-size var(--sd-transition),
+    font-weight var(--sd-transition);
+}
+
+.select--floating .select__label {
+  top: calc(0.25rem + 1px);
+  font: var(--telekom-text-style-small-bold);
+}
+
+.select--disabled .select__label {
+  color: var(--sd-disabled);
+}
+
+.select--no-label .select__trigger {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.select--hide-label .select__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Popup ---------------------------------------------------------------- */
+
+.select__listbox {
+  box-sizing: border-box;
+  z-index: 110;
+  overflow: hidden;
+  color: var(--telekom-color-text-and-icon-standard);
+  background-color: var(--telekom-color-background-surface);
+  border-radius: var(--telekom-radius-standard);
+  box-shadow: var(--telekom-shadow-raised-pressed);
+  font-family: var(--telekom-typography-font-family-sans);
+}
+
+.select__listbox[data-state="open"] {
+  animation: scale-select-in 150ms var(--telekom-motion-easing-standard);
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+
+.select__listbox[data-state="closed"] {
+  animation: scale-select-out 100ms var(--telekom-motion-easing-standard);
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+
+@keyframes scale-select-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes scale-select-out {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+.select__viewport {
+  max-height: 300px;
+  padding: 8px 0;
+  overflow-y: auto;
+}
+
+.select__empty {
+  padding: 12px;
+  color: var(--telekom-color-text-and-icon-additional);
+  font: var(--telekom-text-style-body);
+}
+
+/* Option --------------------------------------------------------------- */
+
+.select__item {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  font: var(--telekom-text-style-body);
+  color: var(--telekom-color-text-and-icon-standard);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.select__item[data-highlighted] {
+  background-color: var(--telekom-color-ui-state-fill-hovered);
+}
+
+.select__item:focus-visible {
+  border-radius: var(--telekom-radius-standard);
+  outline: 2px solid var(--telekom-color-functional-focus-standard);
+  outline-offset: -2px;
+}
+
+.select__item[data-state="checked"] {
+  padding-right: 30px;
+}
+
+.select__item[data-disabled] {
+  color: var(--telekom-color-text-and-icon-disabled);
+  cursor: not-allowed;
+}
+
+.select__item-affix {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  line-height: 1;
+}
+
+.select__item-label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.select__item-indicator {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: flex;
+  transform: translateY(-50%);
+}
+
+/* High contrast: the popup and options need explicit boundaries; the
+   selected checkmark remains the selection cue. */
+@media (forced-colors: active) {
+  .select__trigger {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background-color: Field;
+  }
+
+  .select__listbox {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+  }
+
+  .select__item[data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .select__item[data-disabled] {
+    color: GrayText;
+  }
+}

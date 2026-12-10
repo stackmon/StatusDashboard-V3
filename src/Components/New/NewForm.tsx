@@ -124,7 +124,9 @@ export function NewForm() {
                         rs => rs.Service === service && rs.Region === region
                       );
 
-                      const checked = !!regionService && State.services.includes(regionService);
+                      // Compare by id: a failed submit restores a structuredClone
+                      // of the DB, so object identity no longer matches.
+                      const checked = !!regionService && State.services.some(s => s.Id === regionService.Id);
 
                       return (
                         <td key={region.Id} className="border-b border-ods-stroke-subtle px-3 py-2 text-center">
@@ -142,7 +144,7 @@ export function NewForm() {
                                   return [...current, regionService!];
                                 }
 
-                                return current.filter(s => s !== regionService);
+                                return current.filter(s => s.Id !== regionService!.Id);
                               });
                             }}
                           />
@@ -169,7 +171,10 @@ export function NewForm() {
           inputProps={{
             type: "datetime-local",
             required: true,
-            onChange: (e) => Actions.setStart(new Date(e.target.value)),
+            onChange: (e) => {
+              // An emptied input fires with ""; new Date("") is Invalid Date.
+              if (e.target.value) Actions.setStart(new Date(e.target.value));
+            },
           }}
           supportMessageProps={Validation.start ? { mode: "error", helperText: Validation.start } : undefined}
         />
@@ -182,7 +187,9 @@ export function NewForm() {
             inputProps={{
               type: "datetime-local",
               required: State.type === EventType.Maintenance,
-              onChange: (e) => Actions.setEnd(new Date(e.target.value)),
+              onChange: (e) => {
+                if (e.target.value) Actions.setEnd(new Date(e.target.value));
+              },
             }}
             supportMessageProps={Validation.end ? { mode: "error", helperText: Validation.end } : undefined}
           />
@@ -208,6 +215,7 @@ export function NewForm() {
 
       <Dialog
         open={Validation.startNeedsConfirm}
+        blockClose={Loading}
         onOpenChange={(next) => {
           if (!next) Actions.dismissStartConfirm();
         }}
@@ -215,7 +223,7 @@ export function NewForm() {
         size="small"
         actions={
           <>
-            <ODSButton variant="secondary" label="Cancel" onClick={Actions.dismissStartConfirm} />
+            <ODSButton variant="secondary" label="Cancel" disabled={Loading} onClick={Actions.dismissStartConfirm} />
             <ODSButton variant="primary" label="Submit anyway" disabled={Loading} onClick={OnSubmit} />
           </>
         }

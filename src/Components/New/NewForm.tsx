@@ -90,6 +90,7 @@ export function NewForm() {
           <div
             role="region"
             aria-label="Affected services matrix"
+            aria-describedby="affected-services-message"
             tabIndex={0}
             className="max-h-72 overflow-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
           >
@@ -158,6 +159,7 @@ export function NewForm() {
           </div>
 
           <ODSSupportMessage
+            id="affected-services-message"
             className="mt-3"
             mode={Validation.services ? "error" : "informative"}
             helperText={Validation.services || `Selected ${State.services.length} services`}
@@ -239,7 +241,7 @@ export function NewForm() {
           </p>
 
           <p className="text-sm text-ods-text-recessive">
-            Recommended after: {dayjs().add(36, "hour").format("YYYY-MM-DD HH:mm")}
+            Recommended after: {dayjs(Validation.confirmThreshold).format("YYYY-MM-DD HH:mm")}
           </p>
         </div>
       </Dialog>

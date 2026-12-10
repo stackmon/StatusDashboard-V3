@@ -117,6 +117,8 @@ export function useNewForm() {
   const [valStart, setValStart] = useState<string>();
   const [isShortConfirmed, setIsShortConfirmed] = useState(false);
   const [startNeedsConfirm, setStartNeedsConfirm] = useState(false);
+  /** Captured when the 36-hour warning opens, so the dialog and the check agree. */
+  const [confirmThreshold, setConfirmThreshold] = useState<Date>();
 
   function dismissStartConfirm() {
     setStartNeedsConfirm(false);
@@ -126,6 +128,13 @@ export function useNewForm() {
   function setStart(value = start, options: { resetConfirm?: boolean } = {}) {
     const { resetConfirm = true } = options;
     let err: boolean = false;
+
+    // Guard here as well: a caller passing an emptied input would otherwise
+    // store an Invalid Date that every comparison below silently accepts.
+    if (!value || isNaN(value.getTime())) {
+      setValStart("Start Date is invalid.");
+      return false;
+    }
 
     const now = new Date();
     if (end && value > end) {
@@ -234,6 +243,7 @@ export function useNewForm() {
     const isShortMaintenanceStart = type === EventType.Maintenance && start < minMaintenanceStart;
 
     if (isShortMaintenanceStart && !isShortConfirmed) {
+      setConfirmThreshold(minMaintenanceStart);
       setStartNeedsConfirm(true);
       setIsShortConfirmed(true);
       return;
@@ -313,7 +323,19 @@ export function useNewForm() {
     },
   });
 
-  const submit = () => runAsync().catch(() => { /* already reported through onError */ });
+  const inFlight = useRef(false);
+
+  const submit = () => {
+    // The confirmation dialog closes before the request settles, so a second
+    // Enter press would otherwise start a parallel create.
+    if (inFlight.current) return Promise.resolve(undefined);
+
+    inFlight.current = true;
+
+    return runAsync()
+      .catch(() => { /* already reported through onError */ })
+      .finally(() => { inFlight.current = false; });
+  };
 
   return {
     State: {
@@ -341,6 +363,7 @@ export function useNewForm() {
       description: valDescription,
       start: valStart,
       startNeedsConfirm,
+      confirmThreshold,
       end: valEnd,
       services: valServices,
       contactEmail: valContactEmail

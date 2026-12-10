@@ -1,36 +1,36 @@
-import { Models } from "~/Services/Status.Models";
-import { SegmentedControl } from "~/Components/Ui/SegmentedControl";
+import { ScaleDivider } from "~/Components/Scale/Divider";
+import { ScaleTabNav } from "~/Components/Scale/Tabs";
+import { useStatus } from "~/Services/Status";
+import "./RegionSelector.css";
+import { TabItem } from "./TabItem";
 
 interface IRegionSelector {
   Title: string;
-  Regions: Models.IRegion[];
-  Value: Models.IRegion;
-  OnChange: (region: Models.IRegion) => void;
+  Topic: string;
 }
 
 /**
- * The heading and region picker that sit above the service cards.
- *
  * @author Aloento
  * @since 1.0.0
- * @version 0.2.0
+ * @version 0.1.0
  */
-export function RegionSelector({ Title, Regions, Value, OnChange }: IRegionSelector) {
-  return (
-    <section className="flex flex-col">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-black/10 pb-1">
-        <h2 className="text-3xl font-medium leading-tight text-slate-800">{Title}</h2>
+export function RegionSelector({ Title, Topic }: IRegionSelector) {
+  const { DB: { Regions } } = useStatus();
 
-        <SegmentedControl
-          label="Region"
-          value={Value.Id}
-          options={Regions.map(region => ({ value: region.Id, label: region.Name }))}
-          onChange={(id) => {
-            const next = Regions.find(region => region.Id === id);
-            if (next) OnChange(next);
-          }}
-        />
+  return (
+    <section className="flex flex-col" id="RegionSelector">
+      <div className="flex items-center justify-between">
+        <label className="text-3xl font-medium text-slate-800">
+          {Title}
+        </label>
+
+        <ScaleTabNav>
+          {Regions.map((item, i) =>
+            <TabItem key={i} Item={item} Topic={Topic} />)}
+        </ScaleTabNav>
       </div>
+
+      <ScaleDivider />
     </section>
   );
 }

@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useAuth } from "react-oidc-context";
 import { useStatus } from "~/Services/Status";
 import { Models } from "~/Services/Status.Models";
-import { DotBadge } from "~/Components/Ui/DotBadge";
 import { EventStatus, EventType, IsIncident, IsOpenStatus } from "../Event/Enums";
 import { Indicator } from "./Indicator";
 
@@ -94,13 +93,13 @@ export function ServiceItem({ RegionService }: IServiceItem) {
   }, [DB, RegionService, auth.isAuthenticated]);
 
   return (
-    <li className="flex items-center py-2.5">
+    <li className="flex items-center py-2">
       {future ? (
-        <a className="flex h-6 items-center" href={`/Event/${nonInfoId}`}>
-          <span className="relative inline-flex">
+        <a className="flex h-6" href={`/Event/${nonInfoId}`}>
+          <span className="with-dot relative h-[29px] text-sm leading-5">
             <Indicator Type={EventType.Operational} />
 
-            <DotBadge className="absolute -right-1.5 -top-1.5" />
+            <span className="blue-dot h-2 w-2 rounded-full bg-[#0f6cbd]" />
           </span>
         </a>
       ) :
@@ -112,12 +111,10 @@ export function ServiceItem({ RegionService }: IServiceItem) {
           <Indicator Type={type} />
         )}
 
-      <div className="ml-3 flex w-full items-center justify-between gap-3 text-lg font-medium text-ods-text">
+      <label className="ml-2.5 text-xl font-medium text-slate-700 flex items-center justify-between w-full">
         <a
           href={getServiceUrl(RegionService.Service.Name)}
           target="_blank"
-          rel="noreferrer"
-          className="rounded-ods-sm underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
         >
           {RegionService.Service.Name}
         </a>
@@ -127,7 +124,7 @@ export function ServiceItem({ RegionService }: IServiceItem) {
             <Indicator Type={EventType.Information} />
           </a>
         )}
-      </div>
+      </label>
     </li>
   );
 }

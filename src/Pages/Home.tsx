@@ -1,39 +1,52 @@
+import { useCreation } from "ahooks";
 import { chain } from "lodash";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet";
 import { Authorized, CanApprove } from "~/Components/Auth/With";
 import { EventStatus, EventType, IsIncident, IsOpenStatus } from "~/Components/Event/Enums";
 import { Blink } from "~/Components/Home/Blink";
 import { EventGrid } from "~/Components/Home/EventGrid";
+import "~/Components/Home/Home.css";
 import { Indicator } from "~/Components/Home/Indicator";
 import { Notification } from "~/Components/Home/Notification";
 import { RegionSelector } from "~/Components/Home/RegionSelector";
 import { StatusCard } from "~/Components/Home/StatusCard";
-import { DotBadge } from "~/Components/Ui/DotBadge";
-import { Dic } from "~/Helpers/Entities";
+import { BehaviorSubject, Dic, Station } from "~/Helpers/Entities";
 import { useStatus } from "~/Services/Status";
 
 /**
  * @component
  * @author Aloento
  * @since 1.0.0
- * @version 0.5.0
+ * @version 0.4.0
  */
 export function Home() {
   const { DB, Connection, SavedAt } = useStatus();
   const [region, setRegion] = useState(DB.Regions[0]);
 
+  const topic = "HomeRegion";
+  const regionSub = useCreation(
+    () => Station.get(topic, () => {
+      const first = DB.Regions[0];
+      return new BehaviorSubject(first);
+    }), []);
+
+  useEffect(() => {
+    const sub = regionSub.subscribe(setRegion);
+    return () => sub.unsubscribe();
+  }, []);
+
   const categories = useMemo(() => {
     return chain(DB.RegionService)
       .filter(rs => rs.Region.Id === region.Id)
       .map(rs => rs.Service.Category)
-      .uniqBy(category => category.Id)
-      .orderBy(category => category.Name)
+      .uniq()
+      .orderBy(x => x.Name)
       .value();
   }, [DB, region]);
 
   const abnormalCount = useMemo(() => {
-    const services = chain(DB.Events)
+    const service = chain(DB.Events)
       .filter(e => !e.End)
       .filter(e => IsIncident(e.Type))
       .filter(e => IsOpenStatus(e.Status))
@@ -42,7 +55,7 @@ export function Home() {
       .uniqBy(s => s.Id)
       .value();
 
-    return services.length;
+    return service.length;
   }, [DB]);
 
   const heading = abnormalCount > 0
@@ -51,10 +64,13 @@ export function Home() {
       : `${abnormalCount} components have issues, but don't worry, we are working on it.`
     : "All Systems Operational";
 
-  const pendingCount = useMemo(() => chain(DB.Events)
-    .filter(e => e.Status === EventStatus.PendingReview)
-    .value().length
-    , [DB]);
+  const pendingCount = useMemo(() => {
+    const events = chain(DB.Events)
+      .filter(e => e.Status === EventStatus.PendingReview)
+      .value();
+
+    return events.length;
+  }, [DB]);
 
   return (
     <>
@@ -62,54 +78,51 @@ export function Home() {
         <title>{Dic.App} {Dic.Prod}</title>
       </Helmet>
 
-      <h1 className="sr-only">{Dic.App} status overview</h1>
-
-      <Authorized rules={(roles) => pendingCount > 0 && CanApprove(roles)}>
+      <Authorized rules={(roles) => {
+        return pendingCount > 0 && CanApprove(roles);
+      }}>
         <Notification
           heading={`You have ${pendingCount} maintenance events pending for review.`}
+          opened
           variant="informational"
         />
       </Authorized>
 
       <Notification
         heading={heading}
+        opened
         variant={abnormalCount > 0 ? "warning" : "success"}
       />
 
       <EventGrid />
 
-      <RegionSelector
-        Title="Current Status"
-        Regions={DB.Regions}
-        Value={region}
-        OnChange={setRegion}
-      />
+      <RegionSelector Title="Current Status" Topic={topic} />
 
-      <section className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {categories.map(category => (
-          <StatusCard key={category.Id} Category={category} Region={region} />
+      <section className="grid-cols-1 grid gap-x-7 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+        {categories.map((cate, i) => (
+          <StatusCard key={i} Category={cate} />
         ))}
       </section>
 
-      <section className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-2">
+      <section className="flex flex-wrap justify-between gap-y-2 py-2">
         <Blink Connection={Connection} SavedAt={SavedAt} />
 
-        <ul className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+        <legend className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
           {Object.values(EventType).map((state, i) => (
-            <li key={i} className="flex items-center gap-x-2 text-sm text-ods-text-recessive">
+            <div key={i} className="flex gap-x-2">
               <Indicator Type={state} />
-              <span>{state}</span>
-            </li>
+              <label>{state}</label>
+            </div>
           ))}
 
-          <li className="flex items-center gap-x-2 text-sm text-ods-text-recessive">
-            <span className="relative inline-flex">
+          <div className="flex gap-x-2 self-end">
+            <span className="with-dot relative h-[29px] text-sm leading-5">
               <Indicator Type={EventType.Operational} />
-              <DotBadge className="absolute -right-1.5 -top-1.5" />
+              <span className="blue-dot h-2 w-2 rounded-full bg-[#0f6cbd]" />
             </span>
-            <span>Planned Maintenance</span>
-          </li>
-        </ul>
+            <label>Planned Maintenance</label>
+          </div>
+        </legend>
       </section>
     </>
   );

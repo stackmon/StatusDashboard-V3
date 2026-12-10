@@ -195,9 +195,9 @@ export function EventGrid() {
   }
 
   return (
-    <section className="rounded-ods-md border border-ods-border bg-ods-surface">
-      <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 pb-2 pt-5">
-        <h2 className="text-xl font-medium text-ods-text">Current Events</h2>
+    <section className="overflow-hidden rounded-2xl bg-ods-card shadow-ods-card ring-1 ring-black/5">
+      <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-6 pb-2 pt-6">
+        <h2 className="text-[1.375rem] font-medium leading-tight text-ods-text">Current Events</h2>
         <p className="text-sm text-ods-text-recessive">
           {rows.length === 0 ? "Nothing active" : `${rows.length} active`}
         </p>
@@ -259,8 +259,8 @@ export function EventGrid() {
                   label={row.End ? dayjs(row.End).tz(Dic.TZ).format(Dic.Time) : row.Status}
                 />
 
-                <ODSTableRowCell type="label" label={row.Regions} />
-                <ODSTableRowCell type="label" label={row.Services} />
+                <ODSTableRowCell className="whitespace-nowrap" type="label" label={row.Regions} />
+                <ODSTableRowCell className="whitespace-nowrap" type="label" label={row.Services} />
 
                 <ODSTableRowCell
                   className="whitespace-nowrap"

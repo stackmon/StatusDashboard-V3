@@ -51,12 +51,14 @@ const Columns: IEventColumn[] = [
     key: "region",
     label: "Region",
     headClassName: "whitespace-nowrap",
+    cellClassName: "whitespace-nowrap",
     render: (event) => regionsOf(event).join(", "),
     sortValue: (event) => regionsOf(event).join(", "),
   },
   {
     key: "service",
     label: "Service",
+    cellClassName: "whitespace-nowrap",
     render: (event) => {
       const services = servicesOf(event);
 

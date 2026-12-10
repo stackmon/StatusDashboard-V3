@@ -33,7 +33,7 @@ export function Notice({ mode = "informative", children, className }: INotice) {
   return (
     <div
       role="status"
-      className={cn("flex items-start gap-3 rounded-ods-md px-4 py-3 text-sm leading-5 text-ods-text", surface, className)}
+      className={cn("flex items-start gap-3 rounded-xl px-4 py-3.5 text-[0.9375rem] leading-6 text-ods-text", surface, className)}
     >
       <Icon className={cn("mt-0.5 size-5 shrink-0", iconTone)} aria-hidden />
       <div className="min-w-0 flex-1">{children}</div>

@@ -29,7 +29,7 @@ export function SegmentedControl<T extends string | number>({ label, value, opti
     <div
       role="group"
       aria-label={label}
-      className={cn("flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full bg-black/[0.045] p-1", className)}
+      className={cn("flex max-w-full items-center gap-6 overflow-x-auto", className)}
     >
       {options.map(option => {
         const selected = option.value === value;
@@ -41,10 +41,10 @@ export function SegmentedControl<T extends string | number>({ label, value, opti
             aria-pressed={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "relative shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-all",
+              "relative shrink-0 pb-2 text-base transition-colors",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent",
               selected
-                ? "bg-ods-card text-ods-text shadow-sm ring-1 ring-black/5"
+                ? "text-ods-text after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-ods-accent"
                 : "text-ods-text-recessive hover:text-ods-text"
             )}
           >

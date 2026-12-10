@@ -54,7 +54,9 @@ export function EventExtract({ Event }: { Event: Models.IEvent }) {
         autoComplete="off"
         onSubmit={(e) => {
           e.preventDefault();
-          OnSubmit().then((ok) => ok && setFalse());
+          OnSubmit()
+            .then((ok) => ok && setFalse())
+            .catch(() => { /* the support message already reports the failure */ });
         }}
       >
         <div className="max-h-96 overflow-auto rounded-ods-sm border border-ods-border">

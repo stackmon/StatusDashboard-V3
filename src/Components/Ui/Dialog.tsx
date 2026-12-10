@@ -57,7 +57,11 @@ export function Dialog({ open, onOpenChange, trigger, title, children, actions, 
             <DialogPrimitive.Title className="text-xl font-medium text-ods-text">{title}</DialogPrimitive.Title>
             <DialogPrimitive.Description className="sr-only">{title}</DialogPrimitive.Description>
 
-            <IconButton aria-label="Close dialog" onClick={() => onOpenChange(false)}>
+            <IconButton
+              aria-label="Close dialog"
+              disabled={blockClose}
+              onClick={() => onOpenChange(false)}
+            >
               <ODSClose className="size-5" aria-hidden />
             </IconButton>
           </header>

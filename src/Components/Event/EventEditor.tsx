@@ -56,7 +56,9 @@ export function EventEditor({ Event }: { Event: Models.IEvent }) {
         autoComplete="off"
         onSubmit={(e) => {
           e.preventDefault();
-          OnSubmit().then(() => setFalse());
+          OnSubmit()
+            .then(() => setFalse())
+            .catch(() => { /* field errors are already shown in the form */ });
         }}
       >
         <div className="flex flex-col gap-5">
@@ -95,7 +97,11 @@ export function EventEditor({ Event }: { Event: Models.IEvent }) {
             value={dayjs(State.start).format(Dic.Picker)}
             inputProps={{
               type: "datetime-local",
-              onChange: (e) => Actions.setStart(new Date(e.target.value)),
+              onChange: (e) => {
+                // An emptied input fires with "", and new Date("") is Invalid
+                // Date, which the controlled value would render verbatim.
+                if (e.target.value) Actions.setStart(new Date(e.target.value));
+              },
             }}
             supportMessageProps={Validation.start ? { mode: "error", helperText: Validation.start } : undefined}
           />
@@ -106,7 +112,9 @@ export function EventEditor({ Event }: { Event: Models.IEvent }) {
             value={State.end ? dayjs(State.end).format(Dic.Picker) : ""}
             inputProps={{
               type: "datetime-local",
-              onChange: (e) => Actions.setEnd(new Date(e.target.value)),
+              onChange: (e) => {
+                if (e.target.value) Actions.setEnd(new Date(e.target.value));
+              },
             }}
             supportMessageProps={Validation.end ? { mode: "error", helperText: Validation.end } : undefined}
           />
@@ -116,7 +124,9 @@ export function EventEditor({ Event }: { Event: Models.IEvent }) {
             value={dayjs(State.updateAt).format(Dic.Picker)}
             inputProps={{
               type: "datetime-local",
-              onChange: (e) => Actions.setUpdateAt(new Date(e.target.value)),
+              onChange: (e) => {
+                if (e.target.value) Actions.setUpdateAt(new Date(e.target.value));
+              },
             }}
             supportMessageProps={Validation.updateAt ? { mode: "error", helperText: Validation.updateAt } : undefined}
           />

@@ -1,6 +1,5 @@
 import { ODSArrowRight } from "@telekom-ods/react-icons";
 import {
-  ODSDropdownSelect,
   ODSTable,
   ODSTableBody,
   ODSTableHead,
@@ -112,24 +111,35 @@ export function EventTable({
   }
 
   return (
-    <section className="flex min-h-0 flex-col overflow-hidden rounded-ods-md border border-ods-border bg-ods-surface">
+    <section className="flex min-h-0 flex-col rounded-ods-md border border-ods-border bg-ods-surface">
       <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 pb-1 pt-5">
         <h2 className="text-xl font-medium text-ods-text">{heading}</h2>
 
-        <div className="w-44">
-          <ODSDropdownSelect
-            label="Rows per page"
-            value={String(pageSize)}
-            items={pageSizeOptions.map(size => ({ label: String(size), value: String(size) }))}
-            onValueChange={(item) => changePageSize(parseInt(String(item.value), 10))}
-          />
-        </div>
+        <label className="flex items-center gap-2 text-sm text-ods-text-recessive">
+          Rows per page
+
+          <select
+            value={pageSize}
+            onChange={(e) => changePageSize(parseInt(e.target.value, 10))}
+            className="rounded-ods-sm border border-ods-border bg-ods-background px-2 py-1 text-sm text-ods-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
+          >
+            {pageSizeOptions.map(size => (
+              <option key={size} value={size}>{size}</option>
+            ))}
+          </select>
+        </label>
       </header>
 
       {sorted.length === 0 ? (
         <p className="px-5 pb-5 text-sm text-ods-text-recessive">{emptyText}</p>
       ) : (
         <ODSTable
+          wrapperProps={{
+            role: "region",
+            "aria-label": `${heading} table`,
+            tabIndex: 0,
+            className: "overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent",
+          }}
           pagination={sorted.length > pageSizeOptions[0]}
           paginationTableProps={{
             page: currentPage,
@@ -186,6 +196,7 @@ export function EventTable({
                 ))}
 
                 <ODSTableRowCell
+                  className="whitespace-nowrap"
                   type="action"
                   alignment="right"
                   actionProps={{

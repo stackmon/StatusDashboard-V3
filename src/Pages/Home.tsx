@@ -62,6 +62,8 @@ export function Home() {
         <title>{Dic.App} {Dic.Prod}</title>
       </Helmet>
 
+      <h1 className="sr-only">{Dic.App} status overview</h1>
+
       <Authorized rules={(roles) => pendingCount > 0 && CanApprove(roles)}>
         <Notification
           heading={`You have ${pendingCount} maintenance events pending for review.`}

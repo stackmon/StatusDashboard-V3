@@ -29,7 +29,7 @@ SHORT="public, max-age=3600"
 REVALIDATE="public, no-cache, must-revalidate"
 SERVICE_WORKER="no-cache, must-revalidate"
 # A file that matches none of the lists fails the run instead of silently not being published.
-ASSET_EXTENSIONS=(js css woff2 woff svg png ico json map)
+ASSET_EXTENSIONS=(js css woff2 woff eot svg png ico json map)
 ROOT_EXTENSIONS=(png svg ico webmanifest)
 ROOT_JS_EXTENSIONS=(js)
 
@@ -73,6 +73,7 @@ content_type() {
     css) printf '%s' "text/css" ;;
     woff2) printf '%s' "font/woff2" ;;
     woff) printf '%s' "font/woff" ;;
+    eot) printf '%s' "application/vnd.ms-fontobject" ;;
     svg) printf '%s' "image/svg+xml" ;;
     png) printf '%s' "image/png" ;;
     ico) printf '%s' "image/x-icon" ;;

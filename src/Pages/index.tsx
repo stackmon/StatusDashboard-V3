@@ -1,4 +1,4 @@
-import { ScaleLoadingSpinner } from "@telekom/scale-components-react";
+import { ODSLoadingSpinner } from "@telekom-ods/react-ui-kit";
 import { Suspense, useMemo } from "react";
 import { useAuth } from "react-oidc-context";
 import { PageFooter } from "~/Components/Layout/PageFooter";
@@ -28,14 +28,14 @@ export function Layout() {
   const match = useMemo(() => {
     switch (path) {
       case "signin-oidc":
-        return <ScaleLoadingSpinner size="large" text="Login Redirecting..." />;
+        return <ODSLoadingSpinner size="large" labelText="Login Redirecting..." />;
 
       case "login":
         auth.signinRedirect();
         return null;
 
       case "Reload":
-        return <ScaleLoadingSpinner size="large" text="Reloading..." />;
+        return <ODSLoadingSpinner size="large" labelText="Reloading..." />;
 
       case "Event":
         return <Event />;
@@ -62,7 +62,7 @@ export function Layout() {
   }, [path]);
 
   return (
-    <div className="absolute flex min-h-full w-full min-w-96 flex-col bg-zinc-50">
+    <div className="flex min-h-dvh w-full min-w-96 flex-col bg-ods-background">
       <TopNavBar />
 
       {Connection !== "online" && (
@@ -91,7 +91,7 @@ export function Layout() {
       )}
 
       <main className="mx-auto flex w-full max-w-(--breakpoint-xl) flex-col gap-y-8 px-3 pt-8">
-        <Suspense fallback={<ScaleLoadingSpinner size="large" text="Loading..." />}>
+        <Suspense fallback={<ODSLoadingSpinner size="large" labelText="Loading..." />}>
           {match}
         </Suspense>
       </main>

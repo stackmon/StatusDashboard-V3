@@ -1,70 +1,54 @@
-import { ScaleTelekomHeader, ScaleTelekomNavItem, ScaleTelekomNavList } from "@telekom/scale-components-react";
-import { chain } from "lodash";
-import { useMemo } from "react";
-import { EventStatus } from "~/Components/Event/Enums";
+import { ODSLogo } from "@telekom-ods/react-ui-kit";
+import { useAuth } from "react-oidc-context";
 import { Dic } from "~/Helpers/Entities";
-import { useStatus } from "~/Services/Status";
-import { Authorized, CanApprove, CanCreate, useCurrentUserId } from "../Auth/With";
 import { MobileMenu } from "./MobileMenu";
 import { NavItem } from "./NavItem";
 import { ProfileMenu } from "./ProfileMenu";
+import { useNavLinks } from "./useNavLinks";
 
 /**
+ * The application shell header: ODS logo, the main navigation, the account menu
+ * and the trigger for the mobile drawer. Built on the ODS logo and tokens rather
+ * than ODSGlobalHeader, whose React composition API is largely deprecated in
+ * 3.2.0 and cannot express this navigation without fighting it.
+ *
  * @author Aloento
  * @since 1.0.0
- * @version 0.3.0
+ * @version 0.4.0
  */
 export function TopNavBar() {
-  const { DB } = useStatus();
-  const currentUserId = useCurrentUserId();
-
-  const pendingCount = useMemo(() => chain(DB.Events)
-    .filter(e => e.Status === EventStatus.PendingReview)
-    .value().length, [DB]);
-
-  const ownPendingCount = useMemo(() => chain(DB.Events)
-    .filter(e => e.Status === EventStatus.PendingReview && e.Creator === currentUserId)
-    .value().length, [DB, currentUserId]);
+  const links = useNavLinks();
+  const auth = useAuth();
 
   return (
-    <ScaleTelekomHeader
-      appName={Dic.Name}
-      appNameLink="/"
-      logoHref="/"
-      slot="header"
-      type="slim">
+    <header className="sticky top-0 z-30 border-b border-ods-stroke bg-ods-background">
+      <div className="mx-auto flex h-16 w-full max-w-(--breakpoint-xl) items-center gap-2 px-3 md:gap-6">
+        <div className="flex shrink-0 items-center gap-3">
+          <ODSLogo
+            href="/"
+            type="primary"
+            size={40}
+            aria-label={`${Dic.Name} home`}
+          />
 
-      <ScaleTelekomNavList aria-label="Main Navigation Links" slot="main-nav">
-        <NavItem Href="/History" Label="History" />
-
-        <NavItem Href="/Availability" Label="Availability" />
-
-        <ScaleTelekomNavItem aria-label="Docs">
-          <a href="https://docs.otc.t-systems.com/status-dashboard/index.html" target="_black">
-            Docs
+          <a
+            href="/"
+            className="hidden rounded-ods-sm text-base font-medium text-ods-text sm:block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent"
+          >
+            {Dic.Name}
           </a>
-        </ScaleTelekomNavItem>
+        </div>
 
-        <Authorized rules={CanCreate}>
-          <NavItem Href="/NewEvent" Label="New Event" />
-        </Authorized>
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
+          {links.map(link => <NavItem key={link.Href} {...link} />)}
+        </nav>
 
-        <Authorized rules={(roles) => pendingCount > 0 && CanApprove(roles)}>
-          <NavItem Href="/Reviews" Label={`Reviews: ${pendingCount}`} />
-        </Authorized>
+        <div className="ml-auto flex items-center gap-1">
+          {auth.isAuthenticated && <ProfileMenu />}
 
-        <Authorized rules={(roles) => ownPendingCount > 0 && CanCreate(roles) && !CanApprove(roles)}>
-          <NavItem Href="/Reviews" Label="Reviews" />
-        </Authorized>
-      </ScaleTelekomNavList>
-
-      <ScaleTelekomNavList alignment="right" aria-label="Functions Menu" slot="functions" variant="functions">
-        <Authorized>
-          <ProfileMenu />
-        </Authorized>
-        <MobileMenu />
-      </ScaleTelekomNavList>
-
-    </ScaleTelekomHeader>
+          <MobileMenu links={links} />
+        </div>
+      </div>
+    </header>
   );
 }

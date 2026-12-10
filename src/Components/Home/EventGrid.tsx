@@ -59,7 +59,18 @@ function compare(left: IRow, right: IRow, key: SortKey): number {
     case "Id": return left.Id - right.Id;
     case "Type": return left.Rank - right.Rank;
     case "Start": return left.Start.getTime() - right.Start.getTime();
-    case "Status": return String(left.Status).localeCompare(String(right.Status));
+    case "Status": {
+      // The cell shows the planned end when there is one, so the sort has to
+      // follow that value rather than the status string.
+      const leftEnd = left.End?.getTime();
+      const rightEnd = right.End?.getTime();
+
+      if (leftEnd !== undefined && rightEnd !== undefined) return leftEnd - rightEnd;
+      if (leftEnd !== undefined) return -1;
+      if (rightEnd !== undefined) return 1;
+
+      return String(left.Status).localeCompare(String(right.Status));
+    }
     case "Region": return left.Regions.localeCompare(right.Regions);
     case "Service": return left.AllServices.localeCompare(right.AllServices);
   }
@@ -163,7 +174,8 @@ export function EventGrid() {
       type,
       showSortIndicator: true,
       onSort: (direction?: "asc" | "desc") => {
-        const nextDirection = direction ?? (sort?.direction === "asc" ? "desc" : "asc");
+        const fallback = key === "Start" ? "desc" : "asc";
+        const nextDirection = direction ?? (sort?.direction === "asc" ? "desc" : fallback);
         setSort({ key, direction: nextDirection });
         setPage(0);
       },
@@ -190,7 +202,11 @@ export function EventGrid() {
             pageTotal: sorted.length,
             pageSizeOptions: PAGE_SIZES,
             onChange: (options) => {
-              setPage(options.page);
+              // Switching from 8 to 50 rows while on a late page would otherwise
+              // land beyond the data and render an empty table.
+              const lastPage = Math.max(0, Math.ceil(sorted.length / options.pageSize) - 1);
+
+              setPage(Math.min(options.page, lastPage));
               setPageSize(options.pageSize);
             },
           }}

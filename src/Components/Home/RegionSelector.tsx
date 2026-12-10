@@ -1,35 +1,39 @@
-import { ScaleDivider, ScaleTabNav } from "@telekom/scale-components-react";
-import { useStatus } from "~/Services/Status";
-import "./RegionSelector.css";
-import { TabItem } from "./TabItem";
+import { ODSDivider } from "@telekom-ods/react-ui-kit";
+import { Models } from "~/Services/Status.Models";
+import { SegmentedControl } from "~/Components/Ui/SegmentedControl";
 
 interface IRegionSelector {
   Title: string;
-  Topic: string;
+  Regions: Models.IRegion[];
+  Value: Models.IRegion;
+  OnChange: (region: Models.IRegion) => void;
 }
 
 /**
+ * The heading and region picker that sit above the service cards.
+ *
  * @author Aloento
  * @since 1.0.0
- * @version 0.1.0
+ * @version 0.2.0
  */
-export function RegionSelector({ Title, Topic }: IRegionSelector) {
-  const { DB: { Regions } } = useStatus();
-
+export function RegionSelector({ Title, Regions, Value, OnChange }: IRegionSelector) {
   return (
-    <section className="flex flex-col" id="RegionSelector">
-      <div className="flex items-center justify-between">
-        <label className="text-3xl font-medium text-slate-800">
-          {Title}
-        </label>
+    <section className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <h2 className="text-2xl font-medium text-ods-text">{Title}</h2>
 
-        <ScaleTabNav>
-          {Regions.map((item, i) =>
-            <TabItem key={i} Item={item} Topic={Topic} />)}
-        </ScaleTabNav>
+        <SegmentedControl
+          label="Region"
+          value={Value.Id}
+          options={Regions.map(region => ({ value: region.Id, label: region.Name }))}
+          onChange={(id) => {
+            const next = Regions.find(region => region.Id === id);
+            if (next) OnChange(next);
+          }}
+        />
       </div>
 
-      <ScaleDivider />
+      <ODSDivider />
     </section>
   );
 }

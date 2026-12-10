@@ -28,6 +28,7 @@
   --color-ods-on-accent: var(--colours-basic-text-on-accent);
   --color-ods-stroke: var(--colours-basic-stroke);
   --color-ods-stroke-subtle: var(--colours-basic-stroke-subtle);
+  --color-ods-border: var(--colours-shades-neutral-shades-200);
   --color-ods-link: var(--colours-basic-text-link);
   --color-ods-success: var(--colours-functional-success-standard);
   --color-ods-success-subtle: var(--colours-functional-success-subtle);

@@ -260,6 +260,9 @@ importers:
       '@tailwindcss/typography':
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
+      '@telekom/design-tokens':
+        specifier: 1.0.0-beta.12
+        version: 1.0.0-beta.12
       '@types/lodash':
         specifier: ^4.17.28
         version: 4.17.28
@@ -1769,6 +1772,9 @@ packages:
   '@telekom-ods/utils@3.2.0':
     resolution: {integrity: sha512-gqbDqpTIt3b1s7DuA6QuaR/RrC6XX81VDFWslhSrH6JSN7LGZSn8zOi3d0grHEHoKZ3DU98DKNEfQooT6AsukQ==, tarball: https://artifactory.devops.telekom.de/artifactory/api/npm/one-design-system-npm/@telekom-ods/utils/-/@telekom-ods/utils-3.2.0.tgz}
     engines: {node: '>=24'}
+
+  '@telekom/design-tokens@1.0.0-beta.12':
+    resolution: {integrity: sha512-bsR4fnhsOpwVPrgPI4mj/0ZSPO8db9r4F2AC3kdUCtXbBTMbJxSW5rM42Gs4zjkfFI+VehSVOBIquqjfn/FhBw==}
 
   '@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1':
     resolution: {integrity: sha512-/67zpWDBLV+oYAEL682s1ktXL0HgqX76f6gaVGkGnVZlBbm1zd0v4Bz8MFF2GGhoX9rvfq3KSQHubFHwa6w6/Q==}
@@ -5343,6 +5349,8 @@ snapshots:
       - '@types/react'
 
   '@telekom-ods/utils@3.2.0': {}
+
+  '@telekom/design-tokens@1.0.0-beta.12': {}
 
   '@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1':
     dependencies:

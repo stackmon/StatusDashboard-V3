@@ -114,6 +114,11 @@ export function showToast({ title, intent, body, action, duration = 5000 }: Show
  * @version 1.0.0
  */
 export function Toaster() {
+  /*
+   * unstyled turns sonner's own card off for every toast, so callers must go
+   * through showToast above (or useAppToast) — a bare sonner toast(...) would
+   * render with no surface at all.
+   */
   return (
     <SonnerToaster
       position="bottom-right"

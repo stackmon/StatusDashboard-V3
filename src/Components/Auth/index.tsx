@@ -1,7 +1,7 @@
 import { UserManager, WebStorageStateStore } from "oidc-client-ts";
 import { ReactNode, useEffect } from "react";
 import { AuthProvider, useAuth } from "react-oidc-context";
-import { LinkButton } from "~/Components/Ui/Link";
+import { LinkButton } from "~/Components/Ui/LinkButton";
 import { setTokenRefresher } from "~/Helpers/fetchPlus";
 import { Logger } from "~/Helpers/Logger";
 import { useAppToast } from "~/Helpers/useAppToast";

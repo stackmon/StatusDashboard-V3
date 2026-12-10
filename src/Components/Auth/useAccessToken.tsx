@@ -1,5 +1,5 @@
 import { useAuth } from "react-oidc-context";
-import { LinkButton } from "~/Components/Ui/Link";
+import { LinkButton } from "~/Components/Ui/LinkButton";
 import { useAppToast } from "~/Helpers/useAppToast";
 
 /**

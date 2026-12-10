@@ -9,6 +9,8 @@ export default defineConfig({
     alias: {
       "~": path.resolve(import.meta.dirname, "./src"),
     },
-    env: loadEnv("", process.cwd(), ""),
+    // Only the SD_ variables the app reads; an empty prefix would hand every
+    // ambient variable on the machine to the test process.
+    env: loadEnv("test", process.cwd(), "SD_"),
   },
 });

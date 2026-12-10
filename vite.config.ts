@@ -113,6 +113,9 @@ export default defineConfig(({ mode }) => {
     ],
   };
 
+  // Filled by configResolved, so the preload hrefs follow a non-root base.
+  let base = "/";
+
   return {
     plugins: [
       react(),
@@ -148,6 +151,9 @@ export default defineConfig(({ mode }) => {
         // Preload the weights the first screen actually paints.
         name: "sd3-font-preload",
         apply: "build",
+        configResolved(config) {
+          base = config.base;
+        },
         transformIndexHtml: {
           order: "post",
           handler(html, ctx) {
@@ -159,7 +165,7 @@ export default defineConfig(({ mode }) => {
               .filter(file => file.endsWith(".woff2") && !file.includes("Italic"))
               .filter(file => wanted.some(name => file.includes(name)))
               .sort()
-              .map(file => `<link rel="preload" href="/${file}" as="font" type="font/woff2" crossorigin />`);
+              .map(file => `<link rel="preload" href="${base}${file}" as="font" type="font/woff2" crossorigin />`);
 
             if (tags.length === 0) return html;
 

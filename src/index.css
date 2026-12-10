@@ -2,7 +2,7 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  color-scheme: light !important;
+  color-scheme: light;
 }
 
 /*

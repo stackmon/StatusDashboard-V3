@@ -160,10 +160,15 @@ export function EventGrid() {
     return sort.direction === "asc" ? ordered : ordered.reverse();
   }, [rows, sort]);
 
+  // An auto-refresh can shrink the list under the current page; clamp at render
+  // so the body can never end up empty with no pager to escape it.
+  const lastPage = Math.max(0, Math.ceil(sorted.length / pageSize) - 1);
+  const currentPage = Math.min(page, lastPage);
+
   const visible = useMemo(() => {
-    const start = page * pageSize;
+    const start = currentPage * pageSize;
     return sorted.slice(start, start + pageSize);
-  }, [sorted, page, pageSize]);
+  }, [sorted, currentPage, pageSize]);
 
   function headProps(key: SortKey) {
     const type = sort?.key === key
@@ -197,7 +202,7 @@ export function EventGrid() {
         <ODSTable
           pagination={sorted.length > PAGE_SIZES[0]}
           paginationTableProps={{
-            page,
+            page: currentPage,
             pageSize,
             pageTotal: sorted.length,
             pageSizeOptions: PAGE_SIZES,

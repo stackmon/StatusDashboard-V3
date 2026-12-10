@@ -45,3 +45,25 @@
 .scale-data-grid .data-grid__table {
   width: 100%;
 }
+
+/* The Telekom header inherits TeleNeoWeb and a 1.5 line box; Tailwind's
+   preflight and our body defaults would otherwise win. */
+.scale-telekom-header {
+  box-sizing: border-box;
+  border-style: solid;
+}
+
+.scale-telekom-header * {
+  box-sizing: content-box;
+}
+
+.scale-telekom-header header.base {
+  border-style: none;
+}
+
+.scale-telekom-header {
+  font-family: "TeleNeoWeb", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}

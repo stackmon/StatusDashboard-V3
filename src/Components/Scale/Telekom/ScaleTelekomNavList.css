@@ -1,0 +1,104 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * The horizontal gap between two navigation entries differs per region
+ * (main 32px, functions 24px, meta 20px, language 8px) and grows at the wider
+ * breakpoints. Items read it as `--_nav-gap`, so the value has to be a custom
+ * property on the list; a utility class cannot express the breakpoint matrix.
+ */
+.scale-telekom-nav-list {
+  --_nav-gap: var(--telekom-spacing-composition-space-08);
+}
+
+.scale-telekom-nav-list[data-variant="meta-nav-external"],
+.scale-telekom-nav-list[data-variant="meta-nav"] {
+  --_nav-gap: var(--telekom-spacing-composition-space-07);
+}
+
+.scale-telekom-nav-list[data-variant="lang-switcher"] {
+  --_nav-gap: var(--telekom-spacing-composition-space-08);
+}
+
+@media screen and (min-width: 1040px) {
+  .scale-telekom-nav-list[data-variant="meta-nav"] {
+    margin-inline-end: var(--telekom-spacing-composition-space-10);
+  }
+}
+
+.scale-telekom-nav-list[data-variant="main-nav"] {
+  --_nav-gap: var(--telekom-spacing-composition-space-10);
+}
+
+.scale-telekom-nav-list[data-variant="functions"] {
+  --_nav-gap: var(--telekom-spacing-composition-space-08);
+}
+
+@media screen and (min-width: 1040px) {
+  .scale-telekom-nav-list[data-variant="lang-switcher"] {
+    --_nav-gap: var(--telekom-spacing-composition-space-04);
+  }
+}
+
+@media screen and (min-width: 1296px) {
+  .scale-telekom-nav-list[data-variant="main-nav"] {
+    --_nav-gap: var(--telekom-spacing-composition-space-14);
+  }
+}
+
+@media screen and (min-width: 1680px) {
+  .scale-telekom-nav-list[data-variant="main-nav"] {
+    --_nav-gap: var(--telekom-spacing-composition-space-16);
+  }
+}
+
+/*
+ * Spacing lives between the entries, not on the list: the main navigation pulls
+ * its items one inline step to the left so the first label lines up with the
+ * container gutter while the underline still starts at the label. Kept in CSS
+ * because the offset is the negative twin of the item's inline padding.
+ */
+.scale-telekom-nav-list[data-variant="main-nav"] > .scale-telekom-nav-item {
+  position: relative;
+  inset-inline-start: calc(
+    -1 * var(--telekom-spacing-composition-space-06)
+  );
+  margin-inline-end: 0;
+}
+
+.scale-telekom-nav-list[data-variant="main-nav"]
+  > .scale-telekom-nav-item
+  > :is(a, button) {
+  padding-inline-start: var(--telekom-spacing-composition-space-06);
+  padding-inline-end: calc(
+    var(--_nav-gap) - var(--telekom-spacing-composition-space-06)
+  );
+}
+
+.scale-telekom-nav-list[data-alignment="left"]:not([data-variant="main-nav"])
+  > .scale-telekom-nav-item {
+  margin-inline-end: var(--_nav-gap);
+}
+
+.scale-telekom-nav-list[data-alignment="right"]:not([data-variant="main-nav"])
+  > :not(:first-child) {
+  margin-inline-start: var(--_nav-gap);
+}
+
+/*
+ * The language switcher and the meta navigation stack vertically inside the
+ * mobile flyout; the slot name is the only signal the consumer gives, so it is
+ * read from the data attribute the port reflects from the `slot` prop.
+ */
+.scale-telekom-nav-list[slot="mobile-meta-nav"],
+.scale-telekom-nav-list[slot="mobile-meta-nav-external"] {
+  flex-direction: column;
+}

@@ -1,0 +1,50 @@
+/**
+ * @license
+ * Scale https://github.com/telekom/scale
+ *
+ * Copyright (c) 2021 Egor Kirpichev and contributors, Deutsche Telekom AG
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * Radix wraps the panel in a popper element carrying an inline
+ * `position: absolute; transform: translate(...)`, and inline styles beat every
+ * author rule except `!important`. Neutralising that wrapper is what lets the
+ * panel behave like the upstream flyout, which is a fixed, full-width sheet that
+ * hangs directly below the header. The panel itself is `display: contents` so
+ * that its two parts (backdrop and base) can position themselves against the
+ * viewport, exactly as the web component's host did.
+ *
+ * `will-change: transform` (which Radix sets inline) establishes a containing
+ * block for fixed descendants just like a transform does, so it has to go too;
+ * otherwise the sheet is positioned against the popper box and scrolls with
+ * the page instead of hanging below the header.
+ *
+ * The mobile sheet is not portalled, so it is the panel itself: it keeps a
+ * real box and is excluded from the `display: contents` rule below.
+ */
+[data-radix-popper-content-wrapper]:has(> .scale-telekom-nav-flyout-panel) {
+  position: fixed !important;
+  inset: 0 auto auto 0 !important;
+  width: 100vw !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  transform: none !important;
+  will-change: auto !important;
+  contain: none !important;
+  pointer-events: none !important;
+}
+
+[data-radix-popper-content-wrapper] > .scale-telekom-nav-flyout-panel {
+  display: contents;
+}
+
+/* The panel is the only interactive part, the wrapper stays click-through. */
+[data-radix-popper-content-wrapper]
+  > .scale-telekom-nav-flyout-panel
+  > [data-part] {
+  pointer-events: auto;
+}

@@ -1,14 +1,5 @@
-import {
-  Toast,
-  ToastBody,
-  ToastFooter,
-  ToastTitle,
-  ToastTrigger,
-  useToastController,
-} from "@fluentui/react-components";
 import { useRef } from "react";
-
-type ToastIntent = "success" | "warning" | "error" | "info";
+import { showToast, type ToastIntent } from "~/Components/Ui/Toast";
 
 interface ToastOptions {
   /** Auto-dismiss timeout in ms. -1 = never auto-dismiss. */
@@ -17,15 +8,22 @@ interface ToastOptions {
   action?: React.ReactNode;
 }
 
+interface ShowOptions extends ToastOptions {
+  body?: string;
+  fingerprint?: string;
+}
+
 const DEDUP_WINDOW_MS = 30_000;
 
 /**
+ * Application-level toast helper. The visual layer moved to sonner in the ODS
+ * migration; the call signatures stayed the same so call sites did not change.
+ *
  * @author Aloento
  * @since 1.5.0
- * @version 1.0.0
+ * @version 2.0.0
  */
 export function useAppToast() {
-  const { dispatchToast } = useToastController();
   const lastErrors = useRef<Map<string, number>>(new Map());
 
   /** Check if this fingerprint was already shown within the dedup window */
@@ -45,47 +43,34 @@ export function useAppToast() {
     return false;
   }
 
-  function show(title: string, intent: ToastIntent, opts?: ToastOptions & { body?: string; fingerprint?: string }) {
+  function show(title: string, intent: ToastIntent, opts?: ShowOptions) {
     if (opts?.fingerprint && isDuplicate(opts.fingerprint)) return;
 
-    const timeout = opts?.timeout;
-    dispatchToast(
-      <Toast>
-        <ToastTitle>{title}</ToastTitle>
-        {opts?.body && <ToastBody>{opts.body}</ToastBody>}
-        {opts?.action && (
-          <ToastFooter>
-            {opts.action}
-            <ToastTrigger>
-              <button className="text-blue-600 hover:underline cursor-pointer border-0 bg-transparent text-sm">Dismiss</button>
-            </ToastTrigger>
-          </ToastFooter>
-        )}
-      </Toast>,
-      {
-        intent,
-        timeout: timeout,
-        position: "bottom-end",
-      }
-    );
+    return showToast({
+      title,
+      intent,
+      body: opts?.body,
+      action: opts?.action,
+      duration: opts?.timeout,
+    });
   }
 
   return {
     /** Error toast (8s timeout, supports dedup via fingerprint) */
-    showError(title: string, opts?: { body?: string; timeout?: number; fingerprint?: string; action?: React.ReactNode }) {
-      show(title, "error", { ...opts, timeout: opts?.timeout ?? 8000 });
+    showError(title: string, opts?: ShowOptions) {
+      return show(title, "error", { ...opts, timeout: opts?.timeout ?? 8000 });
     },
     /** Warning toast (never auto-dismiss by default) */
-    showWarning(title: string, opts?: { body?: string; timeout?: number; action?: React.ReactNode }) {
-      show(title, "warning", { ...opts, timeout: opts?.timeout ?? -1 });
+    showWarning(title: string, opts?: ShowOptions) {
+      return show(title, "warning", { ...opts, timeout: opts?.timeout ?? -1 });
     },
     /** Success toast (3s auto-dismiss) */
-    showSuccess(title: string, opts?: { body?: string; timeout?: number }) {
-      show(title, "success", { ...opts, timeout: opts?.timeout ?? 3000 });
+    showSuccess(title: string, opts?: ShowOptions) {
+      return show(title, "success", { ...opts, timeout: opts?.timeout ?? 3000 });
     },
     /** Info toast (5s auto-dismiss) */
-    showInfo(title: string, opts?: { body?: string; timeout?: number }) {
-      show(title, "info", { ...opts, timeout: opts?.timeout ?? 5000 });
+    showInfo(title: string, opts?: ShowOptions) {
+      return show(title, "info", { ...opts, timeout: opts?.timeout ?? 5000 });
     },
   };
 }

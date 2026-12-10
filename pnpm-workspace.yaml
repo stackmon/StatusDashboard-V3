@@ -1,4 +1,5 @@
 allowBuilds:
+  '@telekom-ods/react-ui-kit': false
   core-js: true
   esbuild: true
 minimumReleaseAgeExclude:

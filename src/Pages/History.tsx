@@ -124,7 +124,7 @@ export function History() {
         hideBorder
         ref={gridRef}
       >
-        <ScaleMenuFlyoutItem slot="menu" class="scale-menu-trigger">
+        <ScaleMenuFlyoutItem slot="menu" className="scale-menu-trigger">
           Page Size
           <ScaleIconActionMenu slot="prefix" className="mr-2" />
 

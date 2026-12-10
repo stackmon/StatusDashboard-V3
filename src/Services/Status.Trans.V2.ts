@@ -12,7 +12,6 @@ const log = new Logger("Service", "Status", "TransformerV2");
 function ResolveEventStatus({
   source,
   prev,
-  type,
 }: {
   source?: StatusEnum;
   prev: EventStatus;

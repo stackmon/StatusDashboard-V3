@@ -195,7 +195,7 @@ export function EventGrid() {
   }
 
   return (
-    <section className="overflow-hidden rounded-ods-md border border-ods-border bg-ods-surface">
+    <section className="rounded-ods-md border border-ods-border bg-ods-surface">
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 pb-2 pt-5">
         <h2 className="text-xl font-medium text-ods-text">Current Events</h2>
         <p className="text-sm text-ods-text-recessive">
@@ -207,6 +207,12 @@ export function EventGrid() {
         <p className="px-5 pb-5 text-sm text-ods-text-recessive">No active events right now.</p>
       ) : (
         <ODSTable
+          wrapperProps={{
+            role: "region",
+            "aria-label": "Current events table",
+            tabIndex: 0,
+            className: "overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ods-accent",
+          }}
           pagination={sorted.length > PAGE_SIZES[0]}
           paginationTableProps={{
             page: currentPage,
@@ -257,6 +263,7 @@ export function EventGrid() {
                 <ODSTableRowCell type="label" label={row.Services} />
 
                 <ODSTableRowCell
+                  className="whitespace-nowrap"
                   type="action"
                   alignment="right"
                   actionProps={{

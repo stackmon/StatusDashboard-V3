@@ -40,3 +40,47 @@ The application in Zitadel has to be registered with:
 The build asks for the `sd_creators`, `sd_operators` and `sd_admins` role scopes, for
 `urn:zitadel:iam:org:project:id:<SD_PROJECT_ID>:aud` (the audience the backend validates) and for
 `offline_access`, which is what makes the silent renewal of the access token work in the browser.
+
+## Design system
+
+The UI is built on the Telekom One Design System (ODS) 3.2 and Radix, with no second design language in
+the tree.
+
+| Package | Role |
+| ------- | ---- |
+| `@telekom-ods/react-ui-kit` | Buttons, inputs, tables, banners, dialogs, the logo and the footer |
+| `@telekom-ods/react-icons` | Every icon, including the coloured status indicators |
+| `@telekom-ods/design-tokens` | Colour/typography/spacing variables and the TeleNeo woff2 files |
+
+`@telekom-ods` is published to the Telekom JFrog only, so `pnpm install` needs a token for that scope in
+your user-level npm config — the committed `.npmrc` declares the registry and nothing else:
+
+```
+npm config set //artifactory.devops.telekom.de/artifactory/api/npm/one-design-system-npm/:_authToken=<token>
+```
+
+CI authenticates with `secrets.NPM_AUTH_TOKEN`.
+
+### Rules
+
+- **Radix owns behaviour, ODS owns the look.** Menus, drawers, modals and popovers are Radix primitives
+  wrapped in `src/Components/Ui`; they are styled exclusively with ODS tokens. Pages never import
+  `@radix-ui/*` directly.
+- **Standard controls stay ODS.** Buttons, text fields, dropdowns and tables are used as shipped. When a
+  component cannot express what the screen needs (a service/region matrix, a tinted status chip, a
+  dismissable notification with a surface), `src/Components/Ui` builds it from ODS tokens instead of
+  bending the component.
+- **Semantic utilities only.** `src/index.css` maps the ODS variables onto the Tailwind scale once
+  (`bg-ods-surface`, `text-ods-text-recessive`, `rounded-ods-md`, …). Raw `var(--colours-*)` references
+  belong in that mapping, not in components. The one exception is a component that has to derive a
+  colour from the surface at runtime, such as the tinted `Ui/EventTag`, which mixes a functional tone
+  with the page background; it keeps those expressions in one table instead of spreading them.
+- **ODS CSS is unlayered.** An unlayered rule always beats Tailwind's layered utilities, so a utility
+  applied to an ODS component's own element needs the `!` suffix to win; layout belongs on a wrapper.
+- **Fonts.** TeleNeo is bundled from the design tokens package and the three core weights are preloaded
+  from the emitted bundle by the `sd3-font-preload` Vite plugin. There is no third-party font origin.
+
+### Quality gates
+
+`pnpm lint`, `pnpm typecheck` and `pnpm test` run locally and in the `check` workflow. `pnpm build`
+still needs the `SD_*` environment variables listed above.
